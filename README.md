@@ -107,7 +107,7 @@ Son güncelleme: 16 Ekim 2026
 | ER diyagramı ve normalizasyon notları | Tamamlandı |
 | `database/otel_db.sql` (tablolar) | Tamamlandı |
 | Trigger'lar | Tamamlandı |
-| Saklı prosedürler | Başlanmadı |
+| Saklı prosedürler | Tamamlandı |
 | View'lar | Başlanmadı |
 | Transaction (check-out) | Başlanmadı |
 | İndeksler | Başlanmadı |
