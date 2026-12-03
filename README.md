@@ -1,4 +1,4 @@
-# Otel Rezervasyon ve Konaklama Yönetim Sistemi
+<img width="559" height="567" alt="image" src="https://github.com/user-attachments/assets/421edaff-a703-4e9c-b00f-04718fd15455" /># Otel Rezervasyon ve Konaklama Yönetim Sistemi
 
 Veritabanı Yönetim Sistemleri dersi (2026-2027) dönem projesi.
 
@@ -109,7 +109,7 @@ Son güncelleme: 16 Ekim 2026
 | Trigger'lar | Tamamlandı |
 | Saklı prosedürler | Tamamlandı |
 | View'lar | Başlanmadı |
-| Transaction (check-out) | Başlanmadı |
+| Transaction (check-out) | Tamamlandı |
 | İndeksler | Başlanmadı |
 | Örnek veri | Başlanmadı |
 | `database/test_senaryolari.sql` | Başlanmadı |
