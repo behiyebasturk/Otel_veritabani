@@ -108,7 +108,7 @@ Son güncelleme: 16 Ekim 2026
 | `database/otel_db.sql` (tablolar) | Tamamlandı |
 | Trigger'lar | Tamamlandı |
 | Saklı prosedürler | Tamamlandı |
-| View'lar | Başlanmadı |
+| View'lar | Tamamlandı |
 | Transaction (check-out) | Tamamlandı |
 | İndeksler | Başlanmadı |
 | Örnek veri | Başlanmadı |
