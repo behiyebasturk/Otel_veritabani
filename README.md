@@ -1,4 +1,4 @@
-<img width="559" height="567" alt="image" src="https://github.com/user-attachments/assets/421edaff-a703-4e9c-b00f-04718fd15455" /># Otel Rezervasyon ve Konaklama Yönetim Sistemi
+# Otel Rezervasyon ve Konaklama Yönetim Sistemi
 
 Veritabanı Yönetim Sistemleri dersi (2026-2027) dönem projesi.
 
