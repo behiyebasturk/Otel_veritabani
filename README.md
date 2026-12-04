@@ -110,7 +110,7 @@ Son güncelleme: 16 Ekim 2026
 | Saklı prosedürler | Tamamlandı |
 | View'lar | Tamamlandı |
 | Transaction (check-out) | Tamamlandı |
-| İndeksler | Başlanmadı |
+| İndeksler |Tamamlandı |
 | Örnek veri | Başlanmadı |
 | `database/test_senaryolari.sql` | Başlanmadı |
 | Arka uç API | Başlanmadı |
