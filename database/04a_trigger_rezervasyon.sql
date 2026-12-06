@@ -1,9 +1,3 @@
--- =====================================================================
--- 04_trigger_rezervasyon.sql
--- TRIGGER 1: Cakisan tarihli rezervasyonu engeller (INSERT + UPDATE)
--- TRIGGER 3: REZERVASYON ve ODEME degisikliklerini ISLEM_LOG'a yazar
--- CALISTIRMA SIRASI: 03'ten SONRA
--- =====================================================================
 USE otel_db;
 
 DROP TRIGGER IF EXISTS trg_rez_cakisma_ins;
@@ -17,12 +11,6 @@ DROP TRIGGER IF EXISTS trg_odeme_log_del;
 
 DELIMITER $$
 
--- ---------------------------------------------------------------------
--- TRIGGER 1a: yeni rezervasyon eklenirken cakisma kontrolu
--- Cakisma kosulu: yeni_giris < mevcut_cikis  VE  mevcut_giris < yeni_cikis
--- (< kullanildigi icin biri cikarken digeri ayni gun girebilir)
--- Iptal edilmis rezervasyonlar odayi bloke etmez.
--- ---------------------------------------------------------------------
 CREATE TRIGGER trg_rez_cakisma_ins
 BEFORE INSERT ON REZERVASYON
 FOR EACH ROW
@@ -44,10 +32,6 @@ BEGIN
   END IF;
 END$$
 
--- ---------------------------------------------------------------------
--- TRIGGER 1b: rezervasyon guncellenirken cakisma kontrolu
--- Kendi kaydini saymamak icin rezervasyon_id <> NEW.rezervasyon_id
--- ---------------------------------------------------------------------
 CREATE TRIGGER trg_rez_cakisma_upd
 BEFORE UPDATE ON REZERVASYON
 FOR EACH ROW
@@ -70,9 +54,6 @@ BEGIN
   END IF;
 END$$
 
--- ---------------------------------------------------------------------
--- TRIGGER 3: REZERVASYON -> ISLEM_LOG (AFTER: islem basarili olduktan sonra)
--- ---------------------------------------------------------------------
 CREATE TRIGGER trg_rez_log_ins
 AFTER INSERT ON REZERVASYON
 FOR EACH ROW
@@ -110,9 +91,6 @@ BEGIN
     NULL);
 END$$
 
--- ---------------------------------------------------------------------
--- TRIGGER 3: ODEME -> ISLEM_LOG
--- ---------------------------------------------------------------------
 CREATE TRIGGER trg_odeme_log_ins
 AFTER INSERT ON ODEME
 FOR EACH ROW
@@ -148,4 +126,4 @@ END$$
 
 DELIMITER ;
 
-SHOW TRIGGERS;   -- 8 trigger gorunmeli
+SHOW TRIGGERS;  
