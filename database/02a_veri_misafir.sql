@@ -8,7 +8,6 @@ CREATE PROCEDURE sp_misafir_uret()
 BEGIN
   DECLARE i INT DEFAULT 1;
 
-  -- tablo doluysa tekrar ekleme (UNIQUE hatasi almamak icin)
   IF (SELECT COUNT(*) FROM MISAFIR) = 0 THEN
     WHILE i <= 50 DO
       INSERT INTO MISAFIR (ad, soyad, telefon, eposta, tc_no, dogum_tarihi)
@@ -29,4 +28,4 @@ DELIMITER ;
 
 CALL sp_misafir_uret();
 
-SELECT COUNT(*) FROM MISAFIR;   -- 50 olmali
+SELECT COUNT(*) FROM MISAFIR;   
