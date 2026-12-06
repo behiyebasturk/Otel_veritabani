@@ -111,7 +111,7 @@ Son güncelleme: 16 Ekim 2026
 | View'lar | Tamamlandı |
 | Transaction (check-out) | Tamamlandı |
 | İndeksler |Tamamlandı |
-| Örnek veri | Başlanmadı |
+| Örnek veri |Tamamlandı |
 | `database/test_senaryolari.sql` | Başlanmadı |
 | Arka uç API | Başlanmadı |
 | Ön yüz | Başlanmadı |
