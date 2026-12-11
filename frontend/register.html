@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kayıt Ol - Otelimiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="lux-header auth-header">
+        <a href="index.html" class="lux-logo">
+            <span class="logo-symbol">✧</span>
+            <span>
+                <strong>OTELİMİZ</strong>
+                <small>LUXURY RESORT</small>
+            </span>
+        </a>
+
+        <a href="index.html" class="auth-top-home">← Ana Sayfa</a>
+    </header>
+
+    <main class="auth-container">
+        <form class="auth-form register-form" id="registerForm">
+
+            <span class="auth-eyebrow">OTELİMİZE KATILIN</span>
+
+            <h2>Hesap Oluştur</h2>
+
+            <p class="auth-description">
+                Size özel konaklama deneyimimize katılmak için
+                bilgilerinizi eksiksiz doldurun.
+            </p>
+
+            <div class="register-grid">
+
+                <div class="auth-input-group">
+                    <label for="kullaniciAdi">Kullanıcı Adı</label>
+                    <input type="text" id="kullaniciAdi"
+                           placeholder="Kullanıcı adınız" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="sifre">Şifre</label>
+                    <input type="password" id="sifre"
+                           placeholder="En az 6 karakter"
+                           minlength="6" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="ad">Ad</label>
+                    <input type="text" id="ad"
+                           placeholder="Adınız" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="soyad">Soyad</label>
+                    <input type="text" id="soyad"
+                           placeholder="Soyadınız" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="telefon">Telefon</label>
+                    <input type="tel" id="telefon"
+                           placeholder="Telefon numaranız">
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="eposta">E-posta</label>
+                    <input type="email" id="eposta"
+                           placeholder="ornek@mail.com" required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="tcNo">TC Kimlik / Pasaport No</label>
+                    <input type="text" id="tcNo"
+                           placeholder="Kimlik veya pasaport numarası"
+                           required>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="dogumTarihi">Doğum Tarihi</label>
+                    <input type="date" id="dogumTarihi">
+                </div>
+
+            </div>
+
+            <button type="submit" class="auth-submit">
+                HESAP OLUŞTUR
+            </button>
+
+            <p class="form-link">
+                Zaten hesabınız var mı?
+                <a href="login.html">Giriş Yap</a>
+            </p>
+
+        </form>
+    </main>
+
+    <footer class="lux-footer">
+        <p>© 2026 Otel Yönetim Sistemi</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,285 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Otelimiz | Huzurun Adresi</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="lux-header">
+        <a href="index.html" class="lux-logo">
+            <span class="logo-symbol">✧</span>
+            <div>
+                <strong>OTELİMİZ</strong>
+                <small>LUXURY RESORT</small>
+            </div>
+        </a>
+
+        <nav class="lux-nav">
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#odalar">Odalarımız</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#deneyimler">Deneyimler</a>
+        </nav>
+
+        <div class="lux-actions">
+            <a href="login.html">Giriş Yap</a>
+            <a href="register.html" class="lux-register">Kayıt Ol</a>
+        </div>
+    </header>
+
+
+    <!-- HERO / ANA GÖRSEL -->
+    <section class="lux-hero" id="anasayfa">
+
+        <img
+            src="images/otel-dis-manzara.jpg"
+            alt="Otelin havuz ve deniz manzarası"
+            class="lux-hero-bg"
+        >
+
+        <div class="lux-overlay"></div>
+
+        <div class="lux-hero-content">
+            <span class="lux-eyebrow">HAYALİNİZDEKİ TATİL</span>
+
+            <h1>Ufkun Ötesinde Huzuru Keşfedin.</h1>
+
+            <p>
+                Şehrin karmaşasından uzaklaşın.
+                Eşsiz manzaramız ve konforlu odalarımızla
+                unutulmaz bir tatil deneyimi yaşayın.
+            </p>
+
+            <div class="lux-hero-buttons">
+                <a href="#odalar" class="gold-button">Odaları Keşfet</a>
+                <a href="#hakkimizda" class="film-link">Otelimizi Tanıyın →</a>
+            </div>
+        </div>
+
+        <div class="lux-image-caption">
+            <span>DOĞANIN KALBİNDE</span>
+            <span>UNUTULMAZ BİR DENEYİM</span>
+        </div>
+    </section>
+
+
+    <!-- REZERVASYON ALANI -->
+    <section class="lux-booking">
+
+        <div class="booking-field">
+            <label for="girisTarihi">GİRİŞ TARİHİ</label>
+            <input type="date" id="girisTarihi">
+        </div>
+
+        <div class="booking-field">
+            <label for="cikisTarihi">ÇIKIŞ TARİHİ</label>
+            <input type="date" id="cikisTarihi">
+        </div>
+
+        <div class="booking-field">
+            <label for="kisiSayisi">KİŞİ SAYISI</label>
+            <select id="kisiSayisi">
+                <option value="1">1 Kişi</option>
+                <option value="2" selected>2 Kişi</option>
+                <option value="3">3 Kişi</option>
+                <option value="4">4 Kişi</option>
+            </select>
+        </div>
+
+        <div class="booking-field">
+            <label for="odaTipi">ODA TİPİ</label>
+            <select id="odaTipi">
+                <option value="standart">Standart</option>
+                <option value="deluxe">Deluxe</option>
+                <option value="suit">Suit</option>
+            </select>
+        </div>
+
+        <button id="odaAraBtn" type="button">
+            ODA ARA
+        </button>
+
+    </section>
+
+
+    <!-- SCROLL -->
+    <div class="lux-scroll">
+        <span>KEŞFETMEYE DEVAM EDİN</span>
+        <span>↓</span>
+    </div>
+
+
+    <!-- ODALARIMIZ -->
+    <section class="lux-rooms" id="odalar">
+
+        <div class="lux-section-heading">
+            <span>KONAKLAMA</span>
+            <h2>Size Özel Odalarımız</h2>
+            <p>Konfor ve zarafetin buluştuğu yaşam alanlarımızı keşfedin.</p>
+        </div>
+
+        <div class="lux-room-grid">
+
+            <!-- STANDART ODA -->
+            <div class="lux-room-card">
+                <img
+                    src="images/standart-oda.jpg"
+                    alt="Standart oda"
+                >
+
+                <div class="lux-room-info">
+                    <span>KONFORLU KONAKLAMA</span>
+                    <h3>Standart Oda</h3>
+                    <p>
+                        Rahat ve modern tasarımıyla huzurlu
+                        bir konaklama deneyimi.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- DELUXE ODA -->
+            <div class="lux-room-card">
+                <img
+                    src="images/deluxe-oda.jpg"
+                    alt="Deluxe oda"
+                >
+
+                <div class="lux-room-info">
+                    <span>ÜSTÜN KONFOR</span>
+                    <h3>Deluxe Oda</h3>
+                    <p>
+                        Geniş yaşam alanı ve şık detaylarla
+                        ayrıcalıklı bir deneyim.
+                    </p>
+                </div>
+            </div>
+
+
+            <!-- SUIT ODA -->
+            <div class="lux-room-card">
+                <img
+                    src="images/suit-oda.jpg"
+                    alt="Suit oda"
+                >
+
+                <div class="lux-room-info">
+                    <span>ÖZEL DENEYİM</span>
+                    <h3>Suit Oda</h3>
+                    <p>
+                        Lüks ve ferahlığı bir araya getiren
+                        özel yaşam alanı.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- HAKKIMIZDA -->
+    <section class="lux-about" id="hakkimizda">
+
+        <div>
+            <span>OTELİMİZ HAKKINDA</span>
+
+            <h2>Her Detayda Huzur, Her Anında Konfor.</h2>
+
+            <p>
+                Misafirlerimize yalnızca bir konaklama değil,
+                unutulmaz anılar biriktirebilecekleri özel
+                bir deneyim sunuyoruz.
+            </p>
+
+            <p>
+                Modern tasarımımız, kaliteli hizmet anlayışımız
+                ve eşsiz atmosferimizle kendinizi evinizde
+                hissedeceğiniz bir ortam hazırlıyoruz.
+            </p>
+        </div>
+
+    </section>
+
+
+    <!-- DENEYİMLER -->
+    <section class="lux-experiences" id="deneyimler">
+
+        <div class="lux-section-heading">
+            <span>AYRICALIKLARIMIZ</span>
+            <h2>Bir Tatilden Daha Fazlası</h2>
+            <p>Konaklamanızı özel kılan ayrıcalıkları keşfedin.</p>
+        </div>
+
+        <div class="lux-room-grid">
+
+            <div class="lux-room-card">
+                <div class="lux-room-info">
+                    <span>01</span>
+                    <h3>Havuz Keyfi</h3>
+                    <p>
+                        Güneşin ve suyun tadını çıkarabileceğiniz
+                        dinlendirici alanlar.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lux-room-card">
+                <div class="lux-room-info">
+                    <span>02</span>
+                    <h3>Lezzet Deneyimi</h3>
+                    <p>
+                        Özenle hazırlanan lezzetlerle
+                        keyifli yemek deneyimleri.
+                    </p>
+                </div>
+            </div>
+
+            <div class="lux-room-card">
+                <div class="lux-room-info">
+                    <span>03</span>
+                    <h3>Özel Hizmet</h3>
+                    <p>
+                        Konforunuz için düşünen ve
+                        ihtiyaçlarınıza önem veren hizmet.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="lux-footer">
+
+        <div class="lux-logo">
+            <span class="logo-symbol">✧</span>
+            <div>
+                <strong>OTELİMİZ</strong>
+                <small>LUXURY RESORT</small>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <a href="#anasayfa">Ana Sayfa</a>
+            <a href="#odalar">Odalarımız</a>
+            <a href="#hakkimizda">Hakkımızda</a>
+            <a href="#deneyimler">Deneyimler</a>
+            <a href="login.html">Giriş Yap</a>
+        </div>
+
+        <p>© 2026 Otelimiz. Tüm hakları saklıdır.</p>
+
+    </footer>
+
+
+    <script src="js/app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap - Otelimiz</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header class="lux-header auth-header">
+        <a href="index.html" class="lux-logo">
+            <span class="logo-symbol">✧</span>
+            <span>
+                <strong>OTELİMİZ</strong>
+                <small>LUXURY RESORT</small>
+            </span>
+        </a>
+
+        <a href="index.html" class="auth-top-home">← Ana Sayfa</a>
+    </header>
+
+    <main class="auth-container">
+        <form class="auth-form" id="loginForm">
+
+            <span class="auth-eyebrow">HOŞ GELDİNİZ</span>
+
+            <h2>Yeniden Merhaba</h2>
+
+            <p class="auth-description">
+                Otelimizdeki ayrıcalıklı deneyiminize devam etmek için
+                hesabınıza giriş yapın.
+            </p>
+
+            <div class="auth-input-group">
+                <label for="kullaniciAdi">Kullanıcı Adı</label>
+                <input type="text" id="kullaniciAdi"
+                       placeholder="Kullanıcı adınızı girin" required>
+            </div>
+
+            <div class="auth-input-group">
+                <label for="sifre">Şifre</label>
+                <input type="password" id="sifre"
+                       placeholder="Şifrenizi girin" required>
+            </div>
+
+            <button type="submit" class="auth-submit">
+                GİRİŞ YAP
+            </button>
+
+            <p class="form-link">
+                Henüz hesabınız yok mu?
+                <a href="register.html">Kayıt Ol</a>
+            </p>
+
+        </form>
+    </main>
+
+    <footer class="lux-footer">
+        <p>© 2026 Otel Yönetim Sistemi</p>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
