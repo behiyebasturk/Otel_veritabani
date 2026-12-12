@@ -2,13 +2,13 @@
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap');
 
 :root {
-    --cream: #f8f6f1;
-    --white: #ffffff;
-    --dark: #343d35;
-    --gold: #b58e59;
-    --gold-light: #d2b68c;
-    --text: #403b32;
-    --muted: #827b70;
+    --turquoise: #a8e2dc;
+    --turquoise-light: #d4f1ed;
+    --turquoise-dark: #075b57;
+    --turquoise-deep: #064743;
+    --text: #173f3d;
+    --muted: #547775;
+    --white: #f8fffe;
 }
 
 * {
@@ -23,102 +23,80 @@ html {
 
 body {
     font-family: 'DM Sans', sans-serif;
-    background: var(--cream);
+    background: var(--turquoise-light);
     color: var(--text);
 }
 
 a {
-    color: inherit;
     text-decoration: none;
-}
-
-button, input, select {
-    font: inherit;
+    color: inherit;
 }
 
 /* HEADER */
 
 .lux-header {
     min-height: 80px;
-    padding: 12px 5%;
-    background: rgba(250, 249, 245, 0.98);
-    display: grid;
-    grid-template-columns: auto 1fr auto;
+    padding: 12px 7%;
+    background: #e9f8f5;
+    display: flex;
     align-items: center;
-    column-gap: 38px;
+    justify-content: space-between;
     position: relative;
     z-index: 10;
-    border-bottom: 1px solid #eae5dc;
 }
 
 .lux-logo {
     display: flex;
-    align-items: center;
-    gap: 12px;
-    color: var(--dark);
-    white-space: nowrap;
-}
-
-.logo-symbol {
-    font-size: 34px;
-    color: var(--gold);
+    flex-direction: column;
+    color: var(--turquoise-dark);
+    line-height: 1.2;
 }
 
 .lux-logo strong {
-    display: block;
-    font-family: 'Playfair Display', serif;
     font-size: 23px;
-    letter-spacing: 1px;
-    font-weight: 500;
+    letter-spacing: 4px;
 }
 
 .lux-logo small {
-    display: block;
-    color: var(--gold);
-    font-size: 10px;
-    letter-spacing: 3px;
+    font-size: 9px;
+    letter-spacing: 4px;
 }
 
 .lux-nav {
     display: flex;
-    justify-content: center;
     align-items: center;
-    gap: clamp(16px, 2.2vw, 34px);
-    min-width: 0;
+    gap: 30px;
+    margin-left: 55px;
+    margin-right: auto;
 }
 
 .lux-nav a,
 .lux-actions a {
     font-size: 14px;
-    color: var(--text);
-    white-space: nowrap;
-    transition: color 0.3s;
+    color: var(--turquoise-deep);
+    transition: .3s;
 }
 
 .lux-nav a:hover,
 .lux-actions a:hover {
-    color: var(--gold);
+    color: #159d93;
 }
 
 .lux-actions {
     display: flex;
     align-items: center;
-    justify-content: flex-end;
     gap: 22px;
-    white-space: nowrap;
 }
 
 .lux-actions .lux-register {
-    display: inline-block;
-    background: var(--gold);
+    background: var(--turquoise-dark);
     color: white;
     padding: 13px 23px;
     border-radius: 5px;
 }
 
 .lux-actions .lux-register:hover {
-    background: #987344;
-    color: white;
+    background: #07877e;
 }
 
 /* HERO */
@@ -130,9 +108,9 @@ button, input, select {
     display: flex;
     align-items: center;
     overflow: hidden;
-    padding: 0 14%;
+    padding: 0 10%;
     color: white;
-    background: #46554c;
+    background: var(--turquoise-dark);
 }
 
 .lux-hero-bg {
@@ -140,7 +118,6 @@ button, input, select {
     inset: 0;
     width: 100%;
     height: 100%;
-    display: block;
     object-fit: cover;
     object-position: center;
     z-index: 0;
@@ -152,172 +129,134 @@ button, input, select {
     z-index: 1;
     background: linear-gradient(
         90deg,
-        rgba(28, 30, 26, 0.62) 0%,
-        rgba(28, 30, 26, 0.38) 48%,
-        rgba(28, 30, 26, 0.12) 100%
+        rgba(3, 54, 51, .72),
+        rgba(3, 54, 51, .35),
+        rgba(3, 54, 51, .08)
     );
 }
 
 .lux-hero-content {
     position: relative;
     z-index: 2;
-    width: 100%;
     max-width: 650px;
 }
 
 .lux-eyebrow {
     display: block;
     margin-bottom: 22px;
-    color: #f0dfc3;
-    font-size: 13px;
+    color: #a8e9df;
+    font-size: 12px;
     letter-spacing: 3px;
 }
 
 .lux-hero h1 {
     margin-bottom: 22px;
-    color: #fff;
+    color: white;
     font-family: 'Playfair Display', serif;
     font-size: clamp(45px, 5.5vw, 76px);
     font-weight: 400;
     line-height: 1.15;
 }
 
+.lux-hero h1 em {
+    color: #9ce5dc;
+}
+
 .lux-hero-content p {
     max-width: 500px;
     margin-bottom: 30px;
-    color: #f1eee8;
+    color: white;
     font-size: 16px;
     line-height: 1.8;
-}
-
-.lux-hero-buttons {
-    display: flex;
-    align-items: center;
-    gap: 28px;
 }
 
 .gold-button {
     display: inline-block;
     padding: 15px 25px;
-    background: var(--gold);
+    background: var(--turquoise-dark);
     color: white;
     border-radius: 5px;
     font-size: 14px;
-    transition: 0.3s;
+    transition: .3s;
 }
 
 .gold-button:hover {
-    background: #987344;
-    transform: translateY(-2px);
+    background: #07877e;
 }
 
-.film-link {
-    color: white;
-    font-size: 14px;
-    transition: 0.3s;
-}
+/* RESERVATION */
 
-.film-link:hover {
-    color: var(--gold-light);
-}
-
-.lux-image-caption {
-    position: absolute;
-    right: 5%;
-    bottom: 35px;
-    left: 5%;
-    z-index: 2;
-    display: flex;
-    justify-content: space-between;
-    color: #eee8dc;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-/* BOOKING PANEL */
-
-.lux-booking {
+.reservation-section {
     position: relative;
     z-index: 5;
+    width: 100%;
+    padding: 0 7%;
+    margin-top: -38px;
+    margin-bottom: 45px;
+}
+
+.reservation-bar {
+    max-width: 1100px;
+    min-height: 105px;
+    margin: auto;
+    padding: 20px 25px;
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+    grid-template-columns: 1fr 1fr 1fr auto;
     align-items: center;
     gap: 20px;
-    width: 86%;
-    max-width: 1250px;
-    min-height: 112px;
-    margin: -45px auto 0;
-    padding: 22px 25px;
-    background: rgba(255, 255, 255, 0.97);
-    border: 1px solid #e8e1d6;
-    border-radius: 12px;
-    box-shadow: 0 12px 35px rgba(0, 0, 0, 0.10);
+    background: var(--white);
+    border-radius: 9px;
+    box-shadow: 0 12px 35px rgba(0, 70, 65, .12);
 }
 
-.booking-field {
-    min-width: 0;
+.reservation-field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
     padding-right: 15px;
-    border-right: 1px solid #e5dfd5;
+    border-right: 1px solid #d5e9e5;
 }
 
-.booking-field label {
-    display: block;
-    margin-bottom: 9px;
-    color: var(--muted);
-    font-size: 11px;
-    letter-spacing: 1px;
+.reservation-field label {
+    color: #57817c;
+    font-size: 10px;
+    letter-spacing: 1.5px;
 }
 
-.booking-field input,
-.booking-field select {
+.reservation-field input,
+.reservation-field select {
     width: 100%;
     border: none;
     outline: none;
     background: transparent;
-    color: var(--text);
+    color: #174d49;
+    font-family: inherit;
     font-size: 14px;
-    cursor: pointer;
 }
 
-#odaAraBtn {
-    padding: 17px 23px;
+.reservation-button {
     border: none;
     border-radius: 5px;
-    background: var(--gold);
+    padding: 16px 22px;
+    background: var(--turquoise-dark);
     color: white;
-    font-size: 12px;
-    letter-spacing: 0.5px;
-    white-space: nowrap;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-#odaAraBtn:hover {
-    background: #987344;
+.reservation-button:hover {
+    background: #07877e;
 }
 
-/* SCROLL */
+/* ROOMS */
 
-.lux-scroll {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    padding: 35px 0 60px;
-    color: var(--muted);
+.lux-rooms {
+    padding: 85px 7% 110px;
+    background: var(--turquoise);
 }
-
-.lux-scroll span:first-child {
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-.lux-scroll span:last-child {
-    color: var(--gold);
-    font-size: 25px;
-}
-
-/* SECTION HEADINGS */
 
 .lux-section-heading {
     margin-bottom: 50px;
@@ -325,17 +264,21 @@ button, input, select {
 }
 
 .lux-section-heading > span {
-    color: var(--gold);
+    color: var(--turquoise-dark);
     font-size: 11px;
     letter-spacing: 3px;
 }
 
 .lux-section-heading h2 {
     margin: 15px 0;
-    color: var(--dark);
+    color: var(--text);
     font-family: 'Playfair Display', serif;
-    font-size: 43px;
+    font-size: 45px;
     font-weight: 400;
+}
+
+.lux-section-heading h2 em {
+    color: #07877e;
 }
 
 .lux-section-heading p {
@@ -343,17 +286,10 @@ button, input, select {
     font-size: 15px;
 }
 
-/* ROOMS */
-
-.lux-rooms {
-    padding: 75px 7% 110px;
-    background: var(--cream);
-}
-
 .lux-room-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 28px;
+    gap: 25px;
     max-width: 1250px;
     margin: auto;
 }
@@ -361,15 +297,14 @@ button, input, select {
 .lux-room-card {
     min-width: 0;
     overflow: hidden;
-    background: white;
-    border-radius: 8px;
-    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.05);
-    transition: 0.4s;
+    background: var(--white);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 70, 65, .08);
+    transition: .3s;
 }
 
 .lux-room-card:hover {
-    transform: translateY(-7px);
-    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.10);
+    transform: translateY(-6px);
 }
 
 .lux-room-card img {
@@ -377,108 +312,118 @@ button, input, select {
     width: 100%;
     height: 280px;
     object-fit: cover;
-    transition: 0.5s;
-}
-
-.lux-room-card:hover img {
-    transform: scale(1.04);
+    object-position: center;
 }
 
 .lux-room-info {
+    min-height: 220px;
     padding: 25px;
 }
 
 .lux-room-info span {
-    color: var(--gold);
+    color: var(--turquoise-dark);
     font-size: 10px;
     letter-spacing: 2px;
 }
 
 .lux-room-info h3 {
     margin: 12px 0 8px;
-    color: var(--dark);
+    color: var(--text);
     font-family: 'Playfair Display', serif;
     font-size: 25px;
     font-weight: 500;
 }
 
 .lux-room-info p {
+    min-height: 55px;
     color: var(--muted);
     font-size: 14px;
     line-height: 1.7;
 }
 
+.lux-room-info a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #07877e;
+    font-size: 14px;
+    font-weight: 600;
+}
+
 /* ABOUT */
 
 .lux-about {
-    padding: 120px 20px;
-    background: #eaece5;
-    text-align: center;
+    padding: 90px 7%;
+    background: #c4ece7;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 60px;
 }
 
-.lux-about > div {
-    max-width: 760px;
-    margin: auto;
-}
-
-.lux-about > div > span {
-    color: var(--gold);
+.about-content > span {
+    color: var(--turquoise-dark);
     font-size: 11px;
     letter-spacing: 3px;
 }
 
 .lux-about h2 {
-    margin: 22px 0;
-    color: var(--dark);
+    margin: 20px 0;
+    color: var(--text);
     font-family: 'Playfair Display', serif;
     font-size: 48px;
     font-weight: 400;
-    line-height: 1.3;
+}
+
+.lux-about h2 em {
+    color: #07877e;
 }
 
 .lux-about p {
-    max-width: 650px;
-    margin: 0 auto 14px;
-    color: var(--muted);
+    max-width: 500px;
+    color: #315f5c;
     line-height: 1.8;
 }
 
-/* EXPERIENCES */
-
-.lux-experiences {
-    padding: 110px 7%;
-    background: var(--cream);
-    text-align: center;
+.about-card {
+    min-height: 265px;
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(120deg, #075b57, #139b91);
+    color: white;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 80, 75, .12);
 }
 
-.lux-experiences h2 {
-    margin: 18px 0;
-    color: var(--dark);
-    font-family: 'Playfair Display', serif;
-    font-size: 43px;
-    font-weight: 400;
+.about-card .about-label {
+    margin-bottom: 22px;
+    color: #a8e9df;
+    font-size: 12px;
+    letter-spacing: 3px;
 }
 
-.lux-experiences > p {
-    color: var(--muted);
+.about-card h2 {
+    color: white;
+    font-size: 28px;
 }
 
 /* FOOTER */
 
 .lux-footer {
-    padding: 55px 7% 30px;
-    background: #303d35;
+    padding: 50px 7% 30px;
+    background: #064743;
     color: white;
     text-align: center;
 }
 
-.lux-footer .lux-logo {
-    justify-content: center;
-    color: white;
+.lux-footer h2 {
+    letter-spacing: 4px;
 }
 
-.lux-footer .lux-logo strong {
-    color: white;
+.lux-footer p {
+    margin-top: 12px;
+    color: #b9e7e2;
 }
 
 .footer-links {
@@ -490,222 +435,192 @@ button, input, select {
 }
 
 .footer-links a {
-    color: #e1ded6;
+    color: white;
     font-size: 13px;
-    transition: 0.3s;
 }
 
-.footer-links a:hover {
-    color: var(--gold-light);
+/* LOGIN AND REGISTER */
+
+.auth-body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a8e2dc, #d4f1ed);
 }
 
-.lux-footer > p {
-    padding-top: 25px;
-    border-top: 1px solid rgba(255, 255, 255, 0.15);
-    color: #c6c2b9;
-    font-size: 12px;
+.back-home {
+    color: var(--turquoise-dark);
+    font-size: 14px;
 }
-
-/* LOGIN / REGISTER */
 
 .auth-container {
+    min-height: calc(100vh - 80px);
     display: flex;
     align-items: center;
     justify-content: center;
-    min-height: 75vh;
-    padding: 60px 20px;
-    background: #f7f5ef;
+    padding: 45px 20px;
 }
 
-.auth-card,
-.auth-form {
+.auth-card {
     width: 100%;
-    max-width: 460px;
-    padding: 42px;
-    background: #fffefa;
-    border: 1px solid #e9e2d5;
-    border-radius: 5px;
-    box-shadow: 0 15px 45px rgba(45, 55, 43, 0.08);
+    max-width: 470px;
+    padding: 40px;
+    background: #f8fffe;
+    border-radius: 12px;
+    box-shadow: 0 15px 45px rgba(0, 70, 65, .13);
 }
 
-.auth-card h2,
-.auth-form h2 {
-    margin-bottom: 12px;
-    color: #293b30;
-    font-family: 'Playfair Display', Georgia, serif;
-    font-size: 34px;
-    font-weight: 400;
+.register-card {
+    max-width: 550px;
+}
+
+.auth-heading {
+    margin-bottom: 30px;
     text-align: center;
 }
 
-.auth-card > p,
-.auth-description {
-    margin-bottom: 28px;
-    color: #77766f;
-    font-size: 14px;
-    line-height: 1.7;
-    text-align: center;
-}
-
-.auth-eyebrow {
-    display: block;
-    margin-bottom: 15px;
-    color: #a58a55;
+.auth-heading span {
+    color: #07877e;
     font-size: 11px;
     letter-spacing: 3px;
-    text-align: center;
 }
 
-.auth-card label {
-    display: block;
-    margin-bottom: 7px;
-    color: #354438;
-    font-size: 13px;
+.auth-heading h1 {
+    margin: 15px 0 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 400;
+    color: var(--text);
 }
 
-.auth-card input,
-.auth-input-group input {
-    width: 100%;
-    padding: 14px;
-    border: 1px solid #ded9ce;
-    background: white;
+.auth-heading h1 em {
+    color: #07877e;
+}
+
+.auth-heading p {
+    color: var(--muted);
     font-size: 14px;
-    outline: none;
+    line-height: 1.6;
 }
 
-.auth-card input {
-    margin-bottom: 20px;
-}
-
-.auth-input-group {
+.auth-input {
     display: flex;
     flex-direction: column;
-    gap: 9px;
-    margin-bottom: 22px;
+    gap: 8px;
+    margin-bottom: 18px;
 }
 
-.auth-input-group label {
-    color: #354438;
+.auth-input label {
+    color: var(--turquoise-deep);
     font-size: 13px;
+    font-weight: 600;
 }
 
-.auth-card input:focus,
-.auth-input-group input:focus {
-    border-color: var(--gold);
+.auth-input input {
+    width: 100%;
+    padding: 14px;
+    border: 1px solid #c8e4df;
+    border-radius: 6px;
+    outline: none;
+    background: white;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 14px;
 }
 
-.auth-card button,
-.auth-submit {
+.auth-input input:focus {
+    border-color: #07877e;
+    box-shadow: 0 0 0 3px rgba(7, 135, 126, .1);
+}
+
+.auth-two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+.auth-button {
     width: 100%;
     padding: 15px;
     margin-top: 8px;
     border: none;
-    background: #293b30;
+    border-radius: 6px;
+    background: var(--turquoise-dark);
     color: white;
-    font-size: 13px;
-    letter-spacing: 1px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
     cursor: pointer;
-    transition: 0.3s;
+    transition: .3s;
 }
 
-.auth-card button:hover,
-.auth-submit:hover {
-    background: #a58a55;
+.auth-button:hover {
+    background: #07877e;
 }
 
-.auth-card a,
-.form-link a {
-    color: #9a804d;
-}
-
-.form-link {
+.auth-switch {
     margin-top: 25px;
-    color: #77766f;
-    font-size: 13px;
+    color: var(--muted);
     text-align: center;
+    font-size: 14px;
 }
 
-.auth-home-link {
-    display: block;
-    margin-top: 22px;
-    color: #77766f;
-    font-size: 12px;
-    text-align: center;
-}
-
-.register-form {
-    max-width: 680px;
-}
-
-.register-form .auth-description {
-    margin-bottom: 28px;
-}
-
-.register-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 0 22px;
-}
-
-.register-form .auth-input-group {
-    margin-bottom: 18px;
-}
-
-.register-form input {
-    min-width: 0;
+.auth-switch a {
+    color: #07877e;
+    font-weight: 700;
 }
 
 /* RESPONSIVE */
 
-@media (max-width: 1050px) {
+@media (max-width: 900px) {
     .lux-header {
-        column-gap: 20px;
-        padding-right: 3%;
-        padding-left: 3%;
-    }
-
-    .lux-nav {
-        gap: 16px;
-    }
-
-    .lux-actions {
-        gap: 12px;
-    }
-
-    .lux-booking {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
-    .lux-room-grid {
+        flex-wrap: wrap;
         gap: 18px;
     }
 
-    .lux-hero {
-        padding-right: 8%;
-        padding-left: 8%;
+    .lux-nav {
+        margin-left: 0;
+        gap: 16px;
+    }
+
+    .lux-room-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .lux-about {
+        grid-template-columns: 1fr;
     }
 }
 
-@media (max-width: 760px) {
+@media (max-width: 700px) {
+    .reservation-section {
+        margin-top: -20px;
+    }
+
+    .reservation-bar {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .reservation-field {
+        border-right: none;
+        border-bottom: 1px solid #d5e9e5;
+        padding: 0 0 12px;
+    }
+
+    .reservation-button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 600px) {
     .lux-header {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        gap: 16px;
-        padding: 16px 5%;
+        justify-content: center;
     }
 
     .lux-nav {
         order: 3;
         width: 100%;
-        flex-wrap: wrap;
         justify-content: center;
-        gap: 14px 20px;
-    }
-
-    .lux-nav a,
-    .lux-actions a {
-        font-size: 12px;
+        flex-wrap: wrap;
     }
 
     .lux-actions {
@@ -713,117 +628,32 @@ button, input, select {
     }
 
     .lux-hero {
-        height: 600px;
         min-height: 540px;
         padding: 0 7%;
     }
 
-    .lux-hero h1 {
-        font-size: 45px;
-    }
-
-    .lux-hero-content p {
-        font-size: 14px;
-    }
-
-    .lux-hero-buttons {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
-
-    .lux-image-caption {
-        font-size: 8px;
-        letter-spacing: 1px;
-    }
-
-    .lux-booking {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        width: 92%;
-        margin-top: -30px;
-        padding: 25px;
-    }
-
-    .booking-field {
-        padding-right: 0;
-        padding-bottom: 15px;
-        border-right: none;
-        border-bottom: 1px solid #e5dfd5;
-    }
-
-    #odaAraBtn {
-        width: 100%;
-    }
-
     .lux-room-grid {
         grid-template-columns: 1fr;
-    }
-
-    .lux-section-heading h2,
-    .lux-experiences h2 {
-        font-size: 34px;
     }
 
     .lux-room-card img {
         height: 250px;
     }
 
-    .lux-about h2 {
+    .lux-section-heading h2 {
         font-size: 35px;
     }
 
-    .footer-links {
-        gap: 15px;
-    }
-}
-
-@media (max-width: 500px) {
-    .auth-card,
-    .auth-form {
-        padding: 30px 22px;
+    .lux-about h2 {
+        font-size: 36px;
     }
 
-    .auth-card h2,
-    .auth-form h2 {
-        font-size: 29px;
+    .auth-card {
+        padding: 25px;
     }
 
-    .register-grid {
+    .auth-two-columns {
         grid-template-columns: 1fr;
+        gap: 0;
     }
-}
-
-
-/* AUTH SAYFALARI ÜST MENÜSÜ */
-
-.auth-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    min-height: 82px;
-    padding: 12px 7%;
-}
-
-.auth-header .auth-top-home {
-    color: var(--dark);
-    font-size: 14px;
-    padding: 11px 18px;
-    border: 1px solid #ded6c8;
-    border-radius: 4px;
-    transition: 0.3s;
-}
-
-.auth-header .auth-top-home:hover {
-    background: var(--dark);
-    color: white;
-    border-color: var(--dark);
-}
-
-.auth-container {
-    min-height: calc(100vh - 155px);
-    padding: 65px 20px;
-}
-
-.auth-form {
-    border-radius: 10px;
 }

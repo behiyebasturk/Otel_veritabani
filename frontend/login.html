@@ -4,63 +4,63 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Giriş Yap - Otelimiz</title>
+    <title>Giriş Yap | Turkuaz Hotel</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
-<body>
+<body class="auth-body">
 
-    <header class="lux-header auth-header">
-        <a href="index.html" class="lux-logo">
-            <span class="logo-symbol">✧</span>
-            <span>
-                <strong>OTELİMİZ</strong>
-                <small>LUXURY RESORT</small>
-            </span>
-        </a>
+<header class="lux-header">
+    <a href="index.html" class="lux-logo">
+        <strong>TURKUAZ</strong>
+        <small>HOTEL</small>
+    </a>
 
-        <a href="index.html" class="auth-top-home">← Ana Sayfa</a>
-    </header>
+    <a href="index.html" class="back-home">← Ana Sayfa</a>
+</header>
 
-    <main class="auth-container">
-        <form class="auth-form" id="loginForm">
+<main class="auth-container">
 
-            <span class="auth-eyebrow">HOŞ GELDİNİZ</span>
+    <section class="auth-card">
+        <div class="auth-heading">
+            <span>TURKUAZ HOTEL</span>
+            <h1>Tekrar <em>hoş geldiniz.</em></h1>
+            <p>Hesabınıza giriş yaparak devam edin.</p>
+        </div>
 
-            <h2>Yeniden Merhaba</h2>
+        <form id="loginForm">
 
-            <p class="auth-description">
-                Otelimizdeki ayrıcalıklı deneyiminize devam etmek için
-                hesabınıza giriş yapın.
-            </p>
-
-            <div class="auth-input-group">
+            <div class="auth-input">
                 <label for="kullaniciAdi">Kullanıcı Adı</label>
-                <input type="text" id="kullaniciAdi"
-                       placeholder="Kullanıcı adınızı girin" required>
+                <input
+                    type="text"
+                    id="kullaniciAdi"
+                    placeholder="Kullanıcı adınızı girin"
+                    required>
             </div>
 
-            <div class="auth-input-group">
+            <div class="auth-input">
                 <label for="sifre">Şifre</label>
-                <input type="password" id="sifre"
-                       placeholder="Şifrenizi girin" required>
+                <input
+                    type="password"
+                    id="sifre"
+                    placeholder="Şifrenizi girin"
+                    required>
             </div>
 
-            <button type="submit" class="auth-submit">
-                GİRİŞ YAP
+            <button type="submit" class="auth-button">
+                Giriş Yap
             </button>
 
-            <p class="form-link">
-                Henüz hesabınız yok mu?
-                <a href="register.html">Kayıt Ol</a>
-            </p>
-
         </form>
-    </main>
 
-    <footer class="lux-footer">
-        <p>© 2026 Otel Yönetim Sistemi</p>
-    </footer>
+        <p class="auth-switch">
+            Hesabınız yok mu?
+            <a href="register.html">Kayıt Ol</a>
+        </p>
+    </section>
 
-    <script src="js/app.js"></script>
+</main>
+
+<script src="js/app.js"></script>
 </body>
 </html>

@@ -1,7 +1,58 @@
 
 const API_URL = "http://localhost:8080";
 
-// Kayıt işlemi
+// TARİH KONTROLÜ
+const checkin = document.getElementById("checkin");
+const checkout = document.getElementById("checkout");
+
+if (checkin && checkout) {
+    const today = new Date().toISOString().split("T")[0];
+
+    checkin.min = today;
+    checkout.min = today;
+
+    checkin.addEventListener("change", function () {
+        checkout.min = checkin.value;
+
+        if (checkout.value && checkout.value <= checkin.value) {
+            checkout.value = "";
+        }
+    });
+}
+
+// REZERVASYON FORMU
+const reservationForm = document.getElementById("reservationForm");
+
+if (reservationForm) {
+    reservationForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+
+        if (!checkin.value || !checkout.value) {
+            alert("Lütfen giriş ve çıkış tarihlerini seçin.");
+            return;
+        }
+
+        if (checkout.value <= checkin.value) {
+            alert("Çıkış tarihi giriş tarihinden sonra olmalıdır.");
+            return;
+        }
+
+        const rezervasyonBilgisi = {
+            girisTarihi: checkin.value,
+            cikisTarihi: checkout.value,
+            misafirSayisi: document.getElementById("guests").value
+        };
+
+        sessionStorage.setItem(
+            "rezervasyonBilgisi",
+            JSON.stringify(rezervasyonBilgisi)
+        );
+
+        alert("Bilgileriniz alındı. Müsaitlik kontrolünü backend'e bağlayacağız.");
+    });
+}
+
+// KAYIT FORMU
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
@@ -45,8 +96,7 @@ if (registerForm) {
     });
 }
 
-
-// Giriş işlemi
+// GİRİŞ FORMU
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
@@ -78,12 +128,15 @@ if (loginForm) {
 
             if (!token) {
                 console.error("Giriş yanıtı:", sonuc);
-                alert("Giriş yanıtında token bulunamadı.");
+                alert("Giriş yanıtında token bulunamadı. Backend yanıtını kontrol etmeliyiz.");
                 return;
             }
 
             localStorage.setItem("token", token);
-            localStorage.setItem("kullaniciAdi", sonuc.kullaniciAdi || kullanici.kullaniciAdi);
+            localStorage.setItem(
+                "kullaniciAdi",
+                sonuc.kullaniciAdi || kullanici.kullaniciAdi
+            );
             localStorage.setItem("rol", sonuc.rol || "");
 
             alert("Giriş başarılı!");
