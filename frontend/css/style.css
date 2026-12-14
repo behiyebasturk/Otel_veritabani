@@ -657,3 +657,151 @@ a {
         gap: 0;
     }
 }
+
+
+/* =================================
+   MÜSAİT ODA ARAMA SONUÇLARI
+================================= */
+
+.search-results {
+    display: none;
+    padding: 85px 7% 100px;
+    background: #e9f8f5;
+}
+
+.search-results .lux-section-heading {
+    margin-bottom: 45px;
+}
+
+.search-results .lux-section-heading h2 {
+    color: var(--text);
+}
+
+#searchMessage {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+.available-room-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+    max-width: 1250px;
+    margin: auto;
+}
+
+.available-room-card {
+    min-width: 0;
+    padding: 28px;
+    background: var(--white);
+    border: 1px solid #c8e4df;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(0, 70, 65, .08);
+    transition: .3s;
+}
+
+.available-room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 70, 65, .13);
+}
+
+.available-room-type {
+    display: inline-block;
+    margin-bottom: 14px;
+    color: var(--turquoise-dark);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.available-room-card h3 {
+    margin-bottom: 22px;
+    color: var(--text);
+    font-family: 'Playfair Display', serif;
+    font-size: 25px;
+    font-weight: 500;
+}
+
+.room-details {
+    padding-bottom: 18px;
+}
+
+.room-details p {
+    margin: 12px 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.room-details strong {
+    color: var(--text);
+}
+
+.room-total-price {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding-top: 18px;
+    border-top: 1px solid #d5e9e5;
+}
+
+.room-total-price span {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.room-total-price strong {
+    color: var(--turquoise-dark);
+    font-size: 25px;
+    font-weight: 700;
+}
+
+/* RESPONSIVE - MÜSAİT ODALAR */
+
+@media (max-width: 900px) {
+    .available-room-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .search-results {
+        padding: 55px 5%;
+    }
+
+    .available-room-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* REZERVASYON BUTONU */
+
+.reserve-room-btn {
+    display: inline-block;
+    width: 100%;
+    margin-top: 18px;
+    padding: 13px 20px;
+
+    background-color: #0b4946;
+    color: #ffffff;
+
+    border: 1px solid #0b4946;
+    border-radius: 6px;
+
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 500;
+
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.reserve-room-btn:hover {
+    background-color: #ffffff;
+    color: #0b4946;
+}
+
+.reserve-room-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}

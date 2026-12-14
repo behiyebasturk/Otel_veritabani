@@ -1,18 +1,26 @@
+
 USE otel_db;
 
 DROP PROCEDURE IF EXISTS sp_bos_oda_listesi;
 DROP PROCEDURE IF EXISTS sp_aylik_rapor;
 
 DELIMITER $$
+
 CREATE PROCEDURE sp_bos_oda_listesi(
     IN p_giris DATE,
     IN p_cikis DATE,
-    IN p_tip_adi VARCHAR(30)
+    IN p_tip_adi VARCHAR(30),
+    IN p_misafir_sayisi INT
 )
 BEGIN
     IF p_giris IS NULL OR p_cikis IS NULL OR p_cikis <= p_giris THEN
         SIGNAL SQLSTATE '45000'
         SET MESSAGE_TEXT = 'Cikis tarihi giris tarihinden sonra olmali!';
+    END IF;
+
+    IF p_misafir_sayisi IS NULL OR p_misafir_sayisi < 1 THEN
+        SIGNAL SQLSTATE '45000'
+        SET MESSAGE_TEXT = 'Misafir sayisi en az 1 olmalidir!';
     END IF;
 
     WITH RECURSIVE geceler AS (
@@ -47,6 +55,7 @@ BEGIN
     JOIN fiyat f ON f.oda_tipi_id = t.oda_tipi_id
     WHERE o.durum <> 'bakimda'
       AND (p_tip_adi IS NULL OR t.tip_adi = p_tip_adi)
+      AND t.kapasite >= p_misafir_sayisi
       AND NOT EXISTS (
           SELECT 1
           FROM REZERVASYON r
@@ -134,6 +143,4 @@ END$$
 
 DELIMITER ;
 
-SHOW PROCEDURE STATUS WHERE Db = 'otel_db';  
-
-
+SHOW PROCEDURE STATUS WHERE Db = 'otel_db';

@@ -20,6 +20,7 @@
         <a href="#odalar">Odalarımız</a>
         <a href="#otelimiz">Otelimiz</a>
         <a href="#iletisim">İletişim</a>
+        <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
     </nav>
 
     <div class="lux-actions">
@@ -49,6 +50,7 @@
     </div>
 </section>
 
+<!-- ODA ARAMA FORMU -->
 <section class="reservation-section">
     <form class="reservation-bar" id="reservationForm">
 
@@ -64,7 +66,7 @@
 
         <div class="reservation-field">
             <label for="guests">MİSAFİR SAYISI</label>
-            <select id="guests">
+            <select id="guests" required>
                 <option value="1">1 kişi</option>
                 <option value="2" selected>2 kişi</option>
                 <option value="3">3 kişi</option>
@@ -80,6 +82,18 @@
     </form>
 </section>
 
+<!-- API'DEN GELEN ODALAR -->
+<section class="search-results" id="searchResults">
+    <div class="lux-section-heading">
+        <span>ODALARIMIZ</span>
+        <h2>Size uygun <em>odalar.</em></h2>
+        <p id="searchMessage"></p>
+    </div>
+
+    <div class="available-room-grid" id="roomResults"></div>
+</section>
+
+<!-- ODA TANITIMLARI -->
 <section class="lux-rooms" id="odalar">
 
     <div class="lux-section-heading">
@@ -135,6 +149,7 @@
     </div>
 </section>
 
+<!-- OTELİMİZ -->
 <section class="lux-about" id="otelimiz">
 
     <div class="about-content">
@@ -154,6 +169,7 @@
 
 </section>
 
+<!-- FOOTER -->
 <footer class="lux-footer" id="iletisim">
     <h2>TURKUAZ HOTEL</h2>
     <p>Konforun ve huzurun adresi.</p>
@@ -163,6 +179,7 @@
         <a href="#odalar">Odalarımız</a>
         <a href="#otelimiz">Otelimiz</a>
         <a href="login.html">Giriş Yap</a>
+        <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
     </div>
 </footer>
 

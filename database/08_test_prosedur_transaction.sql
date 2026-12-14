@@ -1,9 +1,9 @@
 USE otel_db;
 
-CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', NULL);
-CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', 'deluxe');
+CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', NULL, 1);
+CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', 'deluxe', 1);
 
-CALL sp_bos_oda_listesi('2027-07-15', '2027-07-10', NULL);  -- hata verir(cikiş tarihi girişten önce)
+CALL sp_bos_oda_listesi('2027-07-15', '2027-07-10', NULL, 1);  -- hata verir(cikiş tarihi girişten önce)
 
 INSERT INTO REZERVASYON (
     misafir_id, oda_id, giris_tarihi, cikis_tarihi, kisi_sayisi, durum
@@ -15,7 +15,7 @@ VALUES (
 
 SET @r_a4 = LAST_INSERT_ID();
 
-CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', 'standart');
+CALL sp_bos_oda_listesi('2027-07-10', '2027-07-15', 'standart', 1);
 
 DELETE FROM REZERVASYON 
 WHERE rezervasyon_id = @r_a4;
