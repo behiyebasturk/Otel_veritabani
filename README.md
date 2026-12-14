@@ -113,7 +113,7 @@ Son güncelleme: 16 Ekim 2026
 | İndeksler |Tamamlandı |
 | Örnek veri |Tamamlandı |
 | `database/test_senaryolari.sql` | Başlanmadı |
-| Arka uç API | Başlanmadı |
-| Ön yüz | Başlanmadı |
+| Arka uç API | Kısmen Tamamlandı |
+| Ön yüz | Kısmen Tamamlandı |
 | Postman koleksiyonu, rapor, tanıtım videosu | Başlanmadı |
 
