@@ -1,4 +1,3 @@
-
 USE otel_db;
 
 DROP PROCEDURE IF EXISTS sp_bos_oda_listesi;
