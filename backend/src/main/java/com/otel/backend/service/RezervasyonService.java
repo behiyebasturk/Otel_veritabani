@@ -20,19 +20,22 @@ public class RezervasyonService {
     private final KullaniciRepository kullaniciRepository;
     private final OdaRepository odaRepository;
     private final OdaTipiRepository odaTipiRepository;
+    private final KonaklamaRepository konaklamaRepository;
 
     public RezervasyonService(
             RezervasyonRepository rezervasyonRepository,
             RezervasyonDetayRepository rezervasyonDetayRepository,
             KullaniciRepository kullaniciRepository,
             OdaRepository odaRepository,
-            OdaTipiRepository odaTipiRepository) {
+            OdaTipiRepository odaTipiRepository,
+            KonaklamaRepository konaklamaRepository) {
 
         this.rezervasyonRepository = rezervasyonRepository;
         this.rezervasyonDetayRepository = rezervasyonDetayRepository;
         this.kullaniciRepository = kullaniciRepository;
         this.odaRepository = odaRepository;
         this.odaTipiRepository = odaTipiRepository;
+        this.konaklamaRepository = konaklamaRepository;
     }
 
     // REZERVASYON OLUŞTURMA
@@ -76,7 +79,6 @@ public class RezervasyonService {
 
         if (kullanici.getRol() != Rol.misafir ||
             kullanici.getMisafirId() == null) {
-
             throw new RuntimeException(
                     "Bu işlem yalnızca misafir hesabıyla yapılabilir.");
         }
@@ -119,12 +121,70 @@ public class RezervasyonService {
 
         if (kullanici.getRol() != Rol.misafir ||
             kullanici.getMisafirId() == null) {
-
             throw new RuntimeException(
                     "Bu işlem yalnızca misafir hesabıyla yapılabilir.");
         }
 
         return rezervasyonDetayRepository.rezervasyonlariGetir(
+                kullanici.getMisafirId());
+    }
+
+    // REZERVASYON İPTAL ETME
+    @Transactional
+    public Rezervasyon rezervasyonuIptalEt(
+            Integer rezervasyonId,
+            String kullaniciAdi) {
+
+        Kullanici kullanici = kullaniciRepository
+                .findByKullaniciAdi(kullaniciAdi)
+                .orElseThrow(() ->
+                        new RuntimeException("Kullanıcı bulunamadı."));
+
+        if (kullanici.getRol() != Rol.misafir ||
+            kullanici.getMisafirId() == null) {
+            throw new RuntimeException(
+                    "Bu işlem yalnızca misafir hesabıyla yapılabilir.");
+        }
+
+        Rezervasyon rezervasyon = rezervasyonRepository
+                .findById(rezervasyonId)
+                .orElseThrow(() ->
+                        new RuntimeException("Rezervasyon bulunamadı."));
+
+        if (!rezervasyon.getMisafirId()
+                .equals(kullanici.getMisafirId())) {
+            throw new RuntimeException(
+                    "Bu rezervasyonu iptal etme yetkiniz yok.");
+        }
+
+        if (rezervasyon.getDurum() != RezervasyonDurum.beklemede &&
+            rezervasyon.getDurum() != RezervasyonDurum.onayli) {
+            throw new RuntimeException(
+                    "Bu rezervasyon iptal edilemez.");
+        }
+
+        rezervasyon.setDurum(RezervasyonDurum.iptal);
+
+        return rezervasyonRepository.save(rezervasyon);
+    }
+
+    // GEÇMİŞ KONAKLAMALARI GETİRME
+    @Transactional(readOnly = true)
+    public List<Konaklama> gecmisKonaklamalariGetir(
+            String kullaniciAdi) {
+
+        Kullanici kullanici = kullaniciRepository
+                .findByKullaniciAdi(kullaniciAdi)
+                .orElseThrow(() ->
+                        new RuntimeException("Kullanıcı bulunamadı."));
+
+        if (kullanici.getRol() != Rol.misafir ||
+            kullanici.getMisafirId() == null) {
+            throw new RuntimeException(
+                    "Bu işlem yalnızca misafir hesabıyla yapılabilir.");
+        }
+
+        return konaklamaRepository.gecmisKonaklamalariGetir(
                 kullanici.getMisafirId());
     }
 }
