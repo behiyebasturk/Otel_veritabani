@@ -1,3 +1,4 @@
+
 package com.otel.backend.entity;
 
 import jakarta.persistence.*;
@@ -12,18 +13,33 @@ public class EkHizmet {
     @Column(name = "ek_hizmet_id")
     private Integer id;
 
-    @Column(name = "hizmet_adi", nullable = false, unique = true)
+    @Column(name = "hizmet_ek_hizmet_adi", nullable = false, unique = true)
     private String hizmetAdi;
 
     @Column(name = "birim_fiyat", nullable = false)
     private BigDecimal birimFiyat;
 
-    public Integer getId() { return id; }
-    public void setId(Integer id) { this.id = id; }
+    public Integer getId() {
+        return id;
+    }
 
-    public String getHizmetAdi() { return hizmetAdi; }
-    public void setHizmetAdi(String hizmetAdi) { this.hizmetAdi = hizmetAdi; }
+    public void setId(Integer id) {
+        this.id = id;
+    }
 
-    public BigDecimal getBirimFiyat() { return birimFiyat; }
-    public void setBirimFiyat(BigDecimal birimFiyat) { this.birimFiyat = birimFiyat; }
+    public String getHizmetAdi() {
+        return hizmetAdi;
+    }
+
+    public void setHizmetAdi(String hizmetAdi) {
+        this.hizmetAdi = hizmetAdi;
+    }
+
+    public BigDecimal getBirimFiyat() {
+        return birimFiyat;
+    }
+
+    public void setBirimFiyat(BigDecimal birimFiyat) {
+        this.birimFiyat = birimFiyat;
+    }
 }

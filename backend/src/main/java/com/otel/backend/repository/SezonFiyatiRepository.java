@@ -1,3 +1,4 @@
+
 package com.otel.backend.repository;
 
 import com.otel.backend.entity.SezonFiyati;
@@ -6,17 +7,35 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 
 import java.time.LocalDate;
+import java.util.Optional;
 
-public interface SezonFiyatiRepository extends JpaRepository<SezonFiyati, Integer> {
+public interface SezonFiyatiRepository
+        extends JpaRepository<SezonFiyati, Integer> {
 
-    // Ayni oda tipinde, verilen araliga degen baska bir sezon var mi?
-    @Query("select count(s) > 0 from SezonFiyati s " +
-           "where s.odaTipiId = :tip " +
-           "and s.baslangicTarihi <= :bitis " +
-           "and s.bitisTarihi >= :baslangic " +
-           "and s.id <> :haricId")
-    boolean cakisanVarMi(@Param("tip") Integer tip,
-                         @Param("baslangic") LocalDate baslangic,
-                         @Param("bitis") LocalDate bitis,
-                         @Param("haricId") Integer haricId);
+    @Query("""
+        SELECT COUNT(s) > 0
+        FROM SezonFiyati s
+        WHERE s.odaTipiId = :tip
+          AND s.baslangicTarihi <= :bitis
+          AND s.bitisTarihi >= :baslangic
+          AND s.id <> :haricId
+    """)
+    boolean cakisanVarMi(
+            @Param("tip") Integer tip,
+            @Param("baslangic") LocalDate baslangic,
+            @Param("bitis") LocalDate bitis,
+            @Param("haricId") Integer haricId
+    );
+
+    @Query("""
+        SELECT s
+        FROM SezonFiyati s
+        WHERE s.odaTipiId = :odaTipiId
+          AND s.baslangicTarihi <= :tarih
+          AND s.bitisTarihi > :tarih
+    """)
+    Optional<SezonFiyati> tariheGoreFiyatGetir(
+            @Param("odaTipiId") Integer odaTipiId,
+            @Param("tarih") LocalDate tarih
+    );
 }
