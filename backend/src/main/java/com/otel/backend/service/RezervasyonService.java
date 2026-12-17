@@ -168,6 +168,43 @@ public class RezervasyonService {
         return rezervasyonRepository.save(rezervasyon);
     }
 
+    // REZERVASYON ONAYLAMA
+    @Transactional
+    public Rezervasyon rezervasyonuOnayla(
+            Integer rezervasyonId,
+            String kullaniciAdi) {
+
+        Kullanici personel = kullaniciRepository
+                .findByKullaniciAdi(kullaniciAdi)
+                .orElseThrow(() ->
+                        new RuntimeException("Kullanıcı bulunamadı."));
+
+        if (personel.getRol() != Rol.resepsiyon &&
+            personel.getRol() != Rol.yonetici) {
+            throw new RuntimeException(
+                    "Bu işlem için yetkiniz yok.");
+        }
+
+        if (personel.getPersonelId() == null) {
+            throw new RuntimeException(
+                    "Personel bilgisi bulunamadı.");
+        }
+
+        Rezervasyon rezervasyon = rezervasyonRepository
+                .findById(rezervasyonId)
+                .orElseThrow(() ->
+                        new RuntimeException("Rezervasyon bulunamadı."));
+
+        if (rezervasyon.getDurum() != RezervasyonDurum.beklemede) {
+            throw new RuntimeException(
+                    "Yalnızca beklemedeki rezervasyonlar onaylanabilir.");
+        }
+
+        rezervasyon.setDurum(RezervasyonDurum.onayli);
+
+        return rezervasyonRepository.save(rezervasyon);
+    }
+
     // GEÇMİŞ KONAKLAMALARI GETİRME
     @Transactional(readOnly = true)
     public List<Konaklama> gecmisKonaklamalariGetir(

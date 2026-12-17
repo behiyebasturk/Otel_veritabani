@@ -15,14 +15,18 @@ public class KonaklamaService {
     private final KonaklamaRepository konaklamaRepository;
     private final RezervasyonRepository rezervasyonRepository;
     private final KullaniciRepository kullaniciRepository;
+    private final TemizlikKaydiRepository temizlikKaydiRepository;
 
     public KonaklamaService(
             KonaklamaRepository konaklamaRepository,
             RezervasyonRepository rezervasyonRepository,
-            KullaniciRepository kullaniciRepository) {
+            KullaniciRepository kullaniciRepository,
+            TemizlikKaydiRepository temizlikKaydiRepository) {
+
         this.konaklamaRepository = konaklamaRepository;
         this.rezervasyonRepository = rezervasyonRepository;
         this.kullaniciRepository = kullaniciRepository;
+        this.temizlikKaydiRepository = temizlikKaydiRepository;
     }
 
     // PERSONEL KONTROLÜ
@@ -110,13 +114,28 @@ public class KonaklamaService {
                         new RuntimeException(
                                 "Açık konaklama kaydı bulunamadı."));
 
+        // Konaklamayı kapat
         konaklama.setGercekCikis(LocalDateTime.now());
         konaklama.setPersonelId(personel.getPersonelId());
 
+        // Rezervasyonu tamamlandı olarak işaretle
         rezervasyon.setDurum(RezervasyonDurum.tamamlandi);
 
         rezervasyonRepository.save(rezervasyon);
 
-        return konaklamaRepository.save(konaklama);
+        Konaklama kaydedilenKonaklama =
+                konaklamaRepository.save(konaklama);
+
+        // Yeni temizlik kaydı oluştur
+        TemizlikKaydi temizlikKaydi = new TemizlikKaydi();
+
+        temizlikKaydi.setOdaId(rezervasyon.getOdaId());
+        temizlikKaydi.setPersonelId(personel.getPersonelId());
+        temizlikKaydi.setTarih(LocalDate.now());
+        temizlikKaydi.setDurum("bekliyor");
+
+        temizlikKaydiRepository.save(temizlikKaydi);
+
+        return kaydedilenKonaklama;
     }
 }

@@ -805,3 +805,105 @@ a {
     opacity: 0.6;
     cursor: not-allowed;
 }
+
+
+/* =================================
+   YENİ REZERVASYON FORMU TASARIMI
+================================= */
+
+.reservation-bar {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 104px;
+    padding: 18px 22px;
+
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1.1fr)
+        minmax(0, 0.85fr)
+        minmax(0, 1fr)
+        auto;
+
+    align-items: center;
+    gap: 16px;
+
+    background: #f9fdfc;
+    border: 1px solid rgba(11, 104, 98, 0.08);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 70, 65, 0.10);
+}
+
+.reservation-field {
+    min-width: 0;
+    padding-right: 14px;
+    gap: 9px;
+    border-right: 1px solid #dcebe7;
+}
+
+.reservation-field:nth-child(4) {
+    border-right: none;
+    padding-right: 0;
+}
+
+.reservation-field label {
+    font-size: 10px;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+}
+
+.reservation-field input,
+.reservation-field select {
+    width: 100%;
+    min-width: 0;
+    height: 28px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.reservation-button {
+    min-width: 145px;
+    min-height: 50px;
+    padding: 14px 18px;
+    border-radius: 6px;
+    white-space: nowrap;
+    font-size: 13px;
+    letter-spacing: 0.2px;
+}
+
+.reservation-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 70, 65, 0.15);
+}
+
+/* Orta ekranlar */
+@media (max-width: 850px) {
+    .reservation-bar {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 20px;
+        padding: 24px;
+    }
+
+    .reservation-field {
+        border-right: none;
+        border-bottom: 1px solid #dcebe7;
+        padding: 0 0 13px;
+    }
+
+    .reservation-button {
+        width: 100%;
+        grid-column: 1 / -1;
+    }
+}
+
+/* Telefonlar */
+@media (max-width: 700px) {
+    .reservation-bar {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .reservation-button {
+        grid-column: auto;
+    }
+}

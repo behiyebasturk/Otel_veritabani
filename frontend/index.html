@@ -21,11 +21,15 @@
         <a href="#otelimiz">Otelimiz</a>
         <a href="#iletisim">İletişim</a>
         <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
+
+        <a href="resepsiyon.html" id="receptionNavLink" style="display:none;">
+            Resepsiyon Paneli
+        </a>
     </nav>
 
     <div class="lux-actions">
-        <a href="login.html">Giriş Yap</a>
-        <a href="register.html" class="lux-register">Kayıt Ol</a>
+        <a href="login.html" id="loginLogoutLink">Giriş Yap</a>
+        <a href="register.html" class="lux-register" id="registerLink">Kayıt Ol</a>
     </div>
 </header>
 
@@ -72,6 +76,16 @@
                 <option value="3">3 kişi</option>
                 <option value="4">4 kişi</option>
                 <option value="5">5 kişi</option>
+            </select>
+        </div>
+
+        <div class="reservation-field">
+            <label for="roomType">ODA TİPİ</label>
+            <select id="roomType">
+                <option value="">Tüm Oda Tipleri</option>
+                <option value="standart">Standart</option>
+                <option value="deluxe">Deluxe</option>
+                <option value="suit">Suit</option>
             </select>
         </div>
 
@@ -184,5 +198,45 @@
 </footer>
 
 <script src="js/app.js"></script>
+
+<script>
+    const token = localStorage.getItem("token");
+    const rol = (localStorage.getItem("rol") || "").toLowerCase();
+
+    const loginLogoutLink = document.getElementById("loginLogoutLink");
+    const registerLink = document.getElementById("registerLink");
+    const receptionNavLink = document.getElementById("receptionNavLink");
+
+    if (token) {
+        // Giriş yapılmışsa
+        loginLogoutLink.textContent = "Çıkış Yap";
+        loginLogoutLink.href = "#";
+
+        registerLink.style.display = "none";
+
+        loginLogoutLink.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            localStorage.removeItem("token");
+            localStorage.removeItem("kullaniciAdi");
+            localStorage.removeItem("rol");
+
+            window.location.href = "index.html";
+        });
+
+        // Resepsiyon ve yönetici paneli bağlantısı
+        if (rol === "resepsiyon" || rol === "yonetici") {
+            receptionNavLink.style.display = "inline-block";
+        }
+
+    } else {
+        // Giriş yapılmamışsa
+        loginLogoutLink.textContent = "Giriş Yap";
+        loginLogoutLink.href = "login.html";
+
+        registerLink.style.display = "inline-block";
+    }
+</script>
+
 </body>
 </html>

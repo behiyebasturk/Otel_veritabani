@@ -13,7 +13,7 @@ public class EkHizmet {
     @Column(name = "ek_hizmet_id")
     private Integer id;
 
-    @Column(name = "hizmet_ek_hizmet_adi", nullable = false, unique = true)
+    @Column(name = "hizmet_adi", nullable = false, unique = true)
     private String hizmetAdi;
 
     @Column(name = "birim_fiyat", nullable = false)
