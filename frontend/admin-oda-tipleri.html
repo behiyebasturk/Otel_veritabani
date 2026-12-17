@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Oda Tipleri - Yönetim Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<header class="lux-header">
+    <a href="index.html" class="lux-logo"><strong>YÖNETİM</strong><small>PANELİ</small></a>
+    <nav class="lux-nav">
+        <a href="admin-oda-tipleri.html">Oda Tipleri</a>
+        <a href="admin-odalar.html">Odalar</a>
+        <a href="admin-ek-hizmetler.html">Ek Hizmetler</a>
+        <a href="admin-sezon-fiyatlari.html">Sezon Fiyatları</a>
+        <a href="admin-personel.html">Personel</a>
+        <a href="admin-raporlar.html">Raporlar</a>
+    </nav>
+    <div class="lux-actions"><a href="#" id="cikisBtn">Çıkış</a></div>
+</header>
+
+<div id="mesaj" class="admin-mesaj"></div>
+
+<div id="girisKutusu" class="giris-kutusu admin-kutu" style="display:none">
+    <h2>Yönetici Girişi</h2>
+    <form id="girisForm" class="admin-form">
+        <div><label for="kullaniciAdi">Kullanıcı adı</label><input id="kullaniciAdi" required></div>
+        <div><label for="sifre">Şifre</label><input id="sifre" type="password" required></div>
+        <button class="admin-btn" type="submit">Giriş</button>
+    </form>
+</div>
+
+<main id="panel" class="admin-sayfa" style="display:none">
+    <h1 class="admin-baslik">Oda Tipleri</h1>
+
+    <div class="admin-kutu">
+        <h2 id="formBaslik">Yeni oda tipi ekle</h2>
+        <form id="tipForm" class="admin-form">
+            <div><label for="tipAdi">Tip adı</label><input id="tipAdi" maxlength="30" required></div>
+            <div><label for="kapasite">Kapasite</label><input id="kapasite" type="number" min="1" required></div>
+            <div><label for="aciklama">Açıklama</label><input id="aciklama" maxlength="255"></div>
+            <div><label for="temelFiyat">Temel fiyat (₺)</label><input id="temelFiyat" type="number" min="0" step="0.01" required></div>
+            <div>
+                <button class="admin-btn" type="submit" id="kaydetBtn">Kaydet</button>
+                <button class="admin-btn ikincil" type="button" id="vazgecBtn" style="display:none">Vazgeç</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="admin-kutu">
+        <h2>Kayıtlı oda tipleri</h2>
+        <table class="admin-tablo">
+            <thead>
+                <tr><th>#</th><th>Tip</th><th>Kapasite</th><th>Açıklama</th><th>Temel fiyat</th><th>İşlem</th></tr>
+            </thead>
+            <tbody id="liste"></tbody>
+        </table>
+    </div>
+</main>
+
+<script src="js/admin.js"></script>
+<script>
+    const YOL = '/api/yonetici/oda-tipleri';
+    let duzenlenenId = null;
+
+    function hucre(satir, metin) {
+        const td = document.createElement('td');
+        td.textContent = metin;
+        satir.appendChild(td);
+    }
+
+    function buton(metin, sinif, tikla) {
+        const b = document.createElement('button');
+        b.textContent = metin;
+        b.className = 'admin-btn kucuk ' + sinif;
+        b.addEventListener('click', tikla);
+        return b;
+    }
+
+    async function listele() {
+        const tipler = await api(YOL);
+        const govde = document.getElementById('liste');
+        govde.replaceChildren();
+
+        tipler.forEach(t => {
+            const tr = document.createElement('tr');
+            hucre(tr, t.id);
+            hucre(tr, t.tipAdi);
+            hucre(tr, t.kapasite);
+            hucre(tr, t.aciklama || '');
+            hucre(tr, Number(t.temelFiyat).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺');
+
+            const islem = document.createElement('td');
+            islem.className = 'islem';
+            islem.appendChild(buton('Düzenle', '', () => duzenle(t)));
+            islem.append(' ');
+            islem.appendChild(buton('Sil', 'tehlike', () => sil(t)));
+            tr.appendChild(islem);
+            govde.appendChild(tr);
+        });
+    }
+
+    function duzenle(t) {
+        duzenlenenId = t.id;
+        document.getElementById('tipAdi').value = t.tipAdi;
+        document.getElementById('kapasite').value = t.kapasite;
+        document.getElementById('aciklama').value = t.aciklama || '';
+        document.getElementById('temelFiyat').value = t.temelFiyat;
+        document.getElementById('formBaslik').textContent = 'Oda tipini düzenle (#' + t.id + ')';
+        document.getElementById('vazgecBtn').style.display = 'inline-block';
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function formuSifirla() {
+        duzenlenenId = null;
+        document.getElementById('tipForm').reset();
+        document.getElementById('formBaslik').textContent = 'Yeni oda tipi ekle';
+        document.getElementById('vazgecBtn').style.display = 'none';
+    }
+
+    async function sil(t) {
+        if (!confirm('"' + t.tipAdi + '" oda tipi silinsin mi?')) return;
+        try {
+            await api(YOL + '/' + t.id, { method: 'DELETE' });
+            mesajGoster('Oda tipi silindi.', 'basari');
+            await listele();
+        } catch (hata) {
+            mesajGoster(hata.message, 'hata');
+        }
+    }
+
+    baslat(() => {
+        document.getElementById('vazgecBtn').addEventListener('click', formuSifirla);
+
+        document.getElementById('tipForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const veri = {
+                tipAdi: document.getElementById('tipAdi').value,
+                kapasite: Number(document.getElementById('kapasite').value),
+                aciklama: document.getElementById('aciklama').value,
+                temelFiyat: Number(document.getElementById('temelFiyat').value)
+            };
+            try {
+                if (duzenlenenId === null) {
+                    await api(YOL, { method: 'POST', body: JSON.stringify(veri) });
+                    mesajGoster('Oda tipi eklendi.', 'basari');
+                } else {
+                    await api(YOL + '/' + duzenlenenId, { method: 'PUT', body: JSON.stringify(veri) });
+                    mesajGoster('Oda tipi güncellendi.', 'basari');
+                }
+                formuSifirla();
+                await listele();
+            } catch (hata) {
+                mesajGoster(hata.message, 'hata');
+            }
+        });
+
+        listele().catch(h => mesajGoster(h.message, 'hata'));
+    });
+</script>
+</body>
+</html>

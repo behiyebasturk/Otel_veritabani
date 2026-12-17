@@ -27,4 +27,19 @@ public class RaporController {
             @RequestParam(value = "kisi", defaultValue = "1") int kisi) {
         return service.bosOdalar(giris, cikis, tip, kisi);
     }
+      @GetMapping("/api/yonetici/raporlar/aylik")
+    public Map<String, Object> aylikRapor(@RequestParam("yil") int yil,
+                                          @RequestParam("ay") int ay) {
+        return service.aylikRapor(yil, ay);
+    }
+        @GetMapping("/api/resepsiyon/bugun-giris-cikis")
+    public List<Map<String, Object>> bugunGirisCikis() {
+        return service.bugunGirisCikis();
+    }
+
+    @GetMapping("/api/resepsiyon/oda-durum")
+    public List<Map<String, Object>> odaDurum() {
+        return service.odaDurum();
+    }
 }
+

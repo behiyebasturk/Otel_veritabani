@@ -1,9 +1,4 @@
 const API_URL = "http://localhost:8080";
-
-/* =====================================================
-   YARDIMCI FONKSİYONLAR
-===================================================== */
-
 function getValue(...ids) {
     for (const id of ids) {
         const element = document.getElementById(id);
@@ -27,12 +22,6 @@ function getElement(...ids) {
 
     return null;
 }
-
-
-/* =====================================================
-   TARİH AYARLARI
-===================================================== */
-
 const checkin = document.getElementById("checkin");
 const checkout = document.getElementById("checkout");
 
@@ -59,12 +48,6 @@ if (checkin && checkout) {
     });
 
 }
-
-
-/* =====================================================
-   MÜSAİT ODA ARAMA
-===================================================== */
-
 const reservationForm = document.getElementById("reservationForm");
 
 if (reservationForm) {
@@ -222,12 +205,6 @@ if (reservationForm) {
     });
 
 }
-
-
-/* =====================================================
-   REZERVASYON OLUŞTURMA
-===================================================== */
-
 const roomResults = document.getElementById("roomResults");
 
 if (roomResults) {
@@ -321,12 +298,6 @@ if (roomResults) {
     });
 
 }
-
-
-/* =====================================================
-   ÜYE KAYIT
-===================================================== */
-
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
@@ -407,12 +378,6 @@ if (registerForm) {
     });
 
 }
-
-
-/* =====================================================
-   ÜYE GİRİŞ
-===================================================== */
-
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {

@@ -31,4 +31,25 @@ public class ProsedurService {
    
         }
     }
+
+    public Map<String, Object> aylikRapor(int yil, int ay) {
+        try {
+            List<Map<String, Object>> sonuc =
+                    jdbc.queryForList("CALL sp_aylik_rapor(?, ?)", yil, ay);
+            return sonuc.isEmpty() ? Map.of() : sonuc.get(0);
+        } catch (DataAccessException e) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
+                    e.getMostSpecificCause().getMessage());
+        }
+    }
+    
+    public List<Map<String, Object>> bugunGirisCikis() {
+        return jdbc.queryForList("SELECT * FROM vw_bugun_giris_cikis");
+    }
+
+    
+    public List<Map<String, Object>> odaDurum() {
+        return jdbc.queryForList("SELECT * FROM vw_oda_durum");
+    }
+ 
 }

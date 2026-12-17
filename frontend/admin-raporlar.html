@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raporlar ve Grafikler - Yönetim Paneli</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .ozet-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .ozet-kart {
+            background: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 70, 65, .08);
+            padding: 20px;
+            border-left: 5px solid var(--turquoise-dark);
+        }
+        .ozet-kart.vurgu {
+            border-left-color: #e07a5f;
+        }
+        .ozet-kart span {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--turquoise-deep);
+            margin-bottom: 6px;
+        }
+        .ozet-kart strong {
+            font-family: 'Playfair Display', serif;
+            font-size: 26px;
+            color: var(--text);
+        }
+        .grafik-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 24px;
+            margin-bottom: 30px;
+        }
+        .grafik-kapsayici {
+            position: relative;
+            height: 280px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+<header class="lux-header">
+    <a href="index.html" class="lux-logo"><strong>YÖNETİM</strong><small>PANELİ</small></a>
+    <nav class="lux-nav">
+        <a href="admin-oda-tipleri.html">Oda Tipleri</a>
+        <a href="admin-odalar.html">Odalar</a>
+        <a href="admin-ek-hizmetler.html">Ek Hizmetler</a>
+        <a href="admin-sezon-fiyatlari.html">Sezon Fiyatları</a>
+        <a href="admin-personel.html">Personel</a>
+        <a href="admin-raporlar.html">Raporlar</a>
+    </nav>
+    <div class="lux-actions"><a href="#" id="cikisBtn">Çıkış</a></div>
+</header>
+
+<div id="mesaj" class="admin-mesaj"></div>
+
+<div id="girisKutusu" class="giris-kutusu admin-kutu" style="display:none">
+    <h2>Yönetici Girişi</h2>
+    <form id="girisForm" class="admin-form">
+        <div><label for="kullaniciAdi">Kullanıcı adı</label><input id="kullaniciAdi" required></div>
+        <div><label for="sifre">Şifre</label><input id="sifre" type="password" required></div>
+        <button class="admin-btn" type="submit">Giriş</button>
+    </form>
+</div>
+
+<main id="panel" class="admin-sayfa" style="display:none">
+    <h1 class="admin-baslik">Raporlar ve İstatistikler</h1>
+
+    <!-- 1. BÖLÜM: AYLIK FİNANSAL & DOLULUK RAPORU (PROSEDÜR / VIEW) -->
+    <div class="admin-kutu">
+        <h2>Aylık Gelir ve Doluluk Raporu</h2>
+        <form id="aylikRaporForm" class="admin-form" style="margin-bottom: 22px;">
+            <div>
+                <label for="raporYil">Yıl</label>
+                <input id="raporYil" type="number" min="2020" max="2035" value="2026" required>
+            </div>
+            <div>
+                <label for="raporAy">Ay</label>
+                <select id="raporAy" required>
+                    <option value="1">1 - Ocak</option>
+                    <option value="2">2 - Şubat</option>
+                    <option value="3">3 - Mart</option>
+                    <option value="4">4 - Nisan</option>
+                    <option value="5">5 - Mayıs</option>
+                    <option value="6">6 - Haziran</option>
+                    <option value="7">7 - Temmuz</option>
+                    <option value="8">8 - Ağustos</option>
+                    <option value="9" selected>9 - Eylül</option>
+                    <option value="10">10 - Ekim</option>
+                    <option value="11">11 - Kasım</option>
+                    <option value="12">12 - Aralık</option>
+                </select>
+            </div>
+            <div>
+                <button class="admin-btn" type="submit">Raporu Getir</button>
+            </div>
+        </form>
+
+        <div class="ozet-grid" style="margin-bottom: 0;">
+            <div class="ozet-kart">
+                <span>Aylık Doluluk Oranı</span>
+                <strong id="aylikDoluluk">-</strong>
+            </div>
+            <div class="ozet-kart">
+                <span>Dolu / Toplam Oda Gecesi</span>
+                <strong id="aylikGece">-</strong>
+            </div>
+            <div class="ozet-kart vurgu">
+                <span>Toplam Aylık Gelir</span>
+                <strong id="aylikToplamGelir">-</strong>
+            </div>
+            <div class="ozet-kart">
+                <span>Tahsil Edilen Ödeme</span>
+                <strong id="aylikTahsilat">-</strong>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. BÖLÜM: GRAFİKLER -->
+    <div class="grafik-grid">
+        <div class="admin-kutu" style="margin-bottom:0">
+            <h2>Seçili Ay Gelir Dağılımı (₺)</h2>
+            <div class="grafik-kapsayici">
+                <canvas id="aylikGelirGrafik"></canvas>
+            </div>
+        </div>
+
+        <div class="admin-kutu" style="margin-bottom:0">
+            <h2>Anlık Oda Durum Dağılımı</h2>
+            <div class="grafik-kapsayici">
+                <canvas id="odaDurumGrafik"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. BÖLÜM: TARİH ARALIĞINA GÖRE BOŞ ODA SORGULAMA (PROSEDÜR) -->
+    <div class="admin-kutu">
+        <h2>Tarih Aralığına Göre Boş Oda & Fiyat Hesaplama (Prosedür)</h2>
+        <form id="bosOdaForm" class="admin-form" style="margin-bottom: 20px;">
+            <div>
+                <label for="girisTarihi">Giriş Tarihi</label>
+                <input id="girisTarihi" type="date" value="2027-07-10" required>
+            </div>
+            <div>
+                <label for="cikisTarihi">Çıkış Tarihi</label>
+                <input id="cikisTarihi" type="date" value="2027-07-15" required>
+            </div>
+            <div>
+                <label for="odaTipiSecim">Oda Tipi (İsteğe Bağlı)</label>
+                <select id="odaTipiSecim">
+                    <option value="">Tümü</option>
+                </select>
+            </div>
+            <div>
+                <button class="admin-btn" type="submit">Boş Odaları Sorgula</button>
+            </div>
+        </form>
+
+        <table class="admin-tablo">
+            <thead>
+                <tr>
+                    <th>Oda No</th>
+                    <th>Kat</th>
+                    <th>Oda Tipi</th>
+                    <th>Kapasite</th>
+                    <th>Gece Sayısı</th>
+                    <th>Ort. Gecelik Fiyat</th>
+                    <th>Toplam Fiyat</th>
+                </tr>
+            </thead>
+            <tbody id="bosOdaListe">
+                <tr><td colspan="7">Tarih seçip "Boş Odaları Sorgula" butonuna basın.</td></tr>
+            </tbody>
+        </table>
+    </div>
+</main>
+
+<script src="js/admin.js"></script>
+<script>
+    let gelirChart = null;
+    let durumChart = null;
+
+    function hucre(satir, metin) {
+        const td = document.createElement('td');
+        td.textContent = metin;
+        satir.appendChild(td);
+    }
+
+    function paraFormat(deger) {
+        return Number(deger || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+    }
+
+    // 1. Aylık Rapor API'sini Çağırma
+    async function aylikRaporGetir() {
+        const yil = document.getElementById('raporYil').value;
+        const ay = document.getElementById('raporAy').value;
+
+        const rapor = await api(`/api/yonetici/raporlar/aylik?yil=${yil}&ay=${ay}`);
+
+        document.getElementById('aylikDoluluk').textContent = '%' + Number(rapor.doluluk_orani_yuzde || 0).toFixed(2);
+        document.getElementById('aylikGece').textContent = `${rapor.dolu_oda_gecesi} / ${rapor.toplam_oda_gecesi}`;
+        document.getElementById('aylikToplamGelir').textContent = paraFormat(rapor.toplam_gelir);
+        document.getElementById('aylikTahsilat').textContent = paraFormat(rapor.tahsil_edilen_odeme);
+
+        if (gelirChart) gelirChart.destroy();
+        gelirChart = new Chart(document.getElementById('aylikGelirGrafik'), {
+            type: 'bar',
+            data: {
+                labels: ['Konaklama Geliri', 'Ek Hizmet Geliri', 'Toplam Gelir', 'Tahsil Edilen'],
+                datasets: [{
+                    label: `${yil}/${ay} Tutar (₺)`,
+                    data: [
+                        Number(rapor.konaklama_geliri || 0),
+                        Number(rapor.ek_hizmet_geliri || 0),
+                        Number(rapor.toplam_gelir || 0),
+                        Number(rapor.tahsil_edilen_odeme || 0)
+                    ],
+                    backgroundColor: ['#006d65', '#0a9389', '#e07a5f', '#3d405b'],
+                    borderRadius: 6
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true } }
+            }
+        });
+    }
+
+    // 2. Genel Oda Durumu ve Tip Listesini Yükleme
+    async function genelVerileriYukle() {
+        const [odalar, odaTipleri] = await Promise.all([
+            api('/api/yonetici/odalar'),
+            api('/api/yonetici/oda-tipleri')
+        ]);
+
+        // Boş oda formundaki oda tipi dropdown'ını doldur
+        const tipSelect = document.getElementById('odaTipiSecim');
+        odaTipleri.forEach(t => {
+            const opt = document.createElement('option');
+            opt.value = t.tipAdi;
+            opt.textContent = t.tipAdi;
+            tipSelect.appendChild(opt);
+        });
+
+        const sayim = { bos: 0, dolu: 0, temizlikte: 0, bakimda: 0 };
+        odalar.forEach(o => { if (sayim[o.durum] !== undefined) sayim[o.durum]++; });
+
+        if (durumChart) durumChart.destroy();
+        durumChart = new Chart(document.getElementById('odaDurumGrafik'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Boş', 'Dolu', 'Temizlikte', 'Bakımda'],
+                datasets: [{
+                    data: [sayim.bos, sayim.dolu, sayim.temizlikte, sayim.bakimda],
+                    backgroundColor: ['#0a9389', '#e07a5f', '#f2cc8f', '#8d99ae'],
+                    borderWidth: 2
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+    }
+
+    // 3. Boş Oda Prosedür API'sini Çağırma
+    async function bosOdalariSorgula() {
+        const giris = document.getElementById('girisTarihi').value;
+        const cikis = document.getElementById('cikisTarihi').value;
+        const tip = document.getElementById('odaTipiSecim').value;
+
+        let yol = `/api/odalar/bos?giris=${giris}&cikis=${cikis}`;
+        if (tip) {
+            yol += `&tip=${encodeURIComponent(tip)}`;
+        }
+
+        const odalar = await api(yol);
+        const govde = document.getElementById('bosOdaListe');
+        govde.replaceChildren();
+
+        if (!odalar || odalar.length === 0) {
+            const tr = document.createElement('tr');
+            const td = document.createElement('td');
+            td.colSpan = 7;
+            td.textContent = 'Seçilen kriterlere uygun boş oda bulunamadı.';
+            tr.appendChild(td);
+            govde.appendChild(tr);
+            return;
+        }
+
+        odalar.forEach(o => {
+            const tr = document.createElement('tr');
+            hucre(tr, o.oda_no);
+            hucre(tr, o.kat);
+            hucre(tr, o.tip_adi);
+            hucre(tr, o.kapasite + ' kişi');
+            hucre(tr, o.gece_sayisi + ' gece');
+            hucre(tr, paraFormat(o.ort_gecelik_fiyat));
+            hucre(tr, paraFormat(o.toplam_fiyat));
+            govde.appendChild(tr);
+        });
+    }
+
+    baslat(async () => {
+        document.getElementById('aylikRaporForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await aylikRaporGetir();
+            } catch (hata) {
+                mesajGoster(hata.message, 'hata');
+            }
+        });
+
+        document.getElementById('bosOdaForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                await bosOdalariSorgula();
+            } catch (hata) {
+                mesajGoster(hata.message, 'hata');
+            }
+        });
+
+        try {
+            await Promise.all([
+                genelVerileriYukle(),
+                aylikRaporGetir(),
+                bosOdalariSorgula()
+            ]);
+        } catch (hata) {
+            mesajGoster(hata.message, 'hata');
+        }
+    });
+</script>
+</body>
+</html>
