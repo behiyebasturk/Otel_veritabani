@@ -1,4 +1,3 @@
-
 const API_URL = "http://localhost:8080";
 
 const token = localStorage.getItem("token");
@@ -68,7 +67,7 @@ async function apiRequest(path, options = {}) {
 
 function getField(item, ...names) {
     for (const name of names) {
-        if (item?.[name] !== undefined && item?.[name] !== null) {
+        if (item?.[name] !== undefined && item[name] !== null) {
             return item[name];
         }
     }
@@ -729,25 +728,70 @@ document.getElementById("approvalForm")
     });
 
 // CHECK-IN / CHECK-OUT
+
+// Check-out seçildiğinde ödeme yöntemi alanını göster.
+const stayActionSelect = document.getElementById("stayAction");
+
+const stayPaymentMethodLabel = document.createElement("label");
+stayPaymentMethodLabel.htmlFor = "stayPaymentMethod";
+stayPaymentMethodLabel.textContent = "Check-out Ödeme Yöntemi";
+stayPaymentMethodLabel.hidden = true;
+
+const stayPaymentMethodSelect = document.createElement("select");
+stayPaymentMethodSelect.id = "stayPaymentMethod";
+stayPaymentMethodSelect.required = false;
+stayPaymentMethodSelect.hidden = true;
+stayPaymentMethodSelect.innerHTML = `
+    <option value="nakit">Nakit</option>
+    <option value="kart">Kart</option>
+`;
+
+stayActionSelect.insertAdjacentElement("afterend", stayPaymentMethodLabel);
+stayPaymentMethodLabel.insertAdjacentElement("afterend", stayPaymentMethodSelect);
+
+function updateStayPaymentMethodVisibility() {
+    const isCheckout = stayActionSelect.value === "check-out";
+    stayPaymentMethodLabel.hidden = !isCheckout;
+    stayPaymentMethodSelect.hidden = !isCheckout;
+    stayPaymentMethodSelect.required = isCheckout;
+}
+
+stayActionSelect.addEventListener("change", updateStayPaymentMethodVisibility);
+updateStayPaymentMethodVisibility();
+
 document.getElementById("stayForm")
     .addEventListener("submit", async event => {
         event.preventDefault();
 
         const id = document.getElementById("stayReservationId").value;
-        const action = document.getElementById("stayAction").value;
+        const action = stayActionSelect.value;
+        const paymentMethod = stayPaymentMethodSelect.value;
+
+        let path = `/api/resepsiyon/konaklama/${id}/${action}`;
+
+        if (action === "check-out") {
+            path += `?odemeYontemi=${encodeURIComponent(paymentMethod)}`;
+        }
 
         try {
-            const result = await apiRequest(
-                `/api/resepsiyon/konaklama/${id}/${action}`,
-                { method: "POST" }
-            );
+            const result = await apiRequest(path, {
+                method: "POST"
+            });
 
-            showMessage(
-                `${action === "check-in" ? "Check-in" : "Check-out"} başarılı. Konaklama ID: ${result.id}`,
-                "success"
-            );
+            if (action === "check-in") {
+                showMessage(
+                    `Check-in başarılı. Konaklama ID: ${result.id}`,
+                    "success"
+                );
+            } else {
+                showMessage(
+                    `Check-out, ödeme ve temizlik işlemleri tek transaction içinde tamamlandı. Konaklama ID: ${result.id}`,
+                    "success"
+                );
+            }
 
             event.target.reset();
+            updateStayPaymentMethodVisibility();
 
             await loadDailyList();
             await loadCleaningList();

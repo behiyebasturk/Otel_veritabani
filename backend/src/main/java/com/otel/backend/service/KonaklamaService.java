@@ -1,11 +1,15 @@
-
 package com.otel.backend.service;
 
 import com.otel.backend.entity.*;
 import com.otel.backend.repository.*;
+
+import org.springframework.jdbc.core.CallableStatementCallback;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
+import java.sql.Types;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
@@ -15,37 +19,38 @@ public class KonaklamaService {
     private final KonaklamaRepository konaklamaRepository;
     private final RezervasyonRepository rezervasyonRepository;
     private final KullaniciRepository kullaniciRepository;
-    private final TemizlikKaydiRepository temizlikKaydiRepository;
+    private final JdbcTemplate jdbcTemplate;
 
     public KonaklamaService(
             KonaklamaRepository konaklamaRepository,
             RezervasyonRepository rezervasyonRepository,
             KullaniciRepository kullaniciRepository,
-            TemizlikKaydiRepository temizlikKaydiRepository) {
+            JdbcTemplate jdbcTemplate) {
 
         this.konaklamaRepository = konaklamaRepository;
         this.rezervasyonRepository = rezervasyonRepository;
         this.kullaniciRepository = kullaniciRepository;
-        this.temizlikKaydiRepository = temizlikKaydiRepository;
+        this.jdbcTemplate = jdbcTemplate;
     }
 
-    // PERSONEL KONTROLÜ
+    // PERSONEL KONTROLU
     private Kullanici personeliKontrolEt(String kullaniciAdi) {
 
         Kullanici personel = kullaniciRepository
                 .findByKullaniciAdi(kullaniciAdi)
                 .orElseThrow(() ->
-                        new RuntimeException("Kullanıcı bulunamadı."));
+                        new RuntimeException("Kullanici bulunamadi."));
 
         if (personel.getRol() != Rol.resepsiyon &&
             personel.getRol() != Rol.yonetici) {
+
             throw new RuntimeException(
-                    "Bu işlem için yetkiniz yok.");
+                    "Bu islem icin yetkiniz yok.");
         }
 
         if (personel.getPersonelId() == null) {
             throw new RuntimeException(
-                    "Personel bilgisi bulunamadı.");
+                    "Personel bilgisi bulunamadi.");
         }
 
         return personel;
@@ -62,28 +67,28 @@ public class KonaklamaService {
         Rezervasyon rezervasyon = rezervasyonRepository
                 .findById(rezervasyonId)
                 .orElseThrow(() ->
-                        new RuntimeException("Rezervasyon bulunamadı."));
+                        new RuntimeException("Rezervasyon bulunamadi."));
 
         if (rezervasyon.getDurum() != RezervasyonDurum.onayli) {
             throw new RuntimeException(
-                    "Yalnızca onaylı rezervasyonlara check-in yapılabilir.");
+                    "Yalnizca onayli rezervasyonlara check-in yapilabilir.");
         }
 
         LocalDate bugun = LocalDate.now();
 
         if (bugun.isBefore(rezervasyon.getGirisTarihi())) {
             throw new RuntimeException(
-                    "Check-in yapılamaz. Rezervasyon giriş tarihi henüz gelmedi.");
+                    "Check-in yapilamaz. Rezervasyon giris tarihi henuz gelmedi.");
         }
 
         if (!bugun.isBefore(rezervasyon.getCikisTarihi())) {
             throw new RuntimeException(
-                    "Check-in yapılamaz. Rezervasyon çıkış tarihi geçmiş.");
+                    "Check-in yapilamaz. Rezervasyon cikis tarihi gecmis.");
         }
 
         if (konaklamaRepository.existsByRezervasyonId(rezervasyonId)) {
             throw new RuntimeException(
-                    "Bu rezervasyon için zaten check-in yapılmış.");
+                    "Bu rezervasyon icin zaten check-in yapilmis.");
         }
 
         Konaklama konaklama = new Konaklama();
@@ -95,47 +100,87 @@ public class KonaklamaService {
         return konaklamaRepository.save(konaklama);
     }
 
-    // CHECK-OUT
-    @Transactional
+    // CHECK-OUT, ODEME VE TEMIZLIK TEK PROSEDURDE
     public Konaklama checkOut(
             Integer rezervasyonId,
+            String odemeYontemi,
             String kullaniciAdi) {
 
         Kullanici personel = personeliKontrolEt(kullaniciAdi);
 
-        Rezervasyon rezervasyon = rezervasyonRepository
-                .findById(rezervasyonId)
-                .orElseThrow(() ->
-                        new RuntimeException("Rezervasyon bulunamadı."));
-
-        Konaklama konaklama = konaklamaRepository
+        Konaklama acikKonaklama = konaklamaRepository
                 .findByRezervasyonIdAndGercekCikisIsNull(rezervasyonId)
                 .orElseThrow(() ->
                         new RuntimeException(
-                                "Açık konaklama kaydı bulunamadı."));
+                                "Acik konaklama kaydi bulunamadi."));
 
-        // Konaklamayı kapat
-        konaklama.setGercekCikis(LocalDateTime.now());
-        konaklama.setPersonelId(personel.getPersonelId());
+        // MySQL stored procedure cagirilir.
+        // Gecersiz odeme yontemi de prosedur tarafinda
+        // kontrol edilerek ROLLBACK testi yapilir.
+        BigDecimal toplam = jdbcTemplate.execute(
+                "{call sp_checkout(?, ?, ?, ?)}",
+                (CallableStatementCallback<BigDecimal>) callableStatement -> {
 
-        // Rezervasyonu tamamlandı olarak işaretle
-        rezervasyon.setDurum(RezervasyonDurum.tamamlandi);
+                    callableStatement.setInt(
+                            1,
+                            acikKonaklama.getId()
+                    );
 
-        rezervasyonRepository.save(rezervasyon);
+                    callableStatement.setString(
+                            2,
+                            odemeYontemi
+                    );
 
-        Konaklama kaydedilenKonaklama =
-                konaklamaRepository.save(konaklama);
+                    callableStatement.setInt(
+                            3,
+                            personel.getPersonelId()
+                    );
 
-        // Yeni temizlik kaydı oluştur
-        TemizlikKaydi temizlikKaydi = new TemizlikKaydi();
+                    callableStatement.registerOutParameter(
+                            4,
+                            Types.DECIMAL
+                    );
 
-        temizlikKaydi.setOdaId(rezervasyon.getOdaId());
-        temizlikKaydi.setPersonelId(personel.getPersonelId());
-        temizlikKaydi.setTarih(LocalDate.now());
-        temizlikKaydi.setDurum("bekliyor");
+                    callableStatement.execute();
 
-        temizlikKaydiRepository.save(temizlikKaydi);
+                    return callableStatement.getBigDecimal(4);
+                }
+        );
 
-        return kaydedilenKonaklama;
+        if (toplam == null) {
+            throw new RuntimeException(
+                    "Check-out tamamlandi ancak toplam tutar alinamadi.");
+        }
+
+        // Hibernate yerine dogrudan MySQL'den guncel bilgileri oku.
+        // Boylece eski gercekCikis = null degeri donmez.
+        return jdbcTemplate.queryForObject(
+                """
+                SELECT gercek_cikis, personel_id
+                FROM KONAKLAMA
+                WHERE konaklama_id = ?
+                """,
+                (rs, rowNum) -> {
+
+                    java.sql.Timestamp gercekCikis =
+                            rs.getTimestamp("gercek_cikis");
+
+                    if (gercekCikis == null) {
+                        throw new RuntimeException(
+                                "Check-out sonrasi cikis tarihi okunamadi.");
+                    }
+
+                    acikKonaklama.setGercekCikis(
+                            gercekCikis.toLocalDateTime()
+                    );
+
+                    acikKonaklama.setPersonelId(
+                            rs.getObject("personel_id", Integer.class)
+                    );
+
+                    return acikKonaklama;
+                },
+                acikKonaklama.getId()
+        );
     }
 }
