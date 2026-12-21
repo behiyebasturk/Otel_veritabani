@@ -1,4 +1,3 @@
-
 package com.otel.backend.controller;
 
 import com.otel.backend.entity.Konaklama;
@@ -36,15 +35,17 @@ public class KonaklamaController {
         }
     }
 
-    // CHECK-OUT
+    // CHECK-OUT VE ODEME TEK ISTEKTE
     @PostMapping("/{rezervasyonId}/check-out")
     public ResponseEntity<?> checkOut(
             @PathVariable Integer rezervasyonId,
+            @RequestParam String odemeYontemi,
             Authentication authentication) {
 
         try {
             Konaklama konaklama = konaklamaService.checkOut(
                     rezervasyonId,
+                    odemeYontemi,
                     authentication.getName()
             );
 

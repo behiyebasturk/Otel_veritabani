@@ -1,0 +1,686 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resepsiyon Paneli | Turkuaz Hotel</title>
+    <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        body {
+            background: #f3f8f7;
+            color: #183d3a;
+        }
+
+        .reception-page {
+            max-width: 1250px;
+            margin: 55px auto;
+            padding: 0 24px 60px;
+        }
+
+        .reception-heading {
+            margin-bottom: 30px;
+        }
+
+        .reception-heading h1 {
+            margin: 12px 0;
+            font-size: 36px;
+            color: #164d48;
+        }
+
+        .reception-heading p {
+            color: #718581;
+        }
+
+        .reception-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .reception-toolbar p {
+            margin-top: 5px;
+        }
+
+        .reception-toolbar-actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .reception-button {
+            border: none;
+            border-radius: 7px;
+            padding: 12px 18px;
+            background: #087d73;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .reception-button:hover {
+            background: #075e57;
+        }
+
+        .reception-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .logout-button {
+            background: #e8efed;
+            color: #315b55;
+        }
+
+        .logout-button:hover {
+            background: #dce9e5;
+        }
+
+        .reception-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .reception-card {
+            background: white;
+            border: 1px solid #e1eeeb;
+            border-radius: 13px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(15, 75, 68, .05);
+            min-width: 0;
+        }
+
+        .reception-card h2 {
+            margin: 0 0 8px;
+            color: #164d48;
+            font-size: 20px;
+        }
+
+        .reception-card > p {
+            margin: 0 0 20px;
+            color: #82928e;
+            font-size: 13px;
+        }
+
+        .reception-form {
+            display: grid;
+            gap: 12px;
+        }
+
+        .reception-form label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #49635f;
+        }
+
+        .reception-form input,
+        .reception-form select,
+        .reservation-filter input,
+        .reservation-filter select {
+            width: 100%;
+            min-height: 43px;
+            padding: 10px 12px;
+            border: 1px solid #d8e6e2;
+            border-radius: 7px;
+            background: white;
+            color: #24443f;
+            font: inherit;
+            box-sizing: border-box;
+        }
+
+        .reception-form input:focus,
+        .reception-form select:focus,
+        .reservation-filter input:focus,
+        .reservation-filter select:focus {
+            outline: 2px solid #a8d8d1;
+            border-color: #16877d;
+        }
+
+        .reception-form button {
+            margin-top: 5px;
+        }
+
+        .form-hint {
+            color: #82928e;
+            font-size: 12px;
+            margin-top: -5px;
+            line-height: 1.5;
+        }
+
+        .reception-table-wrap {
+            overflow-x: auto;
+        }
+
+        .reception-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+
+        .reception-table th,
+        .reception-table td {
+            padding: 13px 10px;
+            text-align: left;
+            border-bottom: 1px solid #edf2f0;
+            white-space: nowrap;
+        }
+
+        .reception-table th {
+            color: #64807a;
+            font-weight: 700;
+            background: #f8fbfa;
+        }
+
+        .reception-empty {
+            padding: 22px;
+            color: #82928e;
+            text-align: center;
+        }
+
+        .reception-message {
+            display: none;
+            margin: 18px 0;
+            padding: 13px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .reception-message.success {
+            display: block;
+            background: #e6f5ed;
+            color: #216a43;
+        }
+
+        .reception-message.error {
+            display: block;
+            background: #fff0ef;
+            color: #a33d35;
+        }
+
+        .reception-message.info {
+            display: block;
+            background: #eaf4f7;
+            color: #315f70;
+        }
+
+        /* AÇILIR LİSTE BÖLÜMLERİ */
+        .toggle-section {
+            margin-bottom: 22px;
+        }
+
+        .toggle-button {
+            width: 100%;
+            margin-top: 5px;
+            padding: 14px 18px;
+            border: 1px solid #087d73;
+            border-radius: 8px;
+            background: #087d73;
+            color: white;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background .2s;
+        }
+
+        .toggle-button:hover {
+            background: #075e57;
+        }
+
+        .toggle-content {
+            margin-top: 24px;
+        }
+
+        .toggle-content[hidden] {
+            display: none;
+        }
+
+        .reservation-filter {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .reservation-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 12px;
+            color: #718581;
+            font-size: 13px;
+        }
+
+        .reservation-status,
+        .cleaning-status,
+        .room-status {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .reservation-status {
+            background: #fff2d8;
+            color: #946512;
+        }
+
+        .reservation-status.approved,
+        .cleaning-status.done,
+        .room-status.bos {
+            background: #e1f4e8;
+            color: #267344;
+        }
+
+        .reservation-status.cancelled,
+        .room-status.bakimda {
+            background: #fde8e8;
+            color: #a33b3b;
+        }
+
+        .reservation-status.completed {
+            background: #e8edf5;
+            color: #405b83;
+        }
+
+        .cleaning-status {
+            background: #fff2d8;
+            color: #946512;
+        }
+
+        .room-status.dolu {
+            background: #e8edf5;
+            color: #405b83;
+        }
+
+        .room-status.temizlikte {
+            background: #fff2d8;
+            color: #946512;
+        }
+
+        .select-reservation-button,
+        .cleaning-action {
+            border: none;
+            border-radius: 6px;
+            padding: 8px 13px;
+            background: #087d73;
+            color: white;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 12px;
+        }
+
+        .select-reservation-button:hover,
+        .cleaning-action:hover {
+            background: #075e57;
+        }
+
+        .cleaning-action:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
+        .cleaning-section,
+        .room-section {
+            grid-column: 1 / -1;
+        }
+
+        .reception-footer {
+            margin-top: 35px;
+            text-align: center;
+            color: #8a9a96;
+            font-size: 12px;
+        }
+
+        @media (max-width: 750px) {
+            .reception-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cleaning-section,
+            .room-section {
+                grid-column: auto;
+            }
+
+            .reception-heading h1 {
+                font-size: 28px;
+            }
+
+            .reservation-filter {
+                grid-template-columns: 1fr;
+            }
+
+            .reservation-summary {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="lux-header">
+    <a href="index.html" class="lux-logo">
+        <strong>TURKUAZ</strong>
+        <small>HOTEL</small>
+    </a>
+
+    <nav class="lux-nav">
+        <a href="index.html">Ana Sayfa</a>
+        <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
+    </nav>
+
+    <div class="lux-actions">
+        <a href="#" id="logoutButton">Çıkış Yap</a>
+    </div>
+</header>
+
+<main class="reception-page">
+
+    <section class="reception-heading">
+        <h1>Resepsiyon Paneli</h1>
+        <p>Rezervasyon, konaklama, ödeme ve temizlik işlemlerini buradan yönetebilirsiniz.</p>
+    </section>
+
+    <div class="reception-toolbar">
+        <div>
+            <strong>Günlük İşlemler</strong>
+            <p id="todayDate"></p>
+        </div>
+
+        <div class="reception-toolbar-actions">
+            <button class="reception-button" id="refreshButton">
+                Listeyi Yenile
+            </button>
+        </div>
+    </div>
+
+    <div id="messageBox" class="reception-message"></div>
+
+    <!-- GÜNLÜK GİRİŞ VE ÇIKIŞLAR -->
+    <section class="reception-card" style="margin-bottom:22px;">
+        <h2>Bugünkü Giriş ve Çıkışlar</h2>
+        <p>Bugünün tarihine ait rezervasyon hareketleri.</p>
+
+        <div class="reception-table-wrap">
+            <table class="reception-table">
+                <thead>
+                    <tr>
+                        <th>Rezervasyon</th>
+                        <th>Misafir</th>
+                        <th>Oda</th>
+                        <th>Giriş</th>
+                        <th>Çıkış</th>
+                        <th>Durum</th>
+                    </tr>
+                </thead>
+
+                <tbody id="dailyList">
+                    <tr>
+                        <td colspan="6" class="reception-empty">
+                            Liste yükleniyor...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- REZERVASYON LİSTESİ -->
+    <section class="reception-card toggle-section">
+
+        <h2>Rezervasyon ve Misafir Listesi</h2>
+        <p>Rezervasyonları görüntülemek ve işlem yapmak için listeyi açabilirsiniz.</p>
+
+        <button
+            type="button"
+            class="toggle-button"
+            id="reservationToggleButton"
+            aria-expanded="false">
+            Rezervasyonları Listele
+        </button>
+
+        <div class="toggle-content" id="reservationContent" hidden>
+
+            <div class="reservation-filter">
+                <input
+                    type="search"
+                    id="reservationSearch"
+                    placeholder="Misafir adı, telefon veya rezervasyon numarası ara..."
+                >
+
+                <select id="reservationStatusFilter">
+                    <option value="tumu">Tüm Durumlar</option>
+                    <option value="beklemede">Onay Bekliyor</option>
+                    <option value="onayli">Onaylandı</option>
+                    <option value="tamamlandi">Tamamlandı</option>
+                    <option value="iptal">İptal Edildi</option>
+                </select>
+            </div>
+
+            <div class="reservation-summary">
+                <span id="reservationCount">Rezervasyonlar yükleniyor...</span>
+                <span>İşlem yapmak için kaydı seçin.</span>
+            </div>
+
+            <div class="reception-table-wrap">
+                <table class="reception-table">
+                    <thead>
+                        <tr>
+                            <th>Rezervasyon ID</th>
+                            <th>Misafir</th>
+                            <th>Telefon</th>
+                            <th>Oda</th>
+                            <th>Giriş</th>
+                            <th>Çıkış</th>
+                            <th>Kişi</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="reservationList">
+                        <tr>
+                            <td colspan="9" class="reception-empty">
+                                Rezervasyonlar yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- ODA DURUMLARI -->
+    <section class="reception-card toggle-section">
+
+        <h2>Oda Durumları ve Son Temizlik</h2>
+        <p>Otelin bütün odalarının doluluk ve temizlik durumlarını görüntüleyin.</p>
+
+        <button
+            type="button"
+            class="toggle-button"
+            id="roomToggleButton"
+            aria-expanded="false">
+            Oda Durumlarını Listele
+        </button>
+
+        <div class="toggle-content" id="roomContent" hidden>
+
+            <div class="reservation-summary">
+                <span id="roomCount">Oda bilgileri yükleniyor...</span>
+                <span>Odalar oda numarasına göre sıralanmıştır.</span>
+            </div>
+
+            <div class="reception-table-wrap">
+                <table class="reception-table">
+                    <thead>
+                        <tr>
+                            <th>Oda No</th>
+                            <th>Kat</th>
+                            <th>Oda Tipi</th>
+                            <th>Durum</th>
+                            <th>Son Temizlik</th>
+                            <th>Bekleyen Temizlik</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="roomList">
+                        <tr>
+                            <td colspan="6" class="reception-empty">
+                                Oda bilgileri yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- İŞLEM KARTLARI -->
+    <section class="reception-grid">
+
+        <article class="reception-card">
+            <h2>Rezervasyon Onaylama</h2>
+            <p>Beklemedeki rezervasyonu onaylayın.</p>
+
+            <form class="reception-form" id="approvalForm">
+                <label for="approvalId">Rezervasyon ID</label>
+                <input type="number" id="approvalId" min="1" required>
+
+                <button class="reception-button" type="submit">
+                    Rezervasyonu Onayla
+                </button>
+            </form>
+        </article>
+
+        <article class="reception-card">
+            <h2>Check-in / Check-out</h2>
+            <p>Misafirin konaklama giriş ve çıkış işlemleri.</p>
+
+            <form class="reception-form" id="stayForm">
+                <label for="stayReservationId">Rezervasyon ID</label>
+                <input type="number" id="stayReservationId" min="1" required>
+
+                <label for="stayAction">İşlem</label>
+                <select id="stayAction" required>
+                    <option value="check-in">Check-in</option>
+                    <option value="check-out">Check-out</option>
+                </select>
+
+                <button class="reception-button" type="submit">
+                    İşlemi Gerçekleştir
+                </button>
+            </form>
+        </article>
+
+        <!-- EK HİZMET -->
+        <article class="reception-card">
+            <h2>Ek Hizmet Ekleme</h2>
+            <p>Aktif konaklamaya ek hizmet ekleyin.</p>
+
+            <form class="reception-form" id="extraForm">
+
+                <label for="extraStayId">Konaklama Seç</label>
+                <select id="extraStayId" required>
+                    <option value="">Konaklamalar yükleniyor...</option>
+                </select>
+
+                <small class="form-hint" id="extraStayInfo">
+                    Yalnızca çıkış yapmamış konaklamalar listelenir.
+                </small>
+
+                <label for="extraServiceId">Ek Hizmet Seç</label>
+                <select id="extraServiceId" required>
+                    <option value="">Hizmetler yükleniyor...</option>
+                </select>
+
+                <small class="form-hint" id="extraServiceInfo"></small>
+
+                <label for="extraQuantity">Adet</label>
+                <input type="number" id="extraQuantity" min="1" value="1" required>
+
+                <button class="reception-button" id="extraSubmitButton" type="submit">
+                    Ek Hizmet Ekle
+                </button>
+
+            </form>
+        </article>
+
+        <!-- ÖDEME -->
+        <article class="reception-card">
+            <h2>Ödeme Alma</h2>
+            <p>Henüz ödeme alınmamış konaklama için ödeme kaydı oluşturun.</p>
+
+            <form class="reception-form" id="paymentForm">
+
+                <label for="paymentStayId">Konaklama Seç</label>
+                <select id="paymentStayId" required>
+                    <option value="">Konaklamalar yükleniyor...</option>
+                </select>
+
+                <small class="form-hint" id="paymentStayInfo">
+                    Henüz ödeme kaydı bulunmayan konaklamalar listelenir.
+                </small>
+
+                <label for="paymentMethod">Ödeme Yöntemi</label>
+                <select id="paymentMethod" required>
+                    <option value="nakit">Nakit</option>
+                    <option value="kart">Kart</option>
+                </select>
+
+                <button class="reception-button" id="paymentSubmitButton" type="submit">
+                    Ödeme Kaydet
+                </button>
+
+            </form>
+        </article>
+
+        <!-- TEMİZLİK KAYITLARI -->
+        <article class="reception-card cleaning-section">
+            <h2>Temizlik Kayıtları</h2>
+            <p>Odaların temizlik durumlarını buradan takip edebilirsiniz.</p>
+
+            <div class="reception-table-wrap">
+                <table class="reception-table">
+                    <thead>
+                        <tr>
+                            <th>Temizlik ID</th>
+                            <th>Oda ID</th>
+                            <th>Personel ID</th>
+                            <th>Tarih</th>
+                            <th>Durum</th>
+                            <th>İşlem</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="cleaningList">
+                        <tr>
+                            <td colspan="6" class="reception-empty">
+                                Temizlik kayıtları yükleniyor...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </article>
+
+    </section>
+
+    <div class="reception-footer">
+        RESEPSİYON YÖNETİM PANELİ
+    </div>
+
+</main>
+
+<script src="js/resepsiyon.js"></script>
+
+</body>
+</html>
