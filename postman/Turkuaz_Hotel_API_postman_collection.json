@@ -38,7 +38,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kullaniciAdi\": \"admin\",\n  \"sifre\": \"Sifre123!\"\n}",
+              "raw": "{\n  \"kullaniciAdi\": \"yonetici1\",\n  \"sifre\": \"Test123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -81,7 +81,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kullaniciAdi\": \"resepsiyon1\",\n  \"sifre\": \"Sifre123!\"\n}",
+              "raw": "{\n  \"kullaniciAdi\": \"resepsiyon1\",\n  \"sifre\": \"Test123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -124,7 +124,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kullaniciAdi\": \"misafir1\",\n  \"sifre\": \"Sifre123!\"\n}",
+              "raw": "{\n  \"kullaniciAdi\": \"testmisafir01\",\n  \"sifre\": \"Test123456\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -167,7 +167,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kullaniciAdi\": \"admin\",\n  \"sifre\": \"yanlis\"\n}",
+              "raw": "{\n  \"kullaniciAdi\": \"yonetici1\",\n  \"sifre\": \"yanlis\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
@@ -2654,19 +2654,19 @@
     },
     {
       "key": "rezervasyonId",
-      "value": "209"
+      "value": "205"
     },
     {
       "key": "konaklamaId",
-      "value": "5"
+      "value": "146"
     },
     {
       "key": "checkinId",
-      "value": "211"
+      "value": "146"
     },
     {
       "key": "onayId",
-      "value": "211"
+      "value": "205"
     },
     {
       "key": "temizlikId",
