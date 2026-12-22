@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -130,7 +129,7 @@
                     Geniş yaşam alanı ve ayrı yatak odasıyla
                     özel bir konaklama deneyimi.
                 </p>
-                <a href="#">Detayları Keşfet ↗</a>
+                <a href="#" onclick="openRoomModal('suit'); return false;">Detayları Keşfet ↗</a>
             </div>
         </article>
 
@@ -143,7 +142,7 @@
                     Modern detaylar ve rahat atmosferle
                     keyifli bir konaklama.
                 </p>
-                <a href="#">Detayları Keşfet ↗</a>
+                <a href="#" onclick="openRoomModal('deluxe'); return false;">Detayları Keşfet ↗</a>
             </div>
         </article>
 
@@ -156,7 +155,7 @@
                     İhtiyacınız olan konforu bir araya getiren
                     sıcak ve kullanışlı alan.
                 </p>
-                <a href="#">Detayları Keşfet ↗</a>
+                <a href="#" onclick="openRoomModal('standart'); return false;">Detayları Keşfet ↗</a>
             </div>
         </article>
 
@@ -187,15 +186,73 @@
 <footer class="lux-footer" id="iletisim">
     <h2>TURKUAZ HOTEL</h2>
     <p>Konforun ve huzurun adresi.</p>
-
-    <div class="footer-links">
-        <a href="index.html">Ana Sayfa</a>
-        <a href="#odalar">Odalarımız</a>
-        <a href="#otelimiz">Otelimiz</a>
-        <a href="login.html">Giriş Yap</a>
-        <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
-    </div>
 </footer>
+
+<!-- ODA DETAY MODAL -->
+<div id="roomModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; padding:20px;">
+    <div style="background:#fff; color:#222; max-width:620px; width:100%; border-radius:14px; overflow:hidden; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.35);">
+        <button onclick="closeRoomModal()" aria-label="Kapat" style="position:absolute; top:12px; right:14px; background:rgba(0,0,0,0.6); color:#fff; border:none; width:34px; height:34px; border-radius:50%; font-size:20px; cursor:pointer; z-index:2;">&times;</button>
+        <img id="modalRoomImg" src="" alt="" style="width:100%; height:240px; object-fit:cover; display:block;">
+
+        <!-- 1. ADIM: ODA DETAYLARI -->
+        <div id="modalDetailsStep" style="padding:24px;">
+            <span id="modalRoomTag" style="font-size:12px; letter-spacing:2px; color:#b08d57; font-weight:600;"></span>
+            <h3 id="modalRoomTitle" style="margin:6px 0 10px; font-size:26px;"></h3>
+            <p id="modalRoomDesc" style="margin:0 0 16px; line-height:1.6; color:#555;"></p>
+            <ul id="modalRoomFeatures" style="margin:0 0 20px; padding-left:18px; color:#444; line-height:1.8;"></ul>
+            <button type="button" onclick="showModalSearchStep()" class="reservation-button" style="width:100%; cursor:pointer;">
+                Bu Oda İçin Müsaitlik Ara →
+            </button>
+        </div>
+
+        <!-- 2. ADIM: MODAL İÇİ MÜSAİTLİK ARAMA -->
+        <div id="modalSearchStep" style="display:none; padding:24px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+                <h3 style="margin:0; font-size:20px; color:#1f3a3d;">Tarih ve Misafir Seçin</h3>
+                <button type="button" onclick="showModalDetailsStep()" style="background:none; border:none; color:#666; cursor:pointer; font-size:14px; text-decoration:underline;">
+                    ← Oda detayına dön
+                </button>
+            </div>
+
+            <form id="modalReservationForm" style="display:grid; grid-template-columns:1fr 1fr; gap:14px;">
+                <div class="reservation-field" style="border:1px solid #e5e7eb; border-radius:8px; padding:10px 12px;">
+                    <label for="modalCheckin" style="display:block; font-size:11px; letter-spacing:1px; color:#6b7280; margin-bottom:6px;">GİRİŞ TARİHİ</label>
+                    <input type="date" id="modalCheckin" required style="width:100%; border:none; outline:none; font-size:15px;">
+                </div>
+
+                <div class="reservation-field" style="border:1px solid #e5e7eb; border-radius:8px; padding:10px 12px;">
+                    <label for="modalCheckout" style="display:block; font-size:11px; letter-spacing:1px; color:#6b7280; margin-bottom:6px;">ÇIKIŞ TARİHİ</label>
+                    <input type="date" id="modalCheckout" required style="width:100%; border:none; outline:none; font-size:15px;">
+                </div>
+
+                <div class="reservation-field" style="border:1px solid #e5e7eb; border-radius:8px; padding:10px 12px;">
+                    <label for="modalGuests" style="display:block; font-size:11px; letter-spacing:1px; color:#6b7280; margin-bottom:6px;">MİSAFİR SAYISI</label>
+                    <select id="modalGuests" required style="width:100%; border:none; outline:none; font-size:15px; background:transparent;">
+                        <option value="1">1 kişi</option>
+                        <option value="2" selected>2 kişi</option>
+                        <option value="3">3 kişi</option>
+                        <option value="4">4 kişi</option>
+                        <option value="5">5 kişi</option>
+                    </select>
+                </div>
+
+                <div class="reservation-field" style="border:1px solid #e5e7eb; border-radius:8px; padding:10px 12px;">
+                    <label for="modalRoomType" style="display:block; font-size:11px; letter-spacing:1px; color:#6b7280; margin-bottom:6px;">ODA TİPİ</label>
+                    <select id="modalRoomType" style="width:100%; border:none; outline:none; font-size:15px; background:transparent;">
+                        <option value="">Tüm Oda Tipleri</option>
+                        <option value="standart">Standart</option>
+                        <option value="deluxe">Deluxe</option>
+                        <option value="suit">Suit</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="reservation-button" style="grid-column:1 / -1; width:100%; cursor:pointer; padding:14px; font-size:15px;">
+                    Müsaitlik Ara →
+                </button>
+            </form>
+        </div>
+    </div>
+</div>
 
 <script src="js/app.js"></script>
 
@@ -236,6 +293,97 @@
 
         registerLink.style.display = "inline-block";
     }
+
+    // ODA DETAY MODAL İŞLEMLERİ
+    const roomDetails = {
+        suit: {
+            tag: "GENİŞ VE FERAH",
+            title: "Suite Oda",
+            img: "images/suite-oda.jpg",
+            desc: "Geniş yaşam alanı ve ayrı yatak odasıyla özel bir konaklama deneyimi.",
+            features: ["Ayrı oturma ve yatak odası", "Klima ve ücretsiz Wi-Fi", "Mini bar ve geniş banyo", "Grup ve aile konaklamalarına uygun"]
+        },
+        deluxe: {
+            tag: "SADE VE ŞIK",
+            title: "Deluxe Oda",
+            img: "images/deluxe-oda.jpg",
+            desc: "Modern detaylar ve rahat atmosferle keyifli bir konaklama.",
+            features: ["Modern iç tasarım", "Klima ve ücretsiz Wi-Fi", "Çalışma masası ve TV", "Çift kişilik konforlu yatak"]
+        },
+        standart: {
+            tag: "KONFORLU KONAKLAMA",
+            title: "Standart Oda",
+            img: "images/standart-oda.jpg",
+            desc: "İhtiyacınız olan konforu bir araya getiren sıcak ve kullanışlı alan.",
+            features: ["Klima ve ücretsiz Wi-Fi", "Özel banyo ve saç kurutma makinesi", "Düz ekran TV", "Ekonomik ve rahat konaklama"]
+        }
+    };
+
+    let selectedRoomType = "";
+
+    function openRoomModal(type) {
+        const room = roomDetails[type];
+        if (!room) return;
+        selectedRoomType = type;
+
+        document.getElementById("modalRoomImg").src = room.img;
+        document.getElementById("modalRoomImg").alt = room.title;
+        document.getElementById("modalRoomTag").textContent = room.tag;
+        document.getElementById("modalRoomTitle").textContent = room.title;
+        document.getElementById("modalRoomDesc").textContent = room.desc;
+
+        const featuresList = document.getElementById("modalRoomFeatures");
+        featuresList.innerHTML = room.features.map(item => `<li>${item}</li>`).join("");
+
+        showModalDetailsStep();
+        document.getElementById("roomModal").style.display = "flex";
+    }
+
+    function showModalSearchStep() {
+        document.getElementById("modalRoomType").value = selectedRoomType || "";
+        document.getElementById("modalCheckin").value = document.getElementById("checkin").value;
+        document.getElementById("modalCheckout").value = document.getElementById("checkout").value;
+        document.getElementById("modalGuests").value = document.getElementById("guests").value;
+
+        document.getElementById("modalDetailsStep").style.display = "none";
+        document.getElementById("modalSearchStep").style.display = "block";
+    }
+
+    function showModalDetailsStep() {
+        document.getElementById("modalDetailsStep").style.display = "block";
+        document.getElementById("modalSearchStep").style.display = "none";
+    }
+
+    function closeRoomModal() {
+        document.getElementById("roomModal").style.display = "none";
+    }
+
+    // Modal içi form gönderildiğinde ana formu doldurup aramayı tetikle
+    document.getElementById("modalReservationForm").addEventListener("submit", function(e) {
+        e.preventDefault();
+
+        document.getElementById("checkin").value = document.getElementById("modalCheckin").value;
+        document.getElementById("checkout").value = document.getElementById("modalCheckout").value;
+        document.getElementById("guests").value = document.getElementById("modalGuests").value;
+        document.getElementById("roomType").value = document.getElementById("modalRoomType").value;
+
+        closeRoomModal();
+        document.getElementById("reservationForm").requestSubmit();
+    });
+
+    document.getElementById("roomModal").addEventListener("click", function(e) {
+        if (e.target === this) closeRoomModal();
+    });
+
+    // Müsaitlik Ara butonuna basıldığında sonuçlar bölümüne kaydır
+    document.getElementById("reservationForm").addEventListener("submit", function() {
+        setTimeout(() => {
+            document.getElementById("searchResults").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+        }, 150);
+    });
 </script>
 
 </body>

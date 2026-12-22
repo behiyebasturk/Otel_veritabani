@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -312,8 +311,8 @@
     </nav>
 
     <div class="lux-actions">
-        <a href="login.html">Giriş Yap</a>
-        <a href="register.html" class="lux-register">Kayıt Ol</a>
+        <a href="login.html" id="loginLogoutLink">Giriş Yap</a>
+        <a href="register.html" class="lux-register" id="registerLink">Kayıt Ol</a>
     </div>
 </header>
 
@@ -364,6 +363,29 @@
 
 <script>
 const API_URL = "http://localhost:8080";
+
+// Üst menü Giriş / Çıkış kontrolü
+const headerToken = localStorage.getItem("token");
+const loginLogoutLink = document.getElementById("loginLogoutLink");
+const registerLink = document.getElementById("registerLink");
+
+if (headerToken) {
+    loginLogoutLink.textContent = "Çıkış Yap";
+    loginLogoutLink.href = "#";
+    if (registerLink) registerLink.style.display = "none";
+
+    loginLogoutLink.addEventListener("click", function(event) {
+        event.preventDefault();
+        localStorage.removeItem("token");
+        localStorage.removeItem("kullaniciAdi");
+        localStorage.removeItem("rol");
+        window.location.href = "index.html";
+    });
+} else {
+    loginLogoutLink.textContent = "Giriş Yap";
+    loginLogoutLink.href = "login.html";
+    if (registerLink) registerLink.style.display = "inline-block";
+}
 
 const reservationList = document.getElementById("reservationList");
 const historyList = document.getElementById("historyList");
