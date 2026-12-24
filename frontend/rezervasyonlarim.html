@@ -1,297 +1,91 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rezervasyonlarım | Turkuaz Hotel</title>
-    <link rel="stylesheet" href="css/style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rezervasyonlarım | Turkuaz Hotel</title>
+<link rel="stylesheet" href="css/style.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
-        .my-reservations {
-            min-height: 75vh;
-            padding: 70px 8%;
-            background: #f5f8f6;
-        }
+<style>
+:root {
+    --deep:#075b57;
+    --teal:#07877e;
+    --gold:#c6a45b;
+    --ink:#173f3d;
+    --muted:#718985;
+    --paper:#f9fdfc;
+}
+*{box-sizing:border-box}
+body{background:#e9f6f2;color:var(--ink);font-family:'DM Sans',sans-serif}
+.my-reservations{min-height:80vh;padding:65px 6% 90px;background:radial-gradient(circle at 8% 15%,rgba(168,226,220,.5),transparent 35%),linear-gradient(145deg,#eff9f6,#d9f0eb)}
+.my-reservations-heading{text-align:center;margin-bottom:30px}
+.my-reservations-heading>span{color:var(--deep);font-size:11px;letter-spacing:4px}
+.my-reservations-heading h1{margin:13px 0;color:var(--ink);font-family:'Playfair Display',serif;font-size:clamp(34px,4vw,48px);font-weight:400}
+.my-reservations-heading h1 em{color:#65b8ac}
+.my-reservations-heading p{color:var(--muted);font-size:14px}
+.reservation-tabs{display:flex;justify-content:center;gap:12px;margin:28px auto 25px}
+.reservation-tab{min-width:170px;padding:13px 22px;border:1px solid var(--deep);border-radius:5px;background:transparent;color:var(--deep);font-family:inherit;font-size:13px;font-weight:600;cursor:pointer;transition:.25s}
+.reservation-tab:hover{background:#d2eee8}
+.reservation-tab.active{background:var(--deep);color:white;box-shadow:0 5px 15px rgba(7,91,87,.15)}
+.reservation-list{width:100%;max-width:1000px;margin:auto;display:grid;gap:28px}
+.reservation-card{position:relative;min-height:330px;padding:30px 34px 25px;overflow:hidden;isolation:isolate;background:var(--paper);border:1px solid #a7d4cc;border-radius:19px;box-shadow:0 12px 30px rgba(0,70,65,.09);animation:cardAppear .5s ease both}
+@keyframes cardAppear{from{opacity:0;transform:translateY(15px)}to{opacity:1;transform:translateY(0)}}
+.reservation-waves{position:absolute;z-index:-1;left:0;bottom:0;width:100%;height:145px;pointer-events:none}
+.reservation-waves svg{display:block;width:100%;height:100%}
+.reservation-hole{position:absolute;top:26px;right:28px;width:31px;height:31px;border:4px solid var(--gold);border-radius:50%;box-shadow:inset 0 0 0 3px #f8fcfa}
+.reservation-card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;padding-right:45px;margin-bottom:25px}
+.reservation-card-eyebrow{display:flex;align-items:center;gap:12px;margin-bottom:9px;color:var(--teal);font-size:10px;font-weight:700;letter-spacing:3px}
+.reservation-card-eyebrow::after{content:"";width:45px;height:1px;background:var(--gold)}
+.reservation-card h2{margin:0;color:var(--ink);font-family:'Playfair Display',serif;font-size:27px;font-weight:600}
+.room-type{display:block;margin-top:5px;color:var(--muted);font-size:13px}
+.reservation-status{flex-shrink:0;padding:9px 15px;border-radius:30px;background:#fff0d5;color:#926a24;font-size:11px;font-weight:700}
+.status-onayli{background:#e0f4e8;color:#267344}
+.status-iptal{background:#fde8e8;color:#a33b3b}
+.status-tamamlandi{background:#e8edf5;color:#405b83}
+.reservation-main{display:grid;grid-template-columns:190px minmax(0,1fr);gap:25px;align-items:center}
+.reservation-room-number{min-height:175px;padding:20px;display:flex;flex-direction:column;justify-content:center;border-right:1px solid #d8e9e4}
+.reservation-room-number span{color:var(--muted);font-size:10px;letter-spacing:2px}
+.reservation-room-number strong{margin:6px 0;color:var(--deep);font-family:'Playfair Display',serif;font-size:62px;line-height:1.1}
+.reservation-room-number small{color:var(--muted);font-size:12px}
+.reservation-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 30px}
+.detail-item span{display:block;margin-bottom:6px;color:#849793;font-size:10px;letter-spacing:1.3px}
+.detail-item strong{color:#294b47;font-size:14px;font-weight:700}
+.reservation-price{position:relative;z-index:3;margin-top:25px;padding:17px 0 4px;border-top:1px solid rgba(7,91,87,.18);display:flex;justify-content:space-between;align-items:center;gap:15px}
+.reservation-price span{color:#174d49;font-size:13px;font-weight:700;text-shadow:0 1px 2px rgba(255,255,255,.7)}
+.reservation-price strong{color:#064743;font-size:28px;font-weight:800;letter-spacing:-.5px;text-shadow:0 1px 2px rgba(255,255,255,.65)}
 
-        .my-reservations-heading {
-            text-align: center;
-            margin-bottom: 35px;
-        }
-
-        .my-reservations-heading span {
-            color: #0b6862;
-            letter-spacing: 4px;
-            font-size: 12px;
-        }
-
-        .my-reservations-heading h1 {
-            font-family: Georgia, serif;
-            font-size: 42px;
-            font-weight: normal;
-            color: #173e3b;
-            margin: 15px 0;
-        }
-
-        .my-reservations-heading h1 em {
-            color: #65a99e;
-        }
-
-        .reservation-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 12px;
-            margin-bottom: 35px;
-            flex-wrap: wrap;
-        }
-
-        .reservation-tabs button {
-            border: 1px solid #0b6862;
-            background: transparent;
-            color: #0b6862;
-            padding: 12px 24px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        .reservation-tabs button.active {
-            background: #0b4946;
-            color: white;
-        }
-
-        .reservation-section {
-            display: none;
-        }
-
-        .reservation-section.active {
-            display: block;
-        }
-
-        .reservation-list {
-            max-width: 900px;
-            margin: auto;
-            display: grid;
-            gap: 22px;
-        }
-
-        .reservation-card {
-            background: white;
-            padding: 28px;
-            border-radius: 10px;
-            box-shadow: 0 5px 25px rgba(0,0,0,0.05);
-            border-left: 4px solid #0b6862;
-        }
-
-        .reservation-card-top {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
-
-        .reservation-card h2 {
-            color: #174c47;
-            font-size: 21px;
-            margin: 0 0 6px;
-        }
-
-        .room-type {
-            color: #78908b;
-            font-size: 13px;
-        }
-
-        .reservation-status {
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 12px;
-            background: #fff2d8;
-            color: #9b6b12;
-        }
-
-        .status-onayli {
-            background: #e1f4e8;
-            color: #267344;
-        }
-
-        .status-iptal {
-            background: #fde8e8;
-            color: #a33b3b;
-        }
-
-        .status-tamamlandi {
-            background: #e8edf5;
-            color: #405b83;
-        }
-
-        .reservation-details {
-            display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 22px;
-        }
-
-        .detail-item span {
-            display: block;
-            color: #84918e;
-            font-size: 11px;
-            letter-spacing: 1px;
-            margin-bottom: 7px;
-        }
-
-        .detail-item strong {
-            color: #294b47;
-            font-size: 15px;
-        }
-
-        .reservation-price {
-            border-top: 1px solid #e9efec;
-            margin-top: 25px;
-            padding-top: 20px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-        }
-
-        .reservation-price span {
-            color: #71847f;
-            font-size: 13px;
-        }
-
-        .reservation-price strong {
-            color: #0b6862;
-            font-size: 23px;
-        }
-
-        .cancel-button {
-            background: #fff;
-            color: #a33b3b;
-            border: 1px solid #dca5a5;
-            padding: 11px 18px;
-            border-radius: 5px;
-            cursor: pointer;
-            font-size: 13px;
-            transition: 0.2s;
-        }
-
-        .cancel-button:hover {
-            background: #fde8e8;
-        }
-
-        .cancel-button:disabled {
-            opacity: 0.5;
-            cursor: not-allowed;
-        }
-
-        .reservation-message {
-            text-align: center;
-            padding: 35px 15px;
-            color: #58716c;
-            background: white;
-            border-radius: 10px;
-        }
-
-        /* Boş geçmiş konaklama tasarımı */
-        .empty-history {
-            max-width: 650px;
-            margin: 10px auto 0;
-            padding: 45px 30px;
-            background: #fff;
-            border: 1px solid #e7efeb;
-            border-radius: 12px;
-            text-align: center;
-            box-shadow: 0 8px 30px rgba(24, 68, 59, 0.04);
-        }
-
-        .empty-history-icon {
-            width: 76px;
-            height: 76px;
-            margin: 0 auto 22px;
-            border-radius: 50%;
-            background: #edf6f2;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #0b6862;
-        }
-
-        .empty-history-icon svg {
-            width: 36px;
-            height: 36px;
-            stroke: currentColor;
-            fill: none;
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-
-        .empty-history h2 {
-            color: #174c47;
-            font-family: Georgia, serif;
-            font-size: 25px;
-            font-weight: normal;
-            margin: 0 0 12px;
-        }
-
-        .empty-history p {
-            color: #82918c;
-            font-size: 14px;
-            line-height: 1.8;
-            max-width: 430px;
-            margin: 0 auto 25px;
-        }
-
-        .explore-rooms-button {
-            display: inline-block;
-            padding: 13px 25px;
-            background: #0b4946;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-            font-size: 13px;
-            transition: 0.25s;
-        }
-
-        .explore-rooms-button:hover {
-            background: #176b63;
-            transform: translateY(-2px);
-        }
-
-        .back-home {
-            display: block;
-            width: fit-content;
-            margin: 35px auto 0;
-            padding: 13px 25px;
-            background: #0b4946;
-            color: white;
-            text-decoration: none;
-            border-radius: 5px;
-        }
-
-        @media (max-width: 600px) {
-            .my-reservations {
-                padding: 45px 5%;
-            }
-
-            .my-reservations-heading h1 {
-                font-size: 32px;
-            }
-
-            .reservation-details {
-                grid-template-columns: 1fr;
-            }
-
-            .empty-history {
-                padding: 35px 20px;
-            }
-
-            .empty-history h2 {
-                font-size: 22px;
-            }
-        }
-    </style>
+/* İPTAL BUTONU */
+.reservation-actions{position:relative;z-index:4;display:flex;justify-content:flex-end;margin-top:18px}
+.cancel-reservation-btn{padding:11px 21px;border:1px solid #c76c6c;border-radius:25px;background:#fff;color:#a33b3b;font-family:inherit;font-size:12px;font-weight:700;cursor:pointer;transition:.25s}
+.cancel-reservation-btn:hover{background:#a33b3b;color:white}
+.cancel-reservation-btn:disabled{opacity:.55;cursor:not-allowed}
+.reservation-message{padding:45px 25px;background:var(--paper);border:1px solid #c5e3dc;border-radius:15px;color:var(--muted);text-align:center;line-height:1.8}
+.reservation-message h3{margin-bottom:8px;color:var(--deep);font-family:'Playfair Display',serif;font-size:23px}
+.reservation-message a{display:inline-block;margin-top:15px;padding:11px 22px;background:var(--deep);color:white;border-radius:25px}
+.back-home{display:block;width:fit-content;margin:35px auto 0;padding:13px 26px;border:1px solid var(--deep);border-radius:30px;background:var(--deep);color:white;font-size:13px;transition:.25s}
+.back-home:hover{background:transparent;color:var(--deep)}
+@media(max-width:700px){
+.my-reservations{padding:45px 5% 65px}
+.reservation-tabs{gap:7px}
+.reservation-tab{min-width:0;padding:12px 13px;font-size:11px}
+.reservation-card{padding:23px 20px 25px}
+.reservation-card-top{flex-direction:column;padding-right:35px;margin-bottom:20px}
+.reservation-card h2{font-size:23px}
+.reservation-main{grid-template-columns:1fr;gap:20px}
+.reservation-room-number{min-height:auto;padding:5px 0 18px;border-right:none;border-bottom:1px solid #d8e9e4}
+.reservation-room-number strong{font-size:48px}
+.reservation-details{gap:18px 12px}
+.reservation-price strong{font-size:22px}
+.reservation-hole{top:20px;right:19px;width:25px;height:25px}
+.reservation-waves{height:115px}
+}
+@media(max-width:400px){
+.reservation-details{grid-template-columns:1fr}
+.reservation-price{align-items:flex-start;flex-direction:column}
+}
+</style>
 </head>
 
 <body>
@@ -301,7 +95,6 @@
         <strong>TURKUAZ</strong>
         <small>HOTEL</small>
     </a>
-
     <nav class="lux-nav">
         <a href="index.html">Ana Sayfa</a>
         <a href="index.html#odalar">Odalarımız</a>
@@ -309,15 +102,13 @@
         <a href="index.html#iletisim">İletişim</a>
         <a href="rezervasyonlarim.html">Rezervasyonlarım</a>
     </nav>
-
-    <div class="lux-actions">
-        <a href="login.html" id="loginLogoutLink">Giriş Yap</a>
-        <a href="register.html" class="lux-register" id="registerLink">Kayıt Ol</a>
+    <div class="lux-actions" id="headerActions">
+        <a href="login.html">Giriş Yap</a>
+        <a href="register.html" class="lux-register">Kayıt Ol</a>
     </div>
 </header>
 
 <main class="my-reservations">
-
     <div class="my-reservations-heading">
         <span>TURKUAZ HOTEL</span>
         <h1>Rezervasyonlarım <em>.</em></h1>
@@ -325,35 +116,15 @@
     </div>
 
     <div class="reservation-tabs">
-        <button class="active" id="activeTab" type="button">
-            Rezervasyonlarım
-        </button>
-
-        <button id="historyTab" type="button">
-            Geçmiş Konaklamalarım
-        </button>
+        <button type="button" class="reservation-tab active" id="currentTab">Rezervasyonlarım</button>
+        <button type="button" class="reservation-tab" id="historyTab">Geçmiş Konaklamalarım</button>
     </div>
 
-    <section id="activeSection" class="reservation-section active">
-        <div class="reservation-list" id="reservationList">
-            <div class="reservation-message">
-                Rezervasyonlarınız yükleniyor...
-            </div>
-        </div>
-    </section>
+    <div class="reservation-list" id="reservationList">
+        <div class="reservation-message">Rezervasyonlarınız yükleniyor...</div>
+    </div>
 
-    <section id="historySection" class="reservation-section">
-        <div class="reservation-list" id="historyList">
-            <div class="reservation-message">
-                Geçmiş konaklamalarınız yükleniyor...
-            </div>
-        </div>
-    </section>
-
-    <a href="index.html" class="back-home">
-        Ana Sayfaya Dön
-    </a>
-
+    <a href="index.html" class="back-home">Ana Sayfaya Dön</a>
 </main>
 
 <footer class="lux-footer">
@@ -364,80 +135,11 @@
 <script>
 const API_URL = "http://localhost:8080";
 
-// Üst menü Giriş / Çıkış kontrolü
-const headerToken = localStorage.getItem("token");
-const loginLogoutLink = document.getElementById("loginLogoutLink");
-const registerLink = document.getElementById("registerLink");
-
-if (headerToken) {
-    loginLogoutLink.textContent = "Çıkış Yap";
-    loginLogoutLink.href = "#";
-    if (registerLink) registerLink.style.display = "none";
-
-    loginLogoutLink.addEventListener("click", function(event) {
-        event.preventDefault();
-        localStorage.removeItem("token");
-        localStorage.removeItem("kullaniciAdi");
-        localStorage.removeItem("rol");
-        window.location.href = "index.html";
-    });
-} else {
-    loginLogoutLink.textContent = "Giriş Yap";
-    loginLogoutLink.href = "login.html";
-    if (registerLink) registerLink.style.display = "inline-block";
-}
-
 const reservationList = document.getElementById("reservationList");
-const historyList = document.getElementById("historyList");
-
-const activeTab = document.getElementById("activeTab");
+const currentTab = document.getElementById("currentTab");
 const historyTab = document.getElementById("historyTab");
 
-const activeSection = document.getElementById("activeSection");
-const historySection = document.getElementById("historySection");
-
-function tarihFormatla(tarih) {
-    if (!tarih) return "-";
-
-    const sadeceTarih = String(tarih).split("T")[0];
-    const parcalar = sadeceTarih.split("-");
-
-    if (parcalar.length !== 3) return tarih;
-
-    return `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
-}
-
-function tarihSaatFormatla(tarih) {
-    if (!tarih) return "-";
-
-    const tarihNesnesi = new Date(tarih);
-
-    if (isNaN(tarihNesnesi.getTime())) {
-        return tarihFormatla(tarih);
-    }
-
-    return tarihNesnesi.toLocaleString("tr-TR");
-}
-
-function paraFormatla(tutar) {
-    if (tutar == null) return "-";
-
-    return Number(tutar).toLocaleString("tr-TR", {
-        minimumFractionDigits: 2,
-        maximumFractionDigits: 2
-    }) + " ₺";
-}
-
-function durumFormatla(durum) {
-    const durumlar = {
-        beklemede: "Onay Bekliyor",
-        onayli: "Onaylandı",
-        iptal: "İptal Edildi",
-        tamamlandi: "Tamamlandı"
-    };
-
-    return durumlar[durum] || durum || "-";
-}
+let aktifSekme = "current";
 
 function guvenliMetin(deger) {
     const eleman = document.createElement("span");
@@ -445,164 +147,155 @@ function guvenliMetin(deger) {
     return eleman.innerHTML;
 }
 
-function rezervasyonKartiOlustur(rez) {
-    const durumSinifi = {
-        onayli: "status-onayli",
-        iptal: "status-iptal",
-        tamamlandi: "status-tamamlandi"
-    };
+function alan(...degerler) {
+    for (const deger of degerler) {
+        if (deger !== undefined && deger !== null && deger !== "") return deger;
+    }
+    return "-";
+}
 
-    const iptalEdilebilir =
-        rez.durum === "beklemede" || rez.durum === "onayli";
+function tarihFormatla(tarih) {
+    if (!tarih || tarih === "-") return "-";
+    if (Array.isArray(tarih)) {
+        const [yil, ay, gun] = tarih;
+        return `${String(gun).padStart(2,"0")}.${String(ay).padStart(2,"0")}.${yil}`;
+    }
+    const parcalar = String(tarih).substring(0,10).split("-");
+    if (parcalar.length !== 3) return String(tarih);
+    return `${parcalar[2]}.${parcalar[1]}.${parcalar[0]}`;
+}
+
+function paraFormatla(tutar) {
+    if (tutar == null || tutar === "-") return "-";
+    return Number(tutar).toLocaleString("tr-TR", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+    }) + " ₺";
+}
+
+function durumFormatla(durum) {
+    const deger = String(durum || "").toLowerCase();
+    const durumlar = {
+        beklemede:"Onay Bekliyor",
+        onayli:"Onaylandı",
+        iptal:"İptal Edildi",
+        iptal_edildi:"İptal Edildi",
+        tamamlandi:"Tamamlandı",
+        tamamlandı:"Tamamlandı"
+    };
+    return durumlar[deger] || durum || "Belirtilmedi";
+}
+
+function durumSinifi(durum) {
+    const deger = String(durum || "").toLowerCase();
+    if (deger.includes("onay")) return "status-onayli";
+    if (deger.includes("iptal")) return "status-iptal";
+    if (deger.includes("tamam")) return "status-tamamlandi";
+    return "";
+}
+
+function dalgaTasarmi() {
+    return `
+    <div class="reservation-waves">
+        <svg viewBox="0 0 1000 150" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0 65 C140 10 220 115 380 70 S650 5 790 48 S930 80 1000 35 L1000 150 L0 150 Z" fill="#d4f3ed"/>
+            <path d="M0 88 C130 25 230 130 390 85 S650 22 800 62 S920 100 1000 55 L1000 150 L0 150 Z" fill="#91d9ce"/>
+            <path d="M0 112 C140 52 250 145 420 105 S680 48 820 82 S940 120 1000 82 L1000 150 L0 150 Z" fill="#42b4a7"/>
+            <path d="M0 111 C140 51 250 144 420 104 S680 47 820 81 S940 119 1000 81" fill="none" stroke="#e9d49b" stroke-width="2"/>
+            <path d="M0 132 C140 75 250 155 420 125 S680 75 820 105 S940 140 1000 108" fill="none" stroke="#f8fdfb" stroke-width="2"/>
+            <path d="M0 138 C160 85 260 160 430 135 S690 88 830 118 S940 145 1000 125" fill="none" stroke="#0b8178" stroke-width="2"/>
+        </svg>
+    </div>`;
+}
+
+function rezervasyonKartiOlustur(rez) {
+    const id = alan(rez.rezervasyonId, rez.id);
+    const odaNo = alan(rez.odaNo, rez.odaNumarasi);
+    const kat = alan(rez.kat, rez.katNo, rez.katNumarasi);
+    const kisi = alan(rez.kisiSayisi, rez.misafirSayisi);
+    const gece = alan(rez.geceSayisi, rez.konaklamaSuresi);
+    const tip = alan(rez.tipAdi, rez.odaTipi, rez.odaTipiAdi);
+    const durum = alan(rez.durum, rez.rezervasyonDurumu, rez.odemeDurumu);
+    const giris = alan(rez.girisTarihi, rez.giris);
+    const cikis = alan(rez.cikisTarihi, rez.cikis);
+    const gecelik = alan(rez.ortGecelikFiyat, rez.gecelikFiyat, rez.ortalamaGecelikUcret);
+    const toplam = alan(rez.toplamFiyat, rez.toplamTutar, rez.toplamUcret);
+
+    const durumMetni = String(durum).toLowerCase();
+    const iptalEdilebilir = aktifSekme === "current"
+        && !durumMetni.includes("iptal")
+        && !durumMetni.includes("tamam")
+        && !durumMetni.includes("geçmiş");
 
     return `
-        <article class="reservation-card">
+    <article class="reservation-card">
+        ${dalgaTasarmi()}
+        <div class="reservation-hole"></div>
 
-            <div class="reservation-card-top">
-                <div>
-                    <h2>
-                        Rezervasyon #${guvenliMetin(rez.rezervasyonId)}
-                    </h2>
+        <div class="reservation-card-top">
+            <div>
+                <div class="reservation-card-eyebrow">TURKUAZ HOTEL</div>
+                <h2>Rezervasyon #${guvenliMetin(id)}</h2>
+                <span class="room-type">${guvenliMetin(tip)} Oda</span>
+            </div>
+            <span class="reservation-status ${durumSinifi(durum)}">
+                ${guvenliMetin(durumFormatla(durum))}
+            </span>
+        </div>
 
-                    <span class="room-type">
-                        ${guvenliMetin(rez.tipAdi)} Oda
-                    </span>
-                </div>
-
-                <span class="reservation-status ${durumSinifi[rez.durum] || ""}">
-                    ${guvenliMetin(durumFormatla(rez.durum))}
-                </span>
+        <div class="reservation-main">
+            <div class="reservation-room-number">
+                <span>ODA NUMARASI</span>
+                <strong>${guvenliMetin(odaNo)}</strong>
+                <small>${guvenliMetin(kat)}. Kat</small>
             </div>
 
             <div class="reservation-details">
-
-                <div class="detail-item">
-                    <span>ODA NUMARASI</span>
-                    <strong>${guvenliMetin(rez.odaNo)}</strong>
-                </div>
-
-                <div class="detail-item">
-                    <span>KAT</span>
-                    <strong>${guvenliMetin(rez.kat)}</strong>
-                </div>
-
                 <div class="detail-item">
                     <span>MİSAFİR SAYISI</span>
-                    <strong>${guvenliMetin(rez.kisiSayisi)} kişi</strong>
+                    <strong>${guvenliMetin(kisi)} kişi</strong>
                 </div>
-
                 <div class="detail-item">
                     <span>KONAKLAMA SÜRESİ</span>
-                    <strong>${guvenliMetin(rez.geceSayisi)} gece</strong>
+                    <strong>${guvenliMetin(gece)} gece</strong>
                 </div>
-
                 <div class="detail-item">
                     <span>GİRİŞ TARİHİ</span>
-                    <strong>${tarihFormatla(rez.girisTarihi)}</strong>
+                    <strong>${tarihFormatla(giris)}</strong>
                 </div>
-
                 <div class="detail-item">
                     <span>ÇIKIŞ TARİHİ</span>
-                    <strong>${tarihFormatla(rez.cikisTarihi)}</strong>
+                    <strong>${tarihFormatla(cikis)}</strong>
                 </div>
-
                 <div class="detail-item">
                     <span>ORTALAMA GECELİK ÜCRET</span>
-                    <strong>${paraFormatla(rez.ortGecelikFiyat)}</strong>
+                    <strong>${paraFormatla(gecelik)}</strong>
                 </div>
-
             </div>
-
-            <div class="reservation-price">
-                <span>Toplam Konaklama Ücreti</span>
-                <strong>${paraFormatla(rez.toplamFiyat)}</strong>
-            </div>
-
-            ${
-                iptalEdilebilir
-                ? `
-                    <div style="margin-top:20px; text-align:right;">
-                        <button
-                            class="cancel-button"
-                            type="button"
-                            data-id="${rez.rezervasyonId}">
-                            Rezervasyonu İptal Et
-                        </button>
-                    </div>
-                `
-                : ""
-            }
-
-        </article>
-    `;
-}
-
-function gecmisKonaklamaKartiOlustur(konaklama) {
-    return `
-        <article class="reservation-card">
-
-            <div class="reservation-card-top">
-                <div>
-                    <h2>
-                        Konaklama #${guvenliMetin(konaklama.konaklamaId)}
-                    </h2>
-                    <span class="room-type">
-                        Rezervasyon #${guvenliMetin(konaklama.rezervasyonId)}
-                    </span>
-                </div>
-
-                <span class="reservation-status status-tamamlandi">
-                    Tamamlandı
-                </span>
-            </div>
-
-            <div class="reservation-details">
-
-                <div class="detail-item">
-                    <span>GERÇEK GİRİŞ TARİHİ</span>
-                    <strong>${tarihSaatFormatla(konaklama.gercekGiris)}</strong>
-                </div>
-
-                <div class="detail-item">
-                    <span>GERÇEK ÇIKIŞ TARİHİ</span>
-                    <strong>${tarihSaatFormatla(konaklama.gercekCikis)}</strong>
-                </div>
-
-            </div>
-
-        </article>
-    `;
-}
-
-function gecmisBosMesaji() {
-    return `
-        <div class="empty-history">
-
-            <div class="empty-history-icon">
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                    <rect x="3" y="5" width="18" height="16" rx="2"></rect>
-                    <path d="M16 3v4M8 3v4M3 10h18"></path>
-                    <path d="M8 15h3M8 18h5"></path>
-                </svg>
-            </div>
-
-            <h2>Henüz geçmiş konaklamanız yok</h2>
-
-            <p>
-                Otelimizde gerçekleştirdiğiniz konaklamalarınız
-                burada listelenecektir. Yeni bir tatil planı
-                yapmak isterseniz odalarımızı keşfedebilirsiniz.
-            </p>
-
-            <a href="index.html#odalar" class="explore-rooms-button">
-                Odaları Keşfet
-            </a>
-
         </div>
-    `;
+
+        <div class="reservation-price">
+            <span>Toplam Konaklama Ücreti</span>
+            <strong>${paraFormatla(toplam)}</strong>
+        </div>
+
+        ${iptalEdilebilir ? `
+            <div class="reservation-actions">
+                <button type="button"
+                    class="cancel-reservation-btn"
+                    data-rezervasyon-id="${guvenliMetin(id)}">
+                    Rezervasyonu İptal Et
+                </button>
+            </div>
+        ` : ""}
+    </article>`;
 }
 
-async function rezervasyonlariGetir() {
+async function rezervasyonlariGetir(sekme) {
+    aktifSekme = sekme;
+    currentTab.classList.toggle("active", sekme === "current");
+    historyTab.classList.toggle("active", sekme === "history");
+
     const token = localStorage.getItem("token");
 
     if (!token) {
@@ -611,130 +304,73 @@ async function rezervasyonlariGetir() {
                 <h3>Giriş yapmanız gerekiyor.</h3>
                 <p>Rezervasyonlarınızı görüntülemek için hesabınıza giriş yapın.</p>
                 <a href="login.html">Giriş Yap</a>
-            </div>
-        `;
+            </div>`;
         return;
     }
 
+    reservationList.innerHTML = `<div class="reservation-message">Rezervasyonlarınız yükleniyor...</div>`;
+
+    const endpoint = sekme === "history"
+        ? "/api/misafir/rezervasyon/gecmis-konaklamalar"
+        : "/api/misafir/rezervasyon";
+
     try {
-        const response = await fetch(
-            `${API_URL}/api/misafir/rezervasyon`,
-            {
-                headers: {
-                    "Authorization": "Bearer " + token
-                }
+        const response = await fetch(`${API_URL}${endpoint}`, {
+            method:"GET",
+            headers:{
+                "Authorization":"Bearer " + token,
+                "Content-Type":"application/json"
             }
-        );
+        });
 
         if (response.status === 401 || response.status === 403) {
             reservationList.innerHTML = `
                 <div class="reservation-message">
-                    Oturumunuz sona ermiş olabilir. Lütfen tekrar giriş yapın.
-                    <br><br>
+                    <h3>Oturumunuz sona ermiş olabilir.</h3>
+                    <p>Lütfen tekrar giriş yapın.</p>
                     <a href="login.html">Giriş Yap</a>
-                </div>
-            `;
+                </div>`;
             return;
         }
 
-        if (!response.ok) {
-            throw new Error(await response.text());
-        }
+        if (!response.ok) throw new Error(`Sunucu hatası: ${response.status}`);
 
-        const rezervasyonlar = await response.json();
+        const veriler = await response.json();
+        const rezervasyonlar = Array.isArray(veriler)
+            ? veriler
+            : (veriler.rezervasyonlar || veriler.content || []);
 
         if (!Array.isArray(rezervasyonlar) || rezervasyonlar.length === 0) {
             reservationList.innerHTML = `
                 <div class="reservation-message">
-                    <h3>Henüz rezervasyonunuz bulunmuyor.</h3>
-                    <p>Size uygun odaları keşfetmeye başlayabilirsiniz.</p>
-                    <a href="index.html#odalar">Odaları İncele</a>
-                </div>
-            `;
+                    <h3>${sekme === "history" ? "Henüz geçmiş konaklamanız bulunmuyor." : "Henüz rezervasyonunuz bulunmuyor."}</h3>
+                    <p>${sekme === "history" ? "Tamamlanan konaklamalarınız burada görüntülenecek." : "Size uygun odaları keşfetmeye başlayabilirsiniz."}</p>
+                </div>`;
             return;
         }
 
-        reservationList.innerHTML = rezervasyonlar
-            .map(rezervasyonKartiOlustur)
-            .join("");
+        reservationList.innerHTML = rezervasyonlar.map(rezervasyonKartiOlustur).join("");
 
     } catch (error) {
-        console.error("Rezervasyon hatası:", error);
-
+        console.error("Rezervasyon yükleme hatası:", error);
         reservationList.innerHTML = `
             <div class="reservation-message">
                 <h3>Rezervasyonlar yüklenemedi.</h3>
                 <p>${guvenliMetin(error.message)}</p>
-            </div>
-        `;
+            </div>`;
     }
 }
 
-async function gecmisKonaklamalariGetir() {
-    const token = localStorage.getItem("token");
+/* REZERVASYON İPTAL ET */
 
-    if (!token) {
-        historyList.innerHTML = `
-            <div class="reservation-message">
-                Geçmiş konaklamalarınızı görmek için giriş yapmalısınız.
-                <br><br>
-                <a href="login.html">Giriş Yap</a>
-            </div>
-        `;
-        return;
-    }
+reservationList.addEventListener("click", async function(event) {
+    const button = event.target.closest(".cancel-reservation-btn");
+    if (!button) return;
 
-    try {
-        const response = await fetch(
-            `${API_URL}/api/misafir/rezervasyon/gecmis-konaklamalar`,
-            {
-                headers: {
-                    "Authorization": "Bearer " + token
-                }
-            }
-        );
+    const rezervasyonId = button.dataset.rezervasyonId;
 
-        if (response.status === 401 || response.status === 403) {
-            historyList.innerHTML = `
-                <div class="reservation-message">
-                    Oturumunuz sona ermiş olabilir. Lütfen tekrar giriş yapın.
-                    <br><br>
-                    <a href="login.html">Giriş Yap</a>
-                </div>
-            `;
-            return;
-        }
-
-        if (!response.ok) {
-            throw new Error(await response.text());
-        }
-
-        const konaklamalar = await response.json();
-
-        if (!Array.isArray(konaklamalar) || konaklamalar.length === 0) {
-            historyList.innerHTML = gecmisBosMesaji();
-            return;
-        }
-
-        historyList.innerHTML = konaklamalar
-            .map(gecmisKonaklamaKartiOlustur)
-            .join("");
-
-    } catch (error) {
-        console.error("Geçmiş konaklama hatası:", error);
-
-        historyList.innerHTML = `
-            <div class="reservation-message">
-                <h3>Geçmiş konaklamalar yüklenemedi.</h3>
-                <p>${guvenliMetin(error.message)}</p>
-            </div>
-        `;
-    }
-}
-
-async function rezervasyonIptalEt(rezervasyonId, button) {
     const onay = confirm(
-        "Bu rezervasyonu iptal etmek istediğinize emin misiniz?"
+        `#${rezervasyonId} numaralı rezervasyonunuzu iptal etmek istediğinize emin misiniz?`
     );
 
     if (!onay) return;
@@ -742,7 +378,7 @@ async function rezervasyonIptalEt(rezervasyonId, button) {
     const token = localStorage.getItem("token");
 
     if (!token) {
-        alert("Oturumunuz bulunamadı. Lütfen tekrar giriş yapın.");
+        alert("İptal işlemi için tekrar giriş yapmalısınız.");
         window.location.href = "login.html";
         return;
     }
@@ -752,64 +388,64 @@ async function rezervasyonIptalEt(rezervasyonId, button) {
 
     try {
         const response = await fetch(
-            `${API_URL}/api/misafir/rezervasyon/${rezervasyonId}/iptal`,
+            `${API_URL}/api/misafir/rezervasyon/${encodeURIComponent(rezervasyonId)}/iptal`,
             {
-                method: "PUT",
-                headers: {
-                    "Authorization": "Bearer " + token
+                method:"PUT",
+                headers:{
+                    "Authorization":"Bearer " + token,
+                    "Content-Type":"application/json"
                 }
             }
         );
 
-        const sonuc = await response.text();
-
         if (!response.ok) {
-            throw new Error(sonuc || "Rezervasyon iptal edilemedi.");
+            const hata = await response.text();
+            throw new Error(hata || "Rezervasyon iptal edilemedi.");
         }
 
-        alert(sonuc || "Rezervasyon başarıyla iptal edildi.");
-
-        await rezervasyonlariGetir();
+        alert("Rezervasyonunuz başarıyla iptal edildi.");
+        await rezervasyonlariGetir("current");
 
     } catch (error) {
-        console.error("İptal hatası:", error);
-        alert(error.message);
-
+        console.error("Rezervasyon iptal hatası:", error);
+        alert(error.message || "İptal işlemi sırasında hata oluştu.");
         button.disabled = false;
         button.textContent = "Rezervasyonu İptal Et";
     }
+});
+
+currentTab.addEventListener("click", () => rezervasyonlariGetir("current"));
+historyTab.addEventListener("click", () => rezervasyonlariGetir("history"));
+
+function headeriGuncelle() {
+    const headerActions = document.getElementById("headerActions");
+    const kullaniciAdi = localStorage.getItem("kullaniciAdi");
+
+    if (localStorage.getItem("token")) {
+        headerActions.innerHTML = `
+            <span style="color:#075b57;font-size:13px;">${guvenliMetin(kullaniciAdi || "Hesabım")}</span>
+            <button type="button" id="logoutButton"
+                style="border:0;background:#075b57;color:white;padding:13px 22px;border-radius:5px;font-family:inherit;font-weight:600;cursor:pointer;">
+                Çıkış Yap
+            </button>`;
+    } else {
+        headerActions.innerHTML = `
+            <a href="login.html">Giriş Yap</a>
+            <a href="register.html" class="lux-register">Kayıt Ol</a>`;
+    }
 }
 
-reservationList.addEventListener("click", function(event) {
-    const button = event.target.closest(".cancel-button");
-
-    if (!button) return;
-
-    const rezervasyonId = button.dataset.id;
-
-    rezervasyonIptalEt(rezervasyonId, button);
+document.addEventListener("click", function(event) {
+    if (event.target.id === "logoutButton") {
+        localStorage.removeItem("token");
+        localStorage.removeItem("kullaniciAdi");
+        localStorage.removeItem("rol");
+        window.location.href = "login.html";
+    }
 });
 
-activeTab.addEventListener("click", function() {
-    activeTab.classList.add("active");
-    historyTab.classList.remove("active");
-
-    activeSection.classList.add("active");
-    historySection.classList.remove("active");
-});
-
-historyTab.addEventListener("click", function() {
-    historyTab.classList.add("active");
-    activeTab.classList.remove("active");
-
-    historySection.classList.add("active");
-    activeSection.classList.remove("active");
-
-    gecmisKonaklamalariGetir();
-});
-
-rezervasyonlariGetir();
-
+headeriGuncelle();
+rezervasyonlariGetir("current");
 </script>
 
 </body>

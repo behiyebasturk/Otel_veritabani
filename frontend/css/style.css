@@ -184,7 +184,7 @@ a {
     background: #07877e;
 }
 
-/* RESERVATION */
+/* REZERVASYON FORMU */
 
 .reservation-section {
     position: relative;
@@ -196,48 +196,67 @@ a {
 }
 
 .reservation-bar {
-    max-width: 1100px;
-    min-height: 105px;
+    width: 100%;
+    max-width: 1200px;
+    min-height: 104px;
     margin: auto;
-    padding: 20px 25px;
+    padding: 18px 22px;
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr auto;
+    grid-template-columns:
+        minmax(0, 1.1fr)
+        minmax(0, 1.1fr)
+        minmax(0, .85fr)
+        minmax(0, 1fr)
+        auto;
     align-items: center;
-    gap: 20px;
-    background: var(--white);
-    border-radius: 9px;
-    box-shadow: 0 12px 35px rgba(0, 70, 65, .12);
+    gap: 16px;
+    background: #f9fdfc;
+    border: 1px solid rgba(11, 104, 98, .08);
+    border-radius: 12px;
+    box-shadow: 0 12px 35px rgba(0, 70, 65, .10);
 }
 
 .reservation-field {
+    min-width: 0;
     display: flex;
     flex-direction: column;
-    gap: 10px;
-    padding-right: 15px;
-    border-right: 1px solid #d5e9e5;
+    gap: 9px;
+    padding-right: 14px;
+    border-right: 1px solid #dcebe7;
+}
+
+.reservation-field:nth-child(4) {
+    border-right: none;
+    padding-right: 0;
 }
 
 .reservation-field label {
     color: #57817c;
     font-size: 10px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
 }
 
 .reservation-field input,
 .reservation-field select {
     width: 100%;
+    min-width: 0;
+    height: 28px;
     border: none;
     outline: none;
     background: transparent;
     color: #174d49;
     font-family: inherit;
     font-size: 14px;
+    cursor: pointer;
 }
 
 .reservation-button {
+    min-width: 145px;
+    min-height: 50px;
+    padding: 14px 18px;
     border: none;
-    border-radius: 5px;
-    padding: 16px 22px;
+    border-radius: 6px;
     background: var(--turquoise-dark);
     color: white;
     font-family: inherit;
@@ -249,9 +268,11 @@ a {
 
 .reservation-button:hover {
     background: #07877e;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 70, 65, .15);
 }
 
-/* ROOMS */
+/* ODA TANITIMLARI */
 
 .lux-rooms {
     padding: 85px 7% 110px;
@@ -349,7 +370,7 @@ a {
     font-weight: 600;
 }
 
-/* ABOUT */
+/* OTEL HAKKINDA */
 
 .lux-about {
     padding: 90px 7%;
@@ -439,7 +460,7 @@ a {
     font-size: 13px;
 }
 
-/* LOGIN AND REGISTER */
+/* GİRİŞ VE KAYIT */
 
 .auth-body {
     min-height: 100vh;
@@ -568,7 +589,609 @@ a {
     font-weight: 700;
 }
 
-/* RESPONSIVE */
+/* MÜSAİT ODA SONUÇLARI */
+
+.search-results {
+    display: none;
+    padding: 70px 5% 100px;
+    background:
+        radial-gradient(
+            ellipse at 10% 15%,
+            rgba(168, 226, 220, .45),
+            transparent 40%
+        ),
+        linear-gradient(145deg, #e9f8f5, #d4f1ed);
+}
+
+.search-results .lux-section-heading {
+    margin-bottom: 35px;
+}
+
+.search-results .lux-section-heading h2 {
+    color: var(--text);
+}
+
+#searchMessage {
+    color: var(--muted);
+    font-size: 15px;
+    margin-top: 12px;
+}
+
+#roomResults.available-room-grid {
+    display: block;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+}
+
+/* RESEPSİYON VE ODA YERLEŞİMİ */
+
+#roomResults .reception-layout {
+    width: 100%;
+    max-width: 1400px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: 310px minmax(0, 1fr);
+    gap: 22px;
+    align-items: stretch;
+}
+
+/* RESEPSİYON ALANI */
+
+.reception-character {
+    position: sticky;
+    top: 20px;
+    align-self: start;
+    min-height: 620px;
+    padding: 22px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: center;
+    overflow: hidden;
+    border: 1px solid rgba(7, 91, 87, .12);
+    border-radius: 20px;
+    background:
+        radial-gradient(
+            circle at 50% 35%,
+            rgba(255, 255, 255, .12),
+            transparent 55%
+        ),
+        linear-gradient(160deg, #075b57, #83c9bf);
+    box-shadow: 0 12px 35px rgba(0, 70, 65, .14);
+}
+
+.reception-character::before {
+    content: "";
+    position: absolute;
+    width: 240px;
+    height: 240px;
+    top: 90px;
+    left: 50%;
+    transform: translateX(-50%);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, .07);
+}
+
+.reception-brand {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    color: white;
+    letter-spacing: 4px;
+}
+
+.reception-brand-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 27px;
+}
+
+.reception-brand-subtitle {
+    margin-top: 3px;
+    font-size: 12px;
+    letter-spacing: 6px;
+}
+
+/* RESEPSİYON GÖRSELLERİ */
+
+.reception-scene {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    flex: 1;
+    min-height: 390px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.reception-avatar {
+    position: absolute;
+    z-index: 2;
+    display: block;
+    width: 115%;
+    max-width: 380px;
+    max-height: 440px;
+    height: auto;
+    object-fit: contain;
+    object-position: center bottom;
+    background: transparent;
+    filter: drop-shadow(0 10px 15px rgba(0, 40, 38, .18));
+    transform-origin: center bottom;
+}
+
+/* Normal oturma pozu */
+
+.reception-avatar-normal {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0) scale(1);
+    animation: receptionistIdle 4s ease-in-out infinite;
+    transition:
+        opacity .3s ease,
+        transform .4s ease,
+        visibility .3s ease;
+}
+
+/* Kart uzatma pozu başlangıçta gizli */
+
+.reception-avatar-card {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(15px) scale(.96);
+    transition:
+        opacity .3s ease,
+        transform .4s ease,
+        visibility .3s ease;
+}
+
+/* Bekleme animasyonu */
+
+@keyframes receptionistIdle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+/* Kart uzatma sırasında normal görsel kaybolur */
+
+.reception-character.hand-over .reception-avatar-normal {
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px) scale(.97);
+    animation: none;
+}
+
+/* Kart uzatan görsel görünür */
+
+.reception-character.hand-over .reception-avatar-card {
+    opacity: 1;
+    visibility: visible;
+    animation: receptionistGiveCard 1.5s ease-in-out forwards;
+}
+
+@keyframes receptionistGiveCard {
+    0% {
+        opacity: 0;
+        transform: translateY(18px) scale(.94);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+
+    55% {
+        transform: translateY(-5px) scale(1.035);
+    }
+
+    80% {
+        transform: translateY(0) scale(1.015);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* HOŞ GELDİNİZ KUTUSU */
+
+.reception-message {
+    position: relative;
+    z-index: 4;
+    width: 100%;
+    padding: 19px 15px;
+    background: #f8fffe;
+    border: 1px solid rgba(7, 91, 87, .10);
+    border-radius: 15px;
+    color: #075b57;
+    text-align: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, .1);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.reception-message strong {
+    display: block;
+    margin-bottom: 8px;
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+}
+
+.reception-message p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.reception-character.hand-over .reception-message {
+    animation: messageWelcome .7s ease;
+}
+
+@keyframes messageWelcome {
+    50% {
+        transform: translateY(-6px);
+        box-shadow: 0 14px 25px rgba(0, 70, 65, .2);
+    }
+}
+
+/* SAĞ ODA PANELİ */
+
+.room-floor-panel {
+    min-width: 0;
+    min-height: 600px;
+    padding: 25px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: rgba(248, 255, 254, .94);
+    border: 1px solid #c2e3dd;
+    box-shadow: 0 15px 40px rgba(0, 70, 65, .09);
+}
+
+/* TEK KAT SEÇİCİ */
+
+.floor-selector {
+    display: grid;
+    grid-template-columns: 55px minmax(0, 1fr) 55px;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 28px;
+}
+
+.floor-current {
+    min-height: 76px;
+    padding: 12px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    border-radius: 45px;
+    color: white;
+    background:
+        radial-gradient(
+            ellipse at 15% 120%,
+            #38a99f 0 25%,
+            transparent 26%
+        ),
+        linear-gradient(110deg, #075b57, #07877e);
+    box-shadow: 0 8px 20px rgba(0, 70, 65, .16);
+}
+
+.floor-current-icon {
+    font-size: 28px;
+}
+
+.floor-current strong {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    white-space: nowrap;
+}
+
+.floor-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 27px;
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #c9ece6;
+    color: #075b57;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.floor-change-button {
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    border-radius: 50%;
+    background: #075b57;
+    color: white;
+    font-size: 35px;
+    line-height: 1;
+    cursor: pointer;
+    box-shadow: 0 5px 13px rgba(0, 70, 65, .15);
+    transition: .25s ease;
+}
+
+.floor-change-button:hover:not(:disabled) {
+    background: #07877e;
+    transform: scale(1.08);
+}
+
+.floor-change-button:active:not(:disabled) {
+    transform: scale(.94);
+}
+
+.floor-change-button:disabled {
+    opacity: .25;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* ODA KARTLARI */
+
+#activeFloorRooms.floor-room-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+    padding: 0;
+}
+
+#activeFloorRooms.floor-changing {
+    animation: floorRoomsAppear .35s ease;
+}
+
+@keyframes floorRoomsAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.available-room-card {
+    position: relative;
+    width: 100%;
+    min-width: 0;
+    min-height: 190px;
+    padding: 18px;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 12px;
+    overflow: hidden;
+    border: 1px solid #a8d1c9;
+    border-radius: 15px;
+    background: #f8fffe;
+    box-shadow: 0 5px 14px rgba(0, 70, 65, .07);
+    transition: transform .3s ease, box-shadow .3s ease;
+    isolation: isolate;
+}
+
+.available-room-card::after {
+    content: "";
+    position: absolute;
+    z-index: 0;
+    left: -5%;
+    bottom: -32px;
+    width: 110%;
+    height: 75px;
+    border-radius: 48% 52% 0 0 / 40% 45% 0 0;
+    background: linear-gradient(120deg, #b6e9e1, #55b9ad);
+    transform: rotate(-3deg);
+}
+
+.available-room-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 70, 65, .13);
+}
+
+.room-key-hole {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    z-index: 3;
+    width: 16px;
+    height: 16px;
+    border: 3px solid #075b57;
+    border-radius: 50%;
+    background: #d4f1ed;
+}
+
+.room-key-content {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+}
+
+.available-room-card .room-type {
+    margin-bottom: 8px;
+    color: #07877e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.available-room-card .room-key-content h3 {
+    margin: 4px 0;
+    color: #075b57;
+    font-family: 'Playfair Display', serif;
+    font-size: 34px;
+    font-weight: 600;
+}
+
+.room-key-caption {
+    color: #547775;
+    font-size: 10px;
+}
+
+.room-key-details {
+    position: relative;
+    z-index: 2;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    color: #426b67;
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.room-key-details p {
+    margin: 3px 0;
+}
+
+.available-room-card .room-total-price {
+    margin-top: 7px;
+    padding-top: 7px;
+    border-top: 1px solid #d0e6e1;
+    color: #075b57;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.available-room-card .reserve-room-btn {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    margin-top: 10px;
+    padding: 10px 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: none;
+    border-radius: 25px;
+    background: #075b57;
+    color: white;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.available-room-card .reserve-room-btn span {
+    font-size: 20px;
+    line-height: 10px;
+}
+
+.available-room-card .reserve-room-btn:hover {
+    background: #07877e;
+    transform: translateY(-2px);
+}
+
+.available-room-card .reserve-room-btn:disabled {
+    opacity: .6;
+    cursor: wait;
+}
+
+/* SEÇİLEN ODA ANİMASYONU */
+
+.available-room-card.room-selected {
+    z-index: 5;
+    border: 2px solid #07877e;
+    animation: roomForward .7s ease;
+}
+
+@keyframes roomForward {
+    0% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.045) translateY(-5px);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+/* KAT İLERLEME ÇİZGİSİ */
+
+.floor-position {
+    margin-top: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    color: #547775;
+    font-size: 12px;
+    text-align: center;
+}
+
+.floor-position-line {
+    height: 5px;
+    overflow: hidden;
+    border-radius: 10px;
+    background: #dcefeb;
+}
+
+.floor-position-line span {
+    display: block;
+    width: 20%;
+    height: 100%;
+    border-radius: 10px;
+    background: linear-gradient(90deg, #075b57, #52b9ad);
+    transition: width .35s ease;
+}
+
+/* SONUÇ BULUNAMADI */
+
+.no-available-rooms {
+    padding: 45px 20px;
+    text-align: center;
+    color: #547775;
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+    #roomResults .reception-layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+        gap: 15px;
+    }
+
+    .reception-character {
+        min-height: 560px;
+    }
+
+    .reception-scene {
+        min-height: 340px;
+    }
+
+    .reception-avatar {
+        max-width: 270px;
+        max-height: 390px;
+    }
+
+    .room-floor-panel {
+        padding: 16px;
+    }
+
+    #activeFloorRooms.floor-room-list {
+        grid-template-columns: 1fr;
+    }
+}
 
 @media (max-width: 900px) {
     .lux-header {
@@ -590,6 +1213,8 @@ a {
     }
 }
 
+/* TELEFON */
+
 @media (max-width: 700px) {
     .reservation-section {
         margin-top: -20px;
@@ -598,16 +1223,84 @@ a {
     .reservation-bar {
         grid-template-columns: 1fr;
         gap: 18px;
+        padding: 24px;
     }
 
     .reservation-field {
         border-right: none;
-        border-bottom: 1px solid #d5e9e5;
-        padding: 0 0 12px;
+        border-bottom: 1px solid #dcebe7;
+        padding: 0 0 13px;
     }
 
     .reservation-button {
         width: 100%;
+    }
+
+    #roomResults .reception-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .reception-character {
+        position: relative;
+        top: auto;
+        min-height: 350px;
+    }
+
+    .reception-scene {
+        min-height: 240px;
+    }
+
+    .reception-avatar {
+        max-width: 230px;
+        max-height: 300px;
+    }
+
+    .room-floor-panel {
+        min-height: 400px;
+        padding: 13px;
+    }
+
+    .floor-selector {
+        grid-template-columns: 40px minmax(0, 1fr) 40px;
+        gap: 7px;
+    }
+
+    .floor-change-button {
+        width: 38px;
+        height: 38px;
+        font-size: 27px;
+    }
+
+    .floor-current {
+        min-height: 58px;
+        padding: 8px;
+        gap: 7px;
+    }
+
+    .floor-current strong {
+        font-size: 20px;
+    }
+
+    .floor-current-icon {
+        font-size: 20px;
+    }
+
+    .floor-current .floor-count {
+        padding: 4px 7px;
+        font-size: 9px;
+    }
+
+    #activeFloorRooms.floor-room-list {
+        grid-template-columns: 1fr;
+    }
+
+    .available-room-card {
+        max-width: 430px;
+        margin: auto;
+    }
+
+    .search-results {
+        padding: 55px 5%;
     }
 }
 
@@ -658,252 +1351,19 @@ a {
     }
 }
 
+/* HAREKET AZALTMA TERCİHİ */
 
-/* =================================
-   MÜSAİT ODA ARAMA SONUÇLARI
-================================= */
-
-.search-results {
-    display: none;
-    padding: 85px 7% 100px;
-    background: #e9f8f5;
-}
-
-.search-results .lux-section-heading {
-    margin-bottom: 45px;
-}
-
-.search-results .lux-section-heading h2 {
-    color: var(--text);
-}
-
-#searchMessage {
-    color: var(--muted);
-    font-size: 15px;
-    margin-top: 12px;
-}
-
-.available-room-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 25px;
-    max-width: 1250px;
-    margin: auto;
-}
-
-.available-room-card {
-    min-width: 0;
-    padding: 28px;
-    background: var(--white);
-    border: 1px solid #c8e4df;
-    border-radius: 9px;
-    box-shadow: 0 8px 25px rgba(0, 70, 65, .08);
-    transition: .3s;
-}
-
-.available-room-card:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 12px 30px rgba(0, 70, 65, .13);
-}
-
-.available-room-type {
-    display: inline-block;
-    margin-bottom: 14px;
-    color: var(--turquoise-dark);
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 2px;
-}
-
-.available-room-card h3 {
-    margin-bottom: 22px;
-    color: var(--text);
-    font-family: 'Playfair Display', serif;
-    font-size: 25px;
-    font-weight: 500;
-}
-
-.room-details {
-    padding-bottom: 18px;
-}
-
-.room-details p {
-    margin: 12px 0;
-    color: var(--muted);
-    font-size: 14px;
-}
-
-.room-details strong {
-    color: var(--text);
-}
-
-.room-total-price {
-    display: flex;
-    flex-direction: column;
-    gap: 9px;
-    padding-top: 18px;
-    border-top: 1px solid #d5e9e5;
-}
-
-.room-total-price span {
-    color: var(--muted);
-    font-size: 12px;
-}
-
-.room-total-price strong {
-    color: var(--turquoise-dark);
-    font-size: 25px;
-    font-weight: 700;
-}
-
-/* RESPONSIVE - MÜSAİT ODALAR */
-
-@media (max-width: 900px) {
-    .available-room-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-}
-
-@media (max-width: 600px) {
-    .search-results {
-        padding: 55px 5%;
+@media (prefers-reduced-motion: reduce) {
+    .reception-avatar,
+    .reception-character.hand-over .reception-avatar,
+    .available-room-card.room-selected,
+    #activeFloorRooms.floor-changing {
+        animation: none !important;
     }
 
-    .available-room-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
-/* REZERVASYON BUTONU */
-
-.reserve-room-btn {
-    display: inline-block;
-    width: 100%;
-    margin-top: 18px;
-    padding: 13px 20px;
-
-    background-color: #0b4946;
-    color: #ffffff;
-
-    border: 1px solid #0b4946;
-    border-radius: 6px;
-
-    font-family: inherit;
-    font-size: 14px;
-    font-weight: 500;
-
-    cursor: pointer;
-    transition: all 0.3s ease;
-}
-
-.reserve-room-btn:hover {
-    background-color: #ffffff;
-    color: #0b4946;
-}
-
-.reserve-room-btn:disabled {
-    opacity: 0.6;
-    cursor: not-allowed;
-}
-
-
-/* =================================
-   YENİ REZERVASYON FORMU TASARIMI
-================================= */
-
-.reservation-bar {
-    width: 100%;
-    max-width: 1200px;
-    min-height: 104px;
-    padding: 18px 22px;
-
-    display: grid;
-    grid-template-columns:
-        minmax(0, 1.1fr)
-        minmax(0, 1.1fr)
-        minmax(0, 0.85fr)
-        minmax(0, 1fr)
-        auto;
-
-    align-items: center;
-    gap: 16px;
-
-    background: #f9fdfc;
-    border: 1px solid rgba(11, 104, 98, 0.08);
-    border-radius: 12px;
-    box-shadow: 0 12px 35px rgba(0, 70, 65, 0.10);
-}
-
-.reservation-field {
-    min-width: 0;
-    padding-right: 14px;
-    gap: 9px;
-    border-right: 1px solid #dcebe7;
-}
-
-.reservation-field:nth-child(4) {
-    border-right: none;
-    padding-right: 0;
-}
-
-.reservation-field label {
-    font-size: 10px;
-    letter-spacing: 1.4px;
-    white-space: nowrap;
-}
-
-.reservation-field input,
-.reservation-field select {
-    width: 100%;
-    min-width: 0;
-    height: 28px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.reservation-button {
-    min-width: 145px;
-    min-height: 50px;
-    padding: 14px 18px;
-    border-radius: 6px;
-    white-space: nowrap;
-    font-size: 13px;
-    letter-spacing: 0.2px;
-}
-
-.reservation-button:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 70, 65, 0.15);
-}
-
-/* Orta ekranlar */
-@media (max-width: 850px) {
-    .reservation-bar {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 20px;
-        padding: 24px;
-    }
-
-    .reservation-field {
-        border-right: none;
-        border-bottom: 1px solid #dcebe7;
-        padding: 0 0 13px;
-    }
-
-    .reservation-button {
-        width: 100%;
-        grid-column: 1 / -1;
-    }
-}
-
-/* Telefonlar */
-@media (max-width: 700px) {
-    .reservation-bar {
-        grid-template-columns: 1fr;
-        gap: 18px;
-    }
-
-    .reservation-button {
-        grid-column: auto;
+    .available-room-card,
+    .floor-change-button,
+    .reserve-room-btn {
+        transition: none;
     }
 }
