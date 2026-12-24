@@ -5,9 +5,8 @@ TURKUAZ HOTEL
 
 VERİTABANI PROJESİ RAPORU
 
-Karadeniz Teknik ÜniversitesiYazılım MühendisliğiProje Grubu:Behiye BaştürkHayrunnisa Sancar
+Karadeniz Teknik Üniversitesi Yazılım Mühendisliği Proje Grubu: Behiye Baştürk  Hayrunnisa Sancar
 
-2026
 
 ## 1. Proje Dosyaları
 
