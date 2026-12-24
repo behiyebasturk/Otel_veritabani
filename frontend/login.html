@@ -6,7 +6,53 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Giriş Yap | Turkuaz Hotel</title>
     <link rel="stylesheet" href="css/style.css">
+
+    <style>
+        .password-field {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-field input {
+            width: 100%;
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 3px;
+            border: none;
+            background: transparent;
+            color: #08766e;
+            cursor: pointer;
+        }
+
+        .password-toggle svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #07877e;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
+    </style>
 </head>
+
 <body class="auth-body">
 
 <header class="lux-header">
@@ -21,6 +67,7 @@
 <main class="auth-container">
 
     <section class="auth-card">
+
         <div class="auth-heading">
             <span>TURKUAZ HOTEL</span>
             <h1>Tekrar <em>hoş geldiniz.</em></h1>
@@ -40,21 +87,51 @@
 
             <div class="auth-input">
                 <label for="sifre">Şifre</label>
-                <input
-                    type="password"
-                    id="sifre"
-                    placeholder="Şifrenizi girin"
-                    required>
+
+                <div class="password-field">
+                    <input
+                        type="password"
+                        id="sifre"
+                        placeholder="Şifrenizi girin"
+                        required>
+
+                    <button
+                        type="button"
+                        class="password-toggle"
+                        id="sifreGoster"
+                        aria-label="Şifreyi göster"
+                        title="Şifreyi göster">
+
+                        <!-- Kapalı göz: Kirpikler aşağıda -->
+                        <svg id="kapaliGoz" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M2 9 Q12 19 22 9"/>
+                            <path d="M5 12 L3 16"/>
+                            <path d="M9 15 L8 19"/>
+                            <path d="M15 15 L16 19"/>
+                            <path d="M19 12 L21 16"/>
+                        </svg>
+
+                        <!-- Açık göz -->
+                        <svg id="acikGoz" viewBox="0 0 24 24"
+                             aria-hidden="true" style="display: none;">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+
+                    </button>
+                </div>
             </div>
 
             <button type="submit" class="auth-button">
                 Giriş Yap
             </button>
-               <div style="text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #d5e9e5;">
-         <a href="admin-raporlar.html" style="font-size: 13px; color: #006d65; text-decoration: none; font-weight: 600;">
-        Yönetici Paneli Girişi →
-         </a>
-</div>
+
+            <div style="text-align: center; margin-top: 14px; padding-top: 12px; border-top: 1px solid #d5e9e5;">
+                <a href="admin-raporlar.html"
+                   style="font-size: 13px; color: #006d65; text-decoration: none; font-weight: 600;">
+                    Yönetici Paneli Girişi →
+                </a>
+            </div>
 
         </form>
 
@@ -62,10 +139,49 @@
             Hesabınız yok mu?
             <a href="register.html">Kayıt Ol</a>
         </p>
+
     </section>
 
 </main>
 
 <script src="js/app.js"></script>
+
+<script>
+    const sifreAlani = document.getElementById("sifre");
+    const sifreGosterButonu = document.getElementById("sifreGoster");
+    const kapaliGoz = document.getElementById("kapaliGoz");
+    const acikGoz = document.getElementById("acikGoz");
+
+    sifreGosterButonu.addEventListener("click", function () {
+
+        if (sifreAlani.type === "password") {
+
+            // Şifreyi göster
+            sifreAlani.type = "text";
+
+            // Açık göz ikonunu göster
+            kapaliGoz.style.display = "none";
+            acikGoz.style.display = "block";
+
+            sifreGosterButonu.setAttribute("aria-label", "Şifreyi gizle");
+            sifreGosterButonu.title = "Şifreyi gizle";
+
+        } else {
+
+            // Şifreyi gizle
+            sifreAlani.type = "password";
+
+            // Kapalı göz ikonunu göster
+            kapaliGoz.style.display = "block";
+            acikGoz.style.display = "none";
+
+            sifreGosterButonu.setAttribute("aria-label", "Şifreyi göster");
+            sifreGosterButonu.title = "Şifreyi göster";
+
+        }
+
+    });
+</script>
+
 </body>
 </html>

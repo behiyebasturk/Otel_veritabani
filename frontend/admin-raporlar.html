@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="tr">
 <head>
@@ -7,6 +8,7 @@
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/admin.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
     <style>
         .ozet-grid {
             display: grid;
@@ -14,6 +16,7 @@
             gap: 16px;
             margin-bottom: 24px;
         }
+
         .ozet-kart {
             background: var(--white);
             border-radius: 10px;
@@ -21,9 +24,11 @@
             padding: 20px;
             border-left: 5px solid var(--turquoise-dark);
         }
+
         .ozet-kart.vurgu {
             border-left-color: #e07a5f;
         }
+
         .ozet-kart span {
             display: block;
             font-size: 13px;
@@ -31,28 +36,80 @@
             color: var(--turquoise-deep);
             margin-bottom: 6px;
         }
+
         .ozet-kart strong {
             font-family: 'Playfair Display', serif;
             font-size: 26px;
             color: var(--text);
         }
+
         .grafik-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
             gap: 24px;
             margin-bottom: 30px;
         }
+
         .grafik-kapsayici {
             position: relative;
             height: 280px;
             width: 100%;
         }
+
+        /* Şifre gösterme alanı */
+        .password-field {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-field input {
+            width: 100%;
+            padding-right: 48px;
+        }
+
+        .password-toggle {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 28px;
+            height: 28px;
+            padding: 3px;
+            border: none;
+            background: transparent;
+            color: #08766e;
+            cursor: pointer;
+        }
+
+        .password-toggle svg {
+            width: 21px;
+            height: 21px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.7;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        .password-toggle:focus-visible {
+            outline: 2px solid #07877e;
+            outline-offset: 2px;
+            border-radius: 4px;
+        }
     </style>
 </head>
+
 <body>
 
 <header class="lux-header">
-    <a href="index.html" class="lux-logo"><strong>YÖNETİM</strong><small>PANELİ</small></a>
+    <a href="index.html" class="lux-logo">
+        <strong>YÖNETİM</strong>
+        <small>PANELİ</small>
+    </a>
+
     <nav class="lux-nav">
         <a href="admin-oda-tipleri.html">Oda Tipleri</a>
         <a href="admin-odalar.html">Odalar</a>
@@ -61,31 +118,81 @@
         <a href="admin-personel.html">Personel</a>
         <a href="admin-raporlar.html">Raporlar</a>
     </nav>
-    <div class="lux-actions"><a href="#" id="cikisBtn">Çıkış</a></div>
+
+    <div class="lux-actions">
+        <a href="#" id="cikisBtn">Çıkış</a>
+    </div>
 </header>
 
 <div id="mesaj" class="admin-mesaj"></div>
 
 <div id="girisKutusu" class="giris-kutusu admin-kutu" style="display:none">
+
     <h2>Yönetici Girişi</h2>
+
     <form id="girisForm" class="admin-form">
-        <div><label for="kullaniciAdi">Kullanıcı adı</label><input id="kullaniciAdi" required></div>
-        <div><label for="sifre">Şifre</label><input id="sifre" type="password" required></div>
+
+        <div>
+            <label for="kullaniciAdi">Kullanıcı adı</label>
+            <input id="kullaniciAdi" required>
+        </div>
+
+        <div>
+            <label for="sifre">Şifre</label>
+
+            <div class="password-field">
+
+                <input id="sifre" type="password" required>
+
+                <button
+                    type="button"
+                    class="password-toggle"
+                    id="sifreGoster"
+                    aria-label="Şifreyi göster"
+                    title="Şifreyi göster">
+
+                    <!-- Kapalı göz: Kirpikler aşağıda -->
+                    <svg id="kapaliGoz" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M2 9 Q12 19 22 9"/>
+                        <path d="M5 12 L3 16"/>
+                        <path d="M9 15 L8 19"/>
+                        <path d="M15 15 L16 19"/>
+                        <path d="M19 12 L21 16"/>
+                    </svg>
+
+                    <!-- Açık göz -->
+                    <svg id="acikGoz" viewBox="0 0 24 24"
+                         aria-hidden="true" style="display:none">
+                        <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                        <circle cx="12" cy="12" r="3"/>
+                    </svg>
+
+                </button>
+
+            </div>
+        </div>
+
         <button class="admin-btn" type="submit">Giriş</button>
+
     </form>
 </div>
 
 <main id="panel" class="admin-sayfa" style="display:none">
+
     <h1 class="admin-baslik">Raporlar ve İstatistikler</h1>
 
-    <!-- 1. BÖLÜM: AYLIK FİNANSAL & DOLULUK RAPORU (PROSEDÜR / VIEW) -->
+    <!-- AYLIK RAPOR -->
     <div class="admin-kutu">
+
         <h2>Aylık Gelir ve Doluluk Raporu</h2>
+
         <form id="aylikRaporForm" class="admin-form" style="margin-bottom: 22px;">
+
             <div>
                 <label for="raporYil">Yıl</label>
                 <input id="raporYil" type="number" min="2020" max="2035" value="2026" required>
             </div>
+
             <div>
                 <label for="raporAy">Ay</label>
                 <select id="raporAy" required>
@@ -103,33 +210,41 @@
                     <option value="12">12 - Aralık</option>
                 </select>
             </div>
+
             <div>
                 <button class="admin-btn" type="submit">Raporu Getir</button>
             </div>
+
         </form>
 
         <div class="ozet-grid" style="margin-bottom: 0;">
+
             <div class="ozet-kart">
                 <span>Aylık Doluluk Oranı</span>
                 <strong id="aylikDoluluk">-</strong>
             </div>
+
             <div class="ozet-kart">
                 <span>Dolu / Toplam Oda Gecesi</span>
                 <strong id="aylikGece">-</strong>
             </div>
+
             <div class="ozet-kart vurgu">
                 <span>Toplam Aylık Gelir</span>
                 <strong id="aylikToplamGelir">-</strong>
             </div>
+
             <div class="ozet-kart">
                 <span>Tahsil Edilen Ödeme</span>
                 <strong id="aylikTahsilat">-</strong>
             </div>
+
         </div>
     </div>
 
-    <!-- 2. BÖLÜM: GRAFİKLER -->
+    <!-- GRAFİKLER -->
     <div class="grafik-grid">
+
         <div class="admin-kutu" style="margin-bottom:0">
             <h2>Seçili Ay Gelir Dağılımı (₺)</h2>
             <div class="grafik-kapsayici">
@@ -143,32 +258,41 @@
                 <canvas id="odaDurumGrafik"></canvas>
             </div>
         </div>
+
     </div>
 
-    <!-- 3. BÖLÜM: TARİH ARALIĞINA GÖRE BOŞ ODA SORGULAMA (PROSEDÜR) -->
+    <!-- BOŞ ODA SORGULAMA -->
     <div class="admin-kutu">
+
         <h2>Tarih Aralığına Göre Boş Oda & Fiyat Hesaplama (Prosedür)</h2>
+
         <form id="bosOdaForm" class="admin-form" style="margin-bottom: 20px;">
+
             <div>
                 <label for="girisTarihi">Giriş Tarihi</label>
                 <input id="girisTarihi" type="date" value="2027-07-10" required>
             </div>
+
             <div>
                 <label for="cikisTarihi">Çıkış Tarihi</label>
                 <input id="cikisTarihi" type="date" value="2027-07-15" required>
             </div>
+
             <div>
                 <label for="odaTipiSecim">Oda Tipi (İsteğe Bağlı)</label>
                 <select id="odaTipiSecim">
                     <option value="">Tümü</option>
                 </select>
             </div>
+
             <div>
                 <button class="admin-btn" type="submit">Boş Odaları Sorgula</button>
             </div>
+
         </form>
 
         <table class="admin-tablo">
+
             <thead>
                 <tr>
                     <th>Oda No</th>
@@ -180,14 +304,55 @@
                     <th>Toplam Fiyat</th>
                 </tr>
             </thead>
+
             <tbody id="bosOdaListe">
-                <tr><td colspan="7">Tarih seçip "Boş Odaları Sorgula" butonuna basın.</td></tr>
+                <tr>
+                    <td colspan="7">Tarih seçip "Boş Odaları Sorgula" butonuna basın.</td>
+                </tr>
             </tbody>
+
         </table>
+
     </div>
+
 </main>
 
 <script src="js/admin.js"></script>
+
+<script>
+    // Şifre gösterme / gizleme
+    const sifreAlani = document.getElementById("sifre");
+    const sifreGosterButonu = document.getElementById("sifreGoster");
+    const kapaliGoz = document.getElementById("kapaliGoz");
+    const acikGoz = document.getElementById("acikGoz");
+
+    sifreGosterButonu.addEventListener("click", function () {
+
+        if (sifreAlani.type === "password") {
+
+            sifreAlani.type = "text";
+
+            kapaliGoz.style.display = "none";
+            acikGoz.style.display = "block";
+
+            sifreGosterButonu.setAttribute("aria-label", "Şifreyi gizle");
+            sifreGosterButonu.title = "Şifreyi gizle";
+
+        } else {
+
+            sifreAlani.type = "password";
+
+            kapaliGoz.style.display = "block";
+            acikGoz.style.display = "none";
+
+            sifreGosterButonu.setAttribute("aria-label", "Şifreyi göster");
+            sifreGosterButonu.title = "Şifreyi göster";
+
+        }
+
+    });
+</script>
+
 <script>
     let gelirChart = null;
     let durumChart = null;
@@ -199,7 +364,9 @@
     }
 
     function paraFormat(deger) {
-        return Number(deger || 0).toLocaleString('tr-TR', { minimumFractionDigits: 2 }) + ' ₺';
+        return Number(deger || 0).toLocaleString('tr-TR', {
+            minimumFractionDigits: 2
+        }) + ' ₺';
     }
 
     // 1. Aylık Rapor API'sini Çağırma
@@ -209,16 +376,29 @@
 
         const rapor = await api(`/api/yonetici/raporlar/aylik?yil=${yil}&ay=${ay}`);
 
-        document.getElementById('aylikDoluluk').textContent = '%' + Number(rapor.doluluk_orani_yuzde || 0).toFixed(2);
-        document.getElementById('aylikGece').textContent = `${rapor.dolu_oda_gecesi} / ${rapor.toplam_oda_gecesi}`;
-        document.getElementById('aylikToplamGelir').textContent = paraFormat(rapor.toplam_gelir);
-        document.getElementById('aylikTahsilat').textContent = paraFormat(rapor.tahsil_edilen_odeme);
+        document.getElementById('aylikDoluluk').textContent =
+            '%' + Number(rapor.doluluk_orani_yuzde || 0).toFixed(2);
+
+        document.getElementById('aylikGece').textContent =
+            `${rapor.dolu_oda_gecesi} / ${rapor.toplam_oda_gecesi}`;
+
+        document.getElementById('aylikToplamGelir').textContent =
+            paraFormat(rapor.toplam_gelir);
+
+        document.getElementById('aylikTahsilat').textContent =
+            paraFormat(rapor.tahsil_edilen_odeme);
 
         if (gelirChart) gelirChart.destroy();
+
         gelirChart = new Chart(document.getElementById('aylikGelirGrafik'), {
             type: 'bar',
             data: {
-                labels: ['Konaklama Geliri', 'Ek Hizmet Geliri', 'Toplam Gelir', 'Tahsil Edilen'],
+                labels: [
+                    'Konaklama Geliri',
+                    'Ek Hizmet Geliri',
+                    'Toplam Gelir',
+                    'Tahsil Edilen'
+                ],
                 datasets: [{
                     label: `${yil}/${ay} Tutar (₺)`,
                     data: [
@@ -227,15 +407,24 @@
                         Number(rapor.toplam_gelir || 0),
                         Number(rapor.tahsil_edilen_odeme || 0)
                     ],
-                    backgroundColor: ['#006d65', '#0a9389', '#e07a5f', '#3d405b'],
+                    backgroundColor: [
+                        '#006d65',
+                        '#0a9389',
+                        '#e07a5f',
+                        '#3d405b'
+                    ],
                     borderRadius: 6
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { display: false } },
-                scales: { y: { beginAtZero: true } }
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: { beginAtZero: true }
+                }
             }
         });
     }
@@ -247,8 +436,8 @@
             api('/api/yonetici/oda-tipleri')
         ]);
 
-        // Boş oda formundaki oda tipi dropdown'ını doldur
         const tipSelect = document.getElementById('odaTipiSecim');
+
         odaTipleri.forEach(t => {
             const opt = document.createElement('option');
             opt.value = t.tipAdi;
@@ -256,24 +445,47 @@
             tipSelect.appendChild(opt);
         });
 
-        const sayim = { bos: 0, dolu: 0, temizlikte: 0, bakimda: 0 };
-        odalar.forEach(o => { if (sayim[o.durum] !== undefined) sayim[o.durum]++; });
+        const sayim = {
+            bos: 0,
+            dolu: 0,
+            temizlikte: 0,
+            bakimda: 0
+        };
+
+        odalar.forEach(o => {
+            if (sayim[o.durum] !== undefined) {
+                sayim[o.durum]++;
+            }
+        });
 
         if (durumChart) durumChart.destroy();
+
         durumChart = new Chart(document.getElementById('odaDurumGrafik'), {
             type: 'doughnut',
             data: {
                 labels: ['Boş', 'Dolu', 'Temizlikte', 'Bakımda'],
                 datasets: [{
-                    data: [sayim.bos, sayim.dolu, sayim.temizlikte, sayim.bakimda],
-                    backgroundColor: ['#0a9389', '#e07a5f', '#f2cc8f', '#8d99ae'],
+                    data: [
+                        sayim.bos,
+                        sayim.dolu,
+                        sayim.temizlikte,
+                        sayim.bakimda
+                    ],
+                    backgroundColor: [
+                        '#0a9389',
+                        '#e07a5f',
+                        '#f2cc8f',
+                        '#8d99ae'
+                    ],
                     borderWidth: 2
                 }]
             },
             options: {
                 responsive: true,
                 maintainAspectRatio: false,
-                plugins: { legend: { position: 'bottom' } }
+                plugins: {
+                    legend: { position: 'bottom' }
+                }
             }
         });
     }
@@ -285,26 +497,32 @@
         const tip = document.getElementById('odaTipiSecim').value;
 
         let yol = `/api/odalar/bos?giris=${giris}&cikis=${cikis}`;
+
         if (tip) {
             yol += `&tip=${encodeURIComponent(tip)}`;
         }
 
         const odalar = await api(yol);
         const govde = document.getElementById('bosOdaListe');
+
         govde.replaceChildren();
 
         if (!odalar || odalar.length === 0) {
             const tr = document.createElement('tr');
             const td = document.createElement('td');
+
             td.colSpan = 7;
             td.textContent = 'Seçilen kriterlere uygun boş oda bulunamadı.';
+
             tr.appendChild(td);
             govde.appendChild(tr);
+
             return;
         }
 
         odalar.forEach(o => {
             const tr = document.createElement('tr');
+
             hucre(tr, o.oda_no);
             hucre(tr, o.kat);
             hucre(tr, o.tip_adi);
@@ -312,13 +530,16 @@
             hucre(tr, o.gece_sayisi + ' gece');
             hucre(tr, paraFormat(o.ort_gecelik_fiyat));
             hucre(tr, paraFormat(o.toplam_fiyat));
+
             govde.appendChild(tr);
         });
     }
 
     baslat(async () => {
+
         document.getElementById('aylikRaporForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+
             try {
                 await aylikRaporGetir();
             } catch (hata) {
@@ -328,6 +549,7 @@
 
         document.getElementById('bosOdaForm').addEventListener('submit', async (e) => {
             e.preventDefault();
+
             try {
                 await bosOdalariSorgula();
             } catch (hata) {
@@ -344,7 +566,9 @@
         } catch (hata) {
             mesajGoster(hata.message, 'hata');
         }
+
     });
 </script>
+
 </body>
 </html>
