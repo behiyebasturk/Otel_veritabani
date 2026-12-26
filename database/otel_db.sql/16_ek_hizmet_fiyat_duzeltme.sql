@@ -1,8 +1,9 @@
--- BIR KEZ calistirin: eski kodla toplam fiyat olarak kaydedilmis ek hizmetleri birim fiyata cevirir.
-USE otel_db;
+USE otel_db;   -- bir kez çalışmalı
 
 UPDATE KONAKLAMA_HIZMETI kh
-JOIN EK_HIZMET h ON h.ek_hizmet_id = kh.ek_hizmet_id
+JOIN EK_HIZMET h
+    ON h.ek_hizmet_id = kh.ek_hizmet_id
 SET kh.uygulanan_fiyat = h.birim_fiyat
-WHERE kh.adet > 1
+WHERE kh.konaklama_hizmeti_id > 0
+  AND kh.adet > 1
   AND kh.uygulanan_fiyat = h.birim_fiyat * kh.adet;
