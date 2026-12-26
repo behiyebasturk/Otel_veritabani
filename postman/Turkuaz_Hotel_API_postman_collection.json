@@ -1600,7 +1600,18 @@
               ]
             }
           },
-          "response": []
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 200) { pm.collectionVariables.set(\"konaklamaId\", pm.response.json().id); }"
+                ]
+              }
+            }
+          ]
         },
         {
           "name": "Ek Hizmet Ekle (duruma bağlı)",
@@ -1718,6 +1729,44 @@
                 "type": "text/javascript",
                 "exec": [
                   "pm.test(\"Durum kodu 200\", () => pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Check-out ROLLBACK (geçersiz ödeme: cek) - 400",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/api/resepsiyon/konaklama/{{checkinId}}/check-out?odemeYontemi=cek",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "resepsiyon",
+                "konaklama",
+                "{{checkinId}}",
+                "check-out"
+              ],
+              "query": [
+                {
+                  "key": "odemeYontemi",
+                  "value": "cek"
+                }
+              ]
+            }
+          },
+          "response": [],
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Check-out reddedildi (400)\", () => pm.response.to.have.status(400));"
                 ]
               }
             }
@@ -2542,7 +2591,7 @@
             },
             "body": {
               "mode": "raw",
-              "raw": "{\n  \"kullaniciAdi\": \"admin\",\n  \"sifre\": \"Deneme123\",\n  \"ad\": \"Test\",\n  \"soyad\": \"Kisi\",\n  \"telefon\": \"05550000000\",\n  \"eposta\": \"ornek409@example.com\",\n  \"tcNo\": \"11111111111\",\n  \"dogumTarihi\": \"2000-01-15\"\n}",
+              "raw": "{\n  \"kullaniciAdi\": \"yonetici1\",\n  \"sifre\": \"Deneme123\",\n  \"ad\": \"Test\",\n  \"soyad\": \"Kisi\",\n  \"telefon\": \"05550000000\",\n  \"eposta\": \"ornek409@example.com\",\n  \"tcNo\": \"11111111111\",\n  \"dogumTarihi\": \"2000-01-15\"\n}",
               "options": {
                 "raw": {
                   "language": "json"
