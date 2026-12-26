@@ -112,8 +112,8 @@ Son güncelleme: 16 Ekim 2026
 | Transaction (check-out) | Tamamlandı |
 | İndeksler |Tamamlandı |
 | Örnek veri |Tamamlandı |
-| `database/test_senaryolari.sql` | Başlanmadı |
-| Arka uç API | Kısmen Tamamlandı |
-| Ön yüz | Kısmen Tamamlandı |
-| Postman koleksiyonu, rapor, tanıtım videosu | Başlanmadı |
+| `database/test_senaryolari.sql` | Tamamlandı |
+| Arka uç API | Tamamlandı |
+| Ön yüz | Tamamlandı |
+| Postman koleksiyonu, rapor, tanıtım videosu | Kısmen Tamamlandı |
 
