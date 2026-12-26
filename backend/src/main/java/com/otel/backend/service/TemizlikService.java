@@ -86,9 +86,11 @@ public class TemizlikService {
                 ));
 
         kayit.setDurum("yapildi");
-        oda.setDurum(OdaDurum.bos);
-
-        odaRepository.save(oda);
+        // Dolu veya bakimdaki oda bos yapilmamali.
+        if (oda.getDurum() == OdaDurum.temizlikte) {
+            oda.setDurum(OdaDurum.bos);
+            odaRepository.save(oda);
+        }
 
         return temizlikRepository.save(kayit);
     }

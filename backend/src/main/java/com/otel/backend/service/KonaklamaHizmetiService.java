@@ -84,8 +84,6 @@ public class KonaklamaHizmetiService {
                 .orElseThrow(() ->
                         new RuntimeException("Ek hizmet bulunamadı."));
 
-        BigDecimal toplamFiyat = ekHizmet.getBirimFiyat()
-                .multiply(BigDecimal.valueOf(istek.adet()));
 
         KonaklamaHizmeti yeniHizmet = new KonaklamaHizmeti();
 
@@ -93,7 +91,7 @@ public class KonaklamaHizmetiService {
         yeniHizmet.setEkHizmetId(ekHizmet.getId());
         yeniHizmet.setAdet(istek.adet());
         yeniHizmet.setTarih(LocalDate.now());
-        yeniHizmet.setUygulananFiyat(toplamFiyat);
+        yeniHizmet.setUygulananFiyat(ekHizmet.getBirimFiyat());
 
         return hizmetRepository.save(yeniHizmet);
     }

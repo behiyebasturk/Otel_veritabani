@@ -20,17 +20,20 @@ public class KonaklamaService {
     private final RezervasyonRepository rezervasyonRepository;
     private final KullaniciRepository kullaniciRepository;
     private final JdbcTemplate jdbcTemplate;
+    private final OdaRepository odaRepository;
 
     public KonaklamaService(
             KonaklamaRepository konaklamaRepository,
             RezervasyonRepository rezervasyonRepository,
             KullaniciRepository kullaniciRepository,
-            JdbcTemplate jdbcTemplate) {
+            JdbcTemplate jdbcTemplate,
+            OdaRepository odaRepository) {
 
         this.konaklamaRepository = konaklamaRepository;
         this.rezervasyonRepository = rezervasyonRepository;
         this.kullaniciRepository = kullaniciRepository;
         this.jdbcTemplate = jdbcTemplate;
+        this.odaRepository = odaRepository;
     }
 
     // PERSONEL KONTROLU
@@ -89,6 +92,16 @@ public class KonaklamaService {
         if (konaklamaRepository.existsByRezervasyonId(rezervasyonId)) {
             throw new RuntimeException(
                     "Bu rezervasyon icin zaten check-in yapilmis.");
+        }
+
+        Oda oda = odaRepository.findById(rezervasyon.getOdaId())
+                .orElseThrow(() ->
+                        new RuntimeException("Oda bulunamadi."));
+
+        if (oda.getDurum() == OdaDurum.dolu ||
+            oda.getDurum() == OdaDurum.bakimda) {
+            throw new RuntimeException(
+                    "Oda dolu veya bakimda oldugu icin check-in yapilamaz.");
         }
 
         Konaklama konaklama = new Konaklama();

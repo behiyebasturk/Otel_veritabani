@@ -144,8 +144,8 @@ public class OdemeService {
                         .findByKonaklamaId(konaklamaId);
 
         BigDecimal hizmetToplami = hizmetler.stream()
-                .map(KonaklamaHizmeti::getUygulananFiyat)
-                .filter(fiyat -> fiyat != null)
+                .map(h -> h.getUygulananFiyat()
+                        .multiply(BigDecimal.valueOf(h.getAdet())))
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
 
         BigDecimal genelToplam = odaToplami.add(hizmetToplami);

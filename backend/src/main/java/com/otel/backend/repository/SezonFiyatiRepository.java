@@ -32,7 +32,7 @@ public interface SezonFiyatiRepository
         FROM SezonFiyati s
         WHERE s.odaTipiId = :odaTipiId
           AND s.baslangicTarihi <= :tarih
-          AND s.bitisTarihi > :tarih
+          AND s.bitisTarihi >= :tarih
     """)
     Optional<SezonFiyati> tariheGoreFiyatGetir(
             @Param("odaTipiId") Integer odaTipiId,

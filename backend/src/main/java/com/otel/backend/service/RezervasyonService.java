@@ -7,6 +7,7 @@ import com.otel.backend.entity.*;
 import com.otel.backend.repository.*;
 
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
@@ -39,7 +40,7 @@ public class RezervasyonService {
     }
 
     // REZERVASYON OLUŞTURMA
-    @Transactional
+    @Transactional(isolation = Isolation.READ_COMMITTED)
     public Rezervasyon rezervasyonOlustur(
             RezervasyonIstegi istek,
             String kullaniciAdi) {
@@ -163,6 +164,11 @@ public class RezervasyonService {
                     "Bu rezervasyon iptal edilemez.");
         }
 
+        if (konaklamaRepository.existsByRezervasyonId(rezervasyonId)) {
+            throw new RuntimeException(
+                    "Check-in yapılmış rezervasyon iptal edilemez.");
+        }
+
         rezervasyon.setDurum(RezervasyonDurum.iptal);
 
         return rezervasyonRepository.save(rezervasyon);
@@ -207,7 +213,7 @@ public class RezervasyonService {
 
     // GEÇMİŞ KONAKLAMALARI GETİRME
     @Transactional(readOnly = true)
-    public List<Konaklama> gecmisKonaklamalariGetir(
+    public List<RezervasyonlarimCevabi> gecmisKonaklamalariGetir(
             String kullaniciAdi) {
 
         Kullanici kullanici = kullaniciRepository
@@ -221,7 +227,10 @@ public class RezervasyonService {
                     "Bu işlem yalnızca misafir hesabıyla yapılabilir.");
         }
 
-        return konaklamaRepository.gecmisKonaklamalariGetir(
-                kullanici.getMisafirId());
+        return rezervasyonDetayRepository
+                .rezervasyonlariGetir(kullanici.getMisafirId())
+                .stream()
+                .filter(r -> "tamamlandi".equals(r.durum()))
+                .toList();
     }
 }

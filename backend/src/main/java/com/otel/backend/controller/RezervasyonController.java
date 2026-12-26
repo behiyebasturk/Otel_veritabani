@@ -88,7 +88,7 @@ public class RezervasyonController {
             Authentication authentication) {
 
         try {
-            List<Konaklama> konaklamalar =
+            List<RezervasyonlarimCevabi> konaklamalar =
                     rezervasyonService.gecmisKonaklamalariGetir(
                             authentication.getName());
 
