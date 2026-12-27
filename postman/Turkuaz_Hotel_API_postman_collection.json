@@ -1819,6 +1819,35 @@
             }
           },
           "response": []
+        },
+        {
+          "name": "Konaklama Tutarı (sp_konaklama_tutar) - 200",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{tokenResepsiyon}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "url": "{{baseUrl}}/api/resepsiyon/konaklama/{{konaklamaId}}/tutar"
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('200',()=>pm.response.to.have.status(200));"
+                ]
+              }
+            }
+          ]
         }
       ]
     },
