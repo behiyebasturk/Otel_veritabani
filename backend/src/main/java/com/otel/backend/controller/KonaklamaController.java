@@ -16,7 +16,7 @@ public class KonaklamaController {
         this.konaklamaService = konaklamaService;
     }
 
-    // CHECK-IN
+    
     @PostMapping("/{rezervasyonId}/check-in")
     public ResponseEntity<?> checkIn(
             @PathVariable Integer rezervasyonId,
@@ -35,7 +35,16 @@ public class KonaklamaController {
         }
     }
 
-    // CHECK-OUT VE ODEME TEK ISTEKTE
+    @GetMapping("/{rezervasyonId}/tutar")
+    public ResponseEntity<?> tutar(@PathVariable Integer rezervasyonId) {
+        try {
+            return ResponseEntity.ok(konaklamaService.tutarHesapla(rezervasyonId));
+        } catch (RuntimeException e) {
+            return ResponseEntity.badRequest().body(e.getMessage());
+        }
+    }
+
+
     @PostMapping("/{rezervasyonId}/check-out")
     public ResponseEntity<?> checkOut(
             @PathVariable Integer rezervasyonId,

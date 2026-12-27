@@ -19,7 +19,6 @@ public class TemizlikController {
         this.temizlikService = temizlikService;
     }
 
-    // TÜM TEMİZLİK KAYITLARINI GETİR
     @GetMapping
     public ResponseEntity<List<TemizlikKaydi>> listele(
             Authentication authentication) {
@@ -29,7 +28,7 @@ public class TemizlikController {
         );
     }
 
-    // TEMİZLİĞİ TAMAMLA
+    
     @PutMapping("/{id}/tamamla")
     public ResponseEntity<TemizlikKaydi> tamamla(
             @PathVariable Integer id,

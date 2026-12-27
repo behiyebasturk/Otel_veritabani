@@ -19,7 +19,6 @@ public class ResepsiyonRezervasyonController {
         this.rezervasyonService = rezervasyonService;
     }
 
-    // REZERVASYON ONAYLA
     @PutMapping("/{id}/onayla")
     public ResponseEntity<?> rezervasyonOnayla(
             @PathVariable Integer id,

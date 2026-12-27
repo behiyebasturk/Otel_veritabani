@@ -49,7 +49,7 @@ public class TemizlikService {
         return personel;
     }
 
-    // TEMİZLİK KAYITLARINI LİSTELE
+    
     @Transactional(readOnly = true)
     public List<TemizlikKaydi> listele(String kullaniciAdi) {
 
@@ -60,7 +60,7 @@ public class TemizlikService {
         );
     }
 
-    // TEMİZLİĞİ TAMAMLA
+    
     @Transactional
     public TemizlikKaydi tamamla(Integer id, String kullaniciAdi) {
 
