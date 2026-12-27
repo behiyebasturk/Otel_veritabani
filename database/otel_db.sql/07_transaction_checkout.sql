@@ -21,7 +21,6 @@ BEGIN
     DECLARE v_konak DECIMAL(10,2) DEFAULT 0;
     DECLARE v_ek DECIMAL(10,2) DEFAULT 0;
 
-    -- Herhangi bir SQL hatasinda veya SIGNAL durumunda tum islemleri geri al.
     DECLARE EXIT HANDLER FOR SQLEXCEPTION
     BEGIN
         ROLLBACK;
@@ -30,7 +29,7 @@ BEGIN
 
     START TRANSACTION;
 
-    -- Konaklama ve iliskili rezervasyon/oda satirlarini kilitle.
+    
     SELECT
         k.rezervasyon_id,
         k.gercek_cikis,
@@ -82,22 +81,19 @@ BEGIN
 
     CALL sp_konaklama_tutar(p_konaklama_id, v_konak, v_ek, p_toplam);
 
-    -- 1) Konaklamayi kapat. Trigger oda durumunu da temizlikte yapar.
+   
     UPDATE KONAKLAMA
     SET gercek_cikis = NOW(),
         personel_id = p_personel_id
     WHERE konaklama_id = p_konaklama_id;
 
-    -- Bilerek bu kontrolden once KONAKLAMA guncellendi.
-    -- Gecersiz yontem testinde SIGNAL, yukaridaki UPDATE ve trigger etkilerini
-    -- ROLLBACK ile geri aldirir; boylece gercek rollback kanitlanir.
+   
     IF p_odeme_yontemi IS NULL
        OR p_odeme_yontemi NOT IN ('nakit', 'kart') THEN
         SIGNAL SQLSTATE '45000'
             SET MESSAGE_TEXT = 'Odeme yontemi nakit veya kart olmalidir!';
     END IF;
 
-    -- 2) Odemeyi kaydet.
     INSERT INTO ODEME (
         konaklama_id,
         tutar,
@@ -111,12 +107,11 @@ BEGIN
         'odendi'
     );
 
-    -- 3) Odayi temizlikte durumuna getir.
     UPDATE ODA
     SET durum = 'temizlikte'
     WHERE oda_id = v_oda_id;
 
-    -- 4) Yeni bekleyen temizlik kaydi olustur.
+  
     INSERT INTO TEMIZLIK_KAYDI (
         oda_id,
         personel_id,
@@ -130,7 +125,7 @@ BEGIN
         'bekliyor'
     );
 
-    -- 5) Rezervasyonu tamamlandi yap.
+
     UPDATE REZERVASYON
     SET durum = 'tamamlandi'
     WHERE rezervasyon_id = v_rez_id;
@@ -140,6 +135,6 @@ END$$
 
 DELIMITER ;
 
--- Prosedur olusturuldu mu kontrol et.
+
 SHOW PROCEDURE STATUS
 WHERE Db = 'otel_db' AND Name = 'sp_checkout';
