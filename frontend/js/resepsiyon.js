@@ -50,7 +50,7 @@ async function apiRequest(path, options = {}) {
     try {
         data = text ? JSON.parse(text) : null;
     } catch {
-    
+
     }
 
     if (!response.ok) {
@@ -305,53 +305,68 @@ function renderReservations() {
         return;
     }
 
-    reservationList.innerHTML = filtered.map(item => `
-        <tr>
-            <td>#${escapeHtml(item.rezervasyonId)}</td>
-            <td>${escapeHtml(item.misafirAdi)} ${escapeHtml(item.misafirSoyadi)}</td>
-            <td>${escapeHtml(item.telefon)}</td>
-            <td>${escapeHtml(item.odaNo)}</td>
-            <td>${escapeHtml(formatDate(item.girisTarihi))}</td>
-            <td>${escapeHtml(formatDate(item.cikisTarihi))}</td>
-            <td>${escapeHtml(item.kisiSayisi)}</td>
-            <td>
-                <span class="reservation-status ${getStatusClass(item.durum)}">
-                    ${escapeHtml(formatStatus(item.durum))}
-                </span>
-            </td>
-            <td>
+    reservationList.innerHTML = filtered.map(item => {
+        const actionHtml = item.durum === "beklemede"
+            ? `
                 <button
                     type="button"
                     class="select-reservation-button"
                     data-reservation-id="${Number(item.rezervasyonId)}">
-                    Seç
+                    Onayla
                 </button>
-            </td>
-        </tr>
-    `).join("");
+            `
+            : "—";
+
+        return `
+            <tr>
+                <td>#${escapeHtml(item.rezervasyonId)}</td>
+                <td>${escapeHtml(item.misafirAdi)} ${escapeHtml(item.misafirSoyadi)}</td>
+                <td>${escapeHtml(item.telefon)}</td>
+                <td>${escapeHtml(item.odaNo)}</td>
+                <td>${escapeHtml(formatDate(item.girisTarihi))}</td>
+                <td>${escapeHtml(formatDate(item.cikisTarihi))}</td>
+                <td>${escapeHtml(item.kisiSayisi)}</td>
+                <td>
+                    <span class="reservation-status ${getStatusClass(item.durum)}">
+                        ${escapeHtml(formatStatus(item.durum))}
+                    </span>
+                </td>
+                <td>${actionHtml}</td>
+            </tr>
+        `;
+    }).join("");
 }
 
-reservationList.addEventListener("click", event => {
+reservationList.addEventListener("click", async event => {
     const button = event.target.closest("[data-reservation-id]");
 
     if (!button) return;
 
     const id = Number(button.dataset.reservationId);
 
-    const reservation = reservationsCache.find(
-        item => Number(item.rezervasyonId) === id
-    );
+    button.disabled = true;
+    button.textContent = "Onaylanıyor...";
 
-    if (!reservation) return;
+    try {
+        await apiRequest(
+            `/api/resepsiyon/rezervasyon/${id}/onayla`,
+            { method: "PUT" }
+        );
 
-    document.getElementById("approvalId").value = id;
-    document.getElementById("stayReservationId").value = id;
-    document.getElementById("stayReservationId").dispatchEvent(new Event("input"));
+        showMessage(
+            `#${id} numaralı rezervasyon başarıyla onaylandı.`,
+            "success"
+        );
 
-    showMessage(`#${id} numaralı rezervasyon seçildi.`, "info");
+        await loadReservations();
+        await loadDailyList();
 
-    document.getElementById("approvalForm")
-        .scrollIntoView({ behavior: "smooth", block: "center" });
+    } catch (error) {
+        button.disabled = false;
+        button.textContent = "Onayla";
+
+        showMessage(error.message, "error");
+    }
 });
 
 async function loadRoomList() {
@@ -684,33 +699,6 @@ document.getElementById("refreshButton")
         await Promise.all(tasks);
 
         showMessage("Listeler yenilendi.", "success");
-    });
-
-document.getElementById("approvalForm")
-    .addEventListener("submit", async event => {
-        event.preventDefault();
-
-        const id = document.getElementById("approvalId").value;
-
-        try {
-            await apiRequest(
-                `/api/resepsiyon/rezervasyon/${id}/onayla`,
-                { method: "PUT" }
-            );
-
-            showMessage("Rezervasyon başarıyla onaylandı.", "success");
-
-            event.target.reset();
-
-            if (!reservationContent.hidden) {
-                await loadReservations();
-            }
-
-            await loadDailyList();
-
-        } catch (error) {
-            showMessage(error.message, "error");
-        }
     });
 
 const stayActionSelect = document.getElementById("stayAction");
