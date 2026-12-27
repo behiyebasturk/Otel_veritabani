@@ -119,7 +119,7 @@ public class OdemeService {
         LocalDate girisTarihi = gercekGiris.toLocalDate();
         LocalDate cikisTarihi = gercekCikis.toLocalDate();
 
-        // Aynı gün giriş ve çıkışta en az bir gece hesaplanır.
+       
         long geceSayisi = Math.max(
                 1,
                 ChronoUnit.DAYS.between(girisTarihi, cikisTarihi)

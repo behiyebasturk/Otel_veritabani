@@ -25,7 +25,7 @@ public class RezervasyonController {
         this.rezervasyonService = rezervasyonService;
     }
 
-    // REZERVASYON OLUŞTUR
+    
     @PostMapping
     public ResponseEntity<?> rezervasyonOlustur(
             @RequestBody RezervasyonIstegi istek,
@@ -46,7 +46,7 @@ public class RezervasyonController {
         }
     }
 
-    // REZERVASYONLARIMI LİSTELE
+   
     @GetMapping
     public ResponseEntity<?> rezervasyonlarimiGetir(
             Authentication authentication) {
@@ -63,7 +63,7 @@ public class RezervasyonController {
         }
     }
 
-    // REZERVASYON İPTAL ET
+   
     @PutMapping("/{id}/iptal")
     public ResponseEntity<?> rezervasyonIptalEt(
             @PathVariable Integer id,
@@ -82,7 +82,7 @@ public class RezervasyonController {
         }
     }
 
-    // GEÇMİŞ KONAKLAMALARIMI GETİR
+   
     @GetMapping("/gecmis-konaklamalar")
     public ResponseEntity<?> gecmisKonaklamalarimiGetir(
             Authentication authentication) {

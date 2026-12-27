@@ -36,7 +36,7 @@ public class KonaklamaService {
         this.odaRepository = odaRepository;
     }
 
-    // PERSONEL KONTROLU
+  
     private Kullanici personeliKontrolEt(String kullaniciAdi) {
 
         Kullanici personel = kullaniciRepository
@@ -59,7 +59,7 @@ public class KonaklamaService {
         return personel;
     }
 
-    // CHECK-IN
+    
     @Transactional
     public Konaklama checkIn(
             Integer rezervasyonId,
@@ -113,7 +113,7 @@ public class KonaklamaService {
         return konaklamaRepository.save(konaklama);
     }
 
-    // CHECK-OUT, ODEME VE TEMIZLIK TEK PROSEDURDE
+    
     public Konaklama checkOut(
             Integer rezervasyonId,
             String odemeYontemi,
@@ -127,9 +127,7 @@ public class KonaklamaService {
                         new RuntimeException(
                                 "Acik konaklama kaydi bulunamadi."));
 
-        // MySQL stored procedure cagirilir.
-        // Gecersiz odeme yontemi de prosedur tarafinda
-        // kontrol edilerek ROLLBACK testi yapilir.
+        
         BigDecimal toplam = jdbcTemplate.execute(
                 "{call sp_checkout(?, ?, ?, ?)}",
                 (CallableStatementCallback<BigDecimal>) callableStatement -> {
@@ -165,8 +163,7 @@ public class KonaklamaService {
                     "Check-out tamamlandi ancak toplam tutar alinamadi.");
         }
 
-        // Hibernate yerine dogrudan MySQL'den guncel bilgileri oku.
-        // Boylece eski gercekCikis = null degeri donmez.
+       
         return jdbcTemplate.queryForObject(
                 """
                 SELECT gercek_cikis, personel_id
@@ -194,6 +191,29 @@ public class KonaklamaService {
                     return acikKonaklama;
                 },
                 acikKonaklama.getId()
+        );
+    }
+
+    public java.util.Map<String, BigDecimal> tutarHesapla(Integer rezervasyonId) {
+
+        Konaklama konaklama = konaklamaRepository
+                .findByRezervasyonIdAndGercekCikisIsNull(rezervasyonId)
+                .orElseThrow(() ->
+                        new RuntimeException("Acik konaklama kaydi bulunamadi."));
+
+        return jdbcTemplate.execute(
+                "{call sp_konaklama_tutar(?, ?, ?, ?)}",
+                (CallableStatementCallback<java.util.Map<String, BigDecimal>>) cs -> {
+                    cs.setInt(1, konaklama.getId());
+                    cs.registerOutParameter(2, Types.DECIMAL);
+                    cs.registerOutParameter(3, Types.DECIMAL);
+                    cs.registerOutParameter(4, Types.DECIMAL);
+                    cs.execute();
+                    return java.util.Map.of(
+                            "odaUcreti", cs.getBigDecimal(2),
+                            "ekHizmet", cs.getBigDecimal(3),
+                            "toplam", cs.getBigDecimal(4));
+                }
         );
     }
 }

@@ -39,7 +39,7 @@ public class RezervasyonService {
         this.konaklamaRepository = konaklamaRepository;
     }
 
-    // REZERVASYON OLUŞTURMA
+    
     @Transactional(isolation = Isolation.READ_COMMITTED)
     public Rezervasyon rezervasyonOlustur(
             RezervasyonIstegi istek,
@@ -110,7 +110,7 @@ public class RezervasyonService {
         return rezervasyonRepository.save(rezervasyon);
     }
 
-    // REZERVASYONLARIMI GETİRME
+   
     @Transactional(readOnly = true)
     public List<RezervasyonlarimCevabi> rezervasyonlarimiGetir(
             String kullaniciAdi) {
@@ -130,7 +130,6 @@ public class RezervasyonService {
                 kullanici.getMisafirId());
     }
 
-    // REZERVASYON İPTAL ETME
     @Transactional
     public Rezervasyon rezervasyonuIptalEt(
             Integer rezervasyonId,
@@ -174,7 +173,7 @@ public class RezervasyonService {
         return rezervasyonRepository.save(rezervasyon);
     }
 
-    // REZERVASYON ONAYLAMA
+   
     @Transactional
     public Rezervasyon rezervasyonuOnayla(
             Integer rezervasyonId,
@@ -211,7 +210,7 @@ public class RezervasyonService {
         return rezervasyonRepository.save(rezervasyon);
     }
 
-    // GEÇMİŞ KONAKLAMALARI GETİRME
+   
     @Transactional(readOnly = true)
     public List<RezervasyonlarimCevabi> gecmisKonaklamalariGetir(
             String kullaniciAdi) {
