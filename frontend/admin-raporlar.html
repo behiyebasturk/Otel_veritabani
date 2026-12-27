@@ -55,8 +55,7 @@
             height: 280px;
             width: 100%;
         }
-
-        /* Şifre gösterme alanı */
+        
         .password-field {
             position: relative;
             width: 100%;
@@ -151,7 +150,6 @@
                     aria-label="Şifreyi göster"
                     title="Şifreyi göster">
 
-                    <!-- Kapalı göz: Kirpikler aşağıda -->
                     <svg id="kapaliGoz" viewBox="0 0 24 24" aria-hidden="true">
                         <path d="M2 9 Q12 19 22 9"/>
                         <path d="M5 12 L3 16"/>
@@ -160,7 +158,6 @@
                         <path d="M19 12 L21 16"/>
                     </svg>
 
-                    <!-- Açık göz -->
                     <svg id="acikGoz" viewBox="0 0 24 24"
                          aria-hidden="true" style="display:none">
                         <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
@@ -181,7 +178,6 @@
 
     <h1 class="admin-baslik">Raporlar ve İstatistikler</h1>
 
-    <!-- AYLIK RAPOR -->
     <div class="admin-kutu">
 
         <h2>Aylık Gelir ve Doluluk Raporu</h2>
@@ -242,7 +238,6 @@
         </div>
     </div>
 
-    <!-- GRAFİKLER -->
     <div class="grafik-grid">
 
         <div class="admin-kutu" style="margin-bottom:0">
@@ -261,7 +256,6 @@
 
     </div>
 
-    <!-- BOŞ ODA SORGULAMA -->
     <div class="admin-kutu">
 
         <h2>Tarih Aralığına Göre Boş Oda & Fiyat Hesaplama (Prosedür)</h2>
@@ -320,7 +314,6 @@
 <script src="js/admin.js"></script>
 
 <script>
-    // Şifre gösterme / gizleme
     const sifreAlani = document.getElementById("sifre");
     const sifreGosterButonu = document.getElementById("sifreGoster");
     const kapaliGoz = document.getElementById("kapaliGoz");
@@ -369,7 +362,6 @@
         }) + ' ₺';
     }
 
-    // 1. Aylık Rapor API'sini Çağırma
     async function aylikRaporGetir() {
         const yil = document.getElementById('raporYil').value;
         const ay = document.getElementById('raporAy').value;
@@ -429,7 +421,6 @@
         });
     }
 
-    // 2. Genel Oda Durumu ve Tip Listesini Yükleme
     async function genelVerileriYukle() {
         const [odalar, odaTipleri] = await Promise.all([
             api('/api/yonetici/odalar'),
@@ -490,7 +481,6 @@
         });
     }
 
-    // 3. Boş Oda Prosedür API'sini Çağırma
     async function bosOdalariSorgula() {
         const giris = document.getElementById('girisTarihi').value;
         const cikis = document.getElementById('cikisTarihi').value;

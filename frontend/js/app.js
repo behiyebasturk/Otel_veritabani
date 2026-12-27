@@ -1,7 +1,6 @@
 
 const API_URL = "http://localhost:8080";
 
-/* GENEL YARDIMCI FONKSİYONLAR */
 
 function getValue(...ids) {
     for (const id of ids) {
@@ -10,8 +9,6 @@ function getValue(...ids) {
     }
     return "";
 }
-
-/* TARİH KONTROLLERİ */
 
 const checkin = document.getElementById("checkin");
 const checkout = document.getElementById("checkout");
@@ -35,8 +32,6 @@ if (checkin && checkout) {
     });
 }
 
-/* ODA VE KAT VERİLERİ */
-
 let bulunanOdalar = [];
 let katListesi = [];
 let aktifKatIndex = 0;
@@ -44,7 +39,6 @@ let katVerileri = {};
 
 const roomResults = document.getElementById("roomResults");
 
-/* RESEPSİYON MESAJI VE ANİMASYONU */
 
 let receptionistTimer;
 
@@ -70,7 +64,6 @@ function resepsiyonMesajiGoster(mesaj, animasyon = false) {
     }, 3500);
 }
 
-/* RESEPSİYON VE KAT EKRANI */
 
 function odalariGoster(odalar) {
     if (!roomResults) return;
@@ -178,7 +171,6 @@ function odalariGoster(odalar) {
     katVerileriniGoster();
 }
 
-/* ODA KARTI */
 
 function odaKartiOlustur(oda) {
     return `
@@ -222,8 +214,6 @@ function odaKartiOlustur(oda) {
         </article>
     `;
 }
-
-/* SEÇİLİ KATIN ODALARINI GÖSTER */
 
 function katVerileriniGoster() {
     if (katListesi.length === 0) return;
@@ -274,7 +264,6 @@ function katVerileriniGoster() {
     }
 }
 
-/* KAT GEÇİŞLERİ */
 
 if (roomResults) {
     roomResults.addEventListener("click", function (event) {
@@ -295,7 +284,6 @@ if (roomResults) {
     });
 }
 
-/* MÜSAİTLİK ARAMA */
 
 const reservationForm = document.getElementById("reservationForm");
 
@@ -412,7 +400,6 @@ if (reservationForm) {
     });
 }
 
-/* REZERVASYON OLUŞTURMA */
 
 if (roomResults) {
     roomResults.addEventListener("click", async function (event) {
@@ -472,8 +459,6 @@ if (roomResults) {
                 selectedCard.classList.add("room-selected");
             }
 
-            /* REZERVASYON BAŞARILI: KADIN KARTI UZATIYOR */
-
             resepsiyonMesajiGoster(
                 "Rezervasyonunuz hazır! Oda kartınızı buyurun.",
                 true
@@ -491,8 +476,6 @@ if (roomResults) {
         }
     });
 }
-
-/* KAYIT İŞLEMİ */
 
 const registerForm = document.getElementById("registerForm");
 
@@ -547,8 +530,6 @@ if (registerForm) {
         }
     });
 }
-
-/* GİRİŞ İŞLEMİ */
 
 const loginForm = document.getElementById("loginForm");
 

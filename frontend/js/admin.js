@@ -11,8 +11,6 @@ function mesajGoster(metin, tur) {
     kutu.className = 'admin-mesaj ' + tur;
     window.scrollTo({ top: 0, behavior: 'smooth' });
 }
-
-// Sunucuya istek atar, hata olursa anlasilir bir mesajla firlatir
 async function api(yol, secenek = {}) {
     const cevap = await fetch(API + yol, {
         ...secenek,
@@ -43,7 +41,6 @@ async function api(yol, secenek = {}) {
     return govde;
 }
 
-// Sayfa acilisinda: token yoksa giris kutusunu goster, varsa paneli ac
 function baslat(panelAc) {
     const giris = document.getElementById('girisKutusu');
     const panel = document.getElementById('panel');

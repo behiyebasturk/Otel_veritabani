@@ -50,7 +50,7 @@ async function apiRequest(path, options = {}) {
     try {
         data = text ? JSON.parse(text) : null;
     } catch {
-        // JSON olmayan yanıt metin olarak kalır.
+    
     }
 
     if (!response.ok) {
@@ -132,7 +132,6 @@ function formatRoomStatus(value) {
     return statuses[value] || value || "-";
 }
 
-// REZERVASYON LİSTESİNİ AÇ / KAPAT
 reservationToggleButton.addEventListener("click", async () => {
     const willOpen = reservationContent.hidden;
 
@@ -152,7 +151,6 @@ reservationToggleButton.addEventListener("click", async () => {
     }
 });
 
-// ODA LİSTESİNİ AÇ / KAPAT
 roomToggleButton.addEventListener("click", async () => {
     const willOpen = roomContent.hidden;
 
@@ -172,7 +170,6 @@ roomToggleButton.addEventListener("click", async () => {
     }
 });
 
-// GÜNLÜK GİRİŞ VE ÇIKIŞLAR
 async function loadDailyList() {
     dailyList.innerHTML = `
         <tr>
@@ -228,7 +225,6 @@ async function loadDailyList() {
     }
 }
 
-// REZERVASYONLARI GETİR
 async function loadReservations() {
     reservationList.innerHTML = `
         <tr>
@@ -264,7 +260,6 @@ async function loadReservations() {
     }
 }
 
-// REZERVASYONLARI SIRALA VE GÖSTER
 function renderReservations() {
     const searchText = document
         .getElementById("reservationSearch")
@@ -336,7 +331,6 @@ function renderReservations() {
     `).join("");
 }
 
-// REZERVASYON SEÇİMİ
 reservationList.addEventListener("click", event => {
     const button = event.target.closest("[data-reservation-id]");
 
@@ -352,6 +346,7 @@ reservationList.addEventListener("click", event => {
 
     document.getElementById("approvalId").value = id;
     document.getElementById("stayReservationId").value = id;
+    document.getElementById("stayReservationId").dispatchEvent(new Event("input"));
 
     showMessage(`#${id} numaralı rezervasyon seçildi.`, "info");
 
@@ -359,7 +354,6 @@ reservationList.addEventListener("click", event => {
         .scrollIntoView({ behavior: "smooth", block: "center" });
 });
 
-// ODA DURUMLARINI GETİR
 async function loadRoomList() {
     roomList.innerHTML = `
         <tr>
@@ -431,14 +425,12 @@ async function loadRoomList() {
     }
 }
 
-// ARAMA VE REZERVASYON FİLTRESİ
 document.getElementById("reservationSearch")
     .addEventListener("input", renderReservations);
 
 document.getElementById("reservationStatusFilter")
     .addEventListener("change", renderReservations);
 
-// KONAKLAMA VE EK HİZMET SEÇENEKLERİ
 async function loadTransactionOptions() {
     const extraStaySelect = document.getElementById("extraStayId");
     const paymentStaySelect = document.getElementById("paymentStayId");
@@ -555,7 +547,6 @@ async function loadTransactionOptions() {
     }
 }
 
-// EK HİZMET SEÇİMİNDE FİYAT
 document.getElementById("extraServiceId")
     .addEventListener("change", event => {
 
@@ -571,7 +562,6 @@ document.getElementById("extraServiceId")
                 : "";
     });
 
-// TEMİZLİK KAYITLARI
 async function loadCleaningList() {
     cleaningList.innerHTML = `
         <tr>
@@ -636,7 +626,6 @@ async function loadCleaningList() {
     }
 }
 
-// TEMİZLİK TAMAMLAMA
 cleaningList.addEventListener("click", async event => {
     const button = event.target.closest("[data-cleaning-id]");
 
@@ -668,7 +657,6 @@ cleaningList.addEventListener("click", async event => {
     }
 });
 
-// TARİH
 document.getElementById("todayDate").textContent =
     new Date().toLocaleDateString("tr-TR", {
         day: "2-digit",
@@ -676,7 +664,6 @@ document.getElementById("todayDate").textContent =
         year: "numeric"
     });
 
-// TÜM LİSTELERİ YENİLE
 document.getElementById("refreshButton")
     .addEventListener("click", async () => {
 
@@ -699,7 +686,6 @@ document.getElementById("refreshButton")
         showMessage("Listeler yenilendi.", "success");
     });
 
-// REZERVASYON ONAYLAMA
 document.getElementById("approvalForm")
     .addEventListener("submit", async event => {
         event.preventDefault();
@@ -727,9 +713,6 @@ document.getElementById("approvalForm")
         }
     });
 
-// CHECK-IN / CHECK-OUT
-
-// Check-out seçildiğinde ödeme yöntemi alanını göster.
 const stayActionSelect = document.getElementById("stayAction");
 
 const stayPaymentMethodLabel = document.createElement("label");
@@ -758,6 +741,41 @@ function updateStayPaymentMethodVisibility() {
 
 stayActionSelect.addEventListener("change", updateStayPaymentMethodVisibility);
 updateStayPaymentMethodVisibility();
+
+const stayTotalInfo = document.createElement("small");
+stayTotalInfo.className = "form-hint";
+document.querySelector("#stayForm button[type=submit]").before(stayTotalInfo);
+
+let tutarIstegiNo = 0;
+
+async function showStayTotal() {
+    const istekNo = ++tutarIstegiNo;
+    const id = document.getElementById("stayReservationId").value;
+    stayTotalInfo.textContent = "";
+
+    if (stayActionSelect.value !== "check-out" || !id) {
+        return;
+    }
+
+    try {
+        const t = await apiRequest(`/api/resepsiyon/konaklama/${id}/tutar`);
+        if (istekNo === tutarIstegiNo) {
+            stayTotalInfo.textContent =
+                `Oda: ${t.odaUcreti} TL + Ek hizmet: ${t.ekHizmet} TL = Toplam: ${t.toplam} TL`;
+        }
+    } catch (error) {
+        if (istekNo === tutarIstegiNo) {
+            stayTotalInfo.textContent = error.message;
+        }
+    }
+}
+
+stayActionSelect.addEventListener("change", showStayTotal);
+document.getElementById("stayReservationId").addEventListener("input", showStayTotal);
+document.getElementById("stayForm").addEventListener("reset", () => {
+    tutarIstegiNo++;
+    stayTotalInfo.textContent = "";
+});
 
 document.getElementById("stayForm")
     .addEventListener("submit", async event => {
@@ -810,7 +828,6 @@ document.getElementById("stayForm")
         }
     });
 
-// EK HİZMET EKLEME
 document.getElementById("extraForm")
     .addEventListener("submit", async event => {
         event.preventDefault();
@@ -852,7 +869,6 @@ document.getElementById("extraForm")
         }
     });
 
-// ÖDEME ALMA
 document.getElementById("paymentForm")
     .addEventListener("submit", async event => {
         event.preventDefault();
@@ -882,7 +898,6 @@ document.getElementById("paymentForm")
         }
     });
 
-// ÇIKIŞ YAP
 document.getElementById("logoutButton")
     .addEventListener("click", event => {
         event.preventDefault();
@@ -894,7 +909,6 @@ document.getElementById("logoutButton")
         window.location.href = "login.html";
     });
 
-// YETKİ KONTROLÜ VE İLK YÜKLEME
 if (!token) {
     alert("Bu sayfayı görüntülemek için giriş yapmalısınız.");
     window.location.href = "login.html";
@@ -907,6 +921,4 @@ if (!token) {
     loadDailyList();
     loadCleaningList();
     loadTransactionOptions();
-
-    // Rezervasyon ve oda listeleri düğmeye basılınca yüklenir.
 }

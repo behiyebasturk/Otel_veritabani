@@ -102,7 +102,6 @@
                         aria-label="Şifreyi göster"
                         title="Şifreyi göster">
 
-                        <!-- Kapalı göz: Kirpikler aşağıda -->
                         <svg id="kapaliGoz" viewBox="0 0 24 24" aria-hidden="true">
                             <path d="M2 9 Q12 19 22 9"/>
                             <path d="M5 12 L3 16"/>
@@ -111,7 +110,6 @@
                             <path d="M19 12 L21 16"/>
                         </svg>
 
-                        <!-- Açık göz -->
                         <svg id="acikGoz" viewBox="0 0 24 24"
                              aria-hidden="true" style="display: none;">
                             <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
@@ -156,10 +154,8 @@
 
         if (sifreAlani.type === "password") {
 
-            // Şifreyi göster
             sifreAlani.type = "text";
 
-            // Açık göz ikonunu göster
             kapaliGoz.style.display = "none";
             acikGoz.style.display = "block";
 
@@ -168,10 +164,8 @@
 
         } else {
 
-            // Şifreyi gizle
             sifreAlani.type = "password";
 
-            // Kapalı göz ikonunu göster
             kapaliGoz.style.display = "block";
             acikGoz.style.display = "none";
 

@@ -184,8 +184,6 @@ a {
     background: #07877e;
 }
 
-/* REZERVASYON FORMU */
-
 .reservation-section {
     position: relative;
     z-index: 5;
@@ -271,8 +269,6 @@ a {
     transform: translateY(-2px);
     box-shadow: 0 6px 16px rgba(0, 70, 65, .15);
 }
-
-/* ODA TANITIMLARI */
 
 .lux-rooms {
     padding: 85px 7% 110px;
@@ -370,7 +366,6 @@ a {
     font-weight: 600;
 }
 
-/* OTEL HAKKINDA */
 
 .lux-about {
     padding: 90px 7%;
@@ -429,7 +424,6 @@ a {
     font-size: 28px;
 }
 
-/* FOOTER */
 
 .lux-footer {
     padding: 50px 7% 30px;
@@ -460,7 +454,6 @@ a {
     font-size: 13px;
 }
 
-/* GİRİŞ VE KAYIT */
 
 .auth-body {
     min-height: 100vh;
@@ -589,8 +582,6 @@ a {
     font-weight: 700;
 }
 
-/* MÜSAİT ODA SONUÇLARI */
-
 .search-results {
     display: none;
     padding: 70px 5% 100px;
@@ -624,8 +615,6 @@ a {
     margin: 0;
 }
 
-/* RESEPSİYON VE ODA YERLEŞİMİ */
-
 #roomResults .reception-layout {
     width: 100%;
     max-width: 1400px;
@@ -635,8 +624,6 @@ a {
     gap: 22px;
     align-items: stretch;
 }
-
-/* RESEPSİYON ALANI */
 
 .reception-character {
     position: sticky;
@@ -694,8 +681,6 @@ a {
     letter-spacing: 6px;
 }
 
-/* RESEPSİYON GÖRSELLERİ */
-
 .reception-scene {
     position: relative;
     z-index: 2;
@@ -723,8 +708,6 @@ a {
     transform-origin: center bottom;
 }
 
-/* Normal oturma pozu */
-
 .reception-avatar-normal {
     opacity: 1;
     visibility: visible;
@@ -736,8 +719,6 @@ a {
         visibility .3s ease;
 }
 
-/* Kart uzatma pozu başlangıçta gizli */
-
 .reception-avatar-card {
     opacity: 0;
     visibility: hidden;
@@ -747,8 +728,6 @@ a {
         transform .4s ease,
         visibility .3s ease;
 }
-
-/* Bekleme animasyonu */
 
 @keyframes receptionistIdle {
     0%, 100% {
@@ -760,7 +739,6 @@ a {
     }
 }
 
-/* Kart uzatma sırasında normal görsel kaybolur */
 
 .reception-character.hand-over .reception-avatar-normal {
     opacity: 0;
@@ -768,8 +746,6 @@ a {
     transform: translateY(8px) scale(.97);
     animation: none;
 }
-
-/* Kart uzatan görsel görünür */
 
 .reception-character.hand-over .reception-avatar-card {
     opacity: 1;
@@ -801,8 +777,6 @@ a {
         transform: translateY(0) scale(1);
     }
 }
-
-/* HOŞ GELDİNİZ KUTUSU */
 
 .reception-message {
     position: relative;
@@ -841,8 +815,6 @@ a {
     }
 }
 
-/* SAĞ ODA PANELİ */
-
 .room-floor-panel {
     min-width: 0;
     min-height: 600px;
@@ -853,8 +825,6 @@ a {
     border: 1px solid #c2e3dd;
     box-shadow: 0 15px 40px rgba(0, 70, 65, .09);
 }
-
-/* TEK KAT SEÇİCİ */
 
 .floor-selector {
     display: grid;
@@ -938,8 +908,6 @@ a {
     cursor: not-allowed;
     box-shadow: none;
 }
-
-/* ODA KARTLARI */
 
 #activeFloorRooms.floor-room-list {
     display: grid;
@@ -1103,8 +1071,6 @@ a {
     cursor: wait;
 }
 
-/* SEÇİLEN ODA ANİMASYONU */
-
 .available-room-card.room-selected {
     z-index: 5;
     border: 2px solid #07877e;
@@ -1124,8 +1090,6 @@ a {
         transform: scale(1);
     }
 }
-
-/* KAT İLERLEME ÇİZGİSİ */
 
 .floor-position {
     margin-top: 28px;
@@ -1153,8 +1117,6 @@ a {
     transition: width .35s ease;
 }
 
-/* SONUÇ BULUNAMADI */
-
 .no-available-rooms {
     padding: 45px 20px;
     text-align: center;
@@ -1163,7 +1125,6 @@ a {
     line-height: 1.8;
 }
 
-/* TABLET */
 
 @media (max-width: 1050px) {
     #roomResults .reception-layout {
@@ -1213,7 +1174,6 @@ a {
     }
 }
 
-/* TELEFON */
 
 @media (max-width: 700px) {
     .reservation-section {
@@ -1350,8 +1310,6 @@ a {
         gap: 0;
     }
 }
-
-/* HAREKET AZALTMA TERCİHİ */
 
 @media (prefers-reduced-motion: reduce) {
     .reception-avatar,

@@ -54,7 +54,6 @@
     </div>
 </section>
 
-<!-- ODA ARAMA FORMU -->
 <section class="reservation-section">
     <form class="reservation-bar" id="reservationForm">
 
@@ -96,7 +95,6 @@
     </form>
 </section>
 
-<!-- API'DEN GELEN ODALAR -->
 <section class="search-results" id="searchResults">
     <div class="lux-section-heading">
         <span>ODALARIMIZ</span>
@@ -107,7 +105,6 @@
     <div class="available-room-grid" id="roomResults"></div>
 </section>
 
-<!-- ODA TANITIMLARI -->
 <section class="lux-rooms" id="odalar">
 
     <div class="lux-section-heading">
@@ -163,7 +160,6 @@
     </div>
 </section>
 
-<!-- OTELİMİZ -->
 <section class="lux-about" id="otelimiz">
 
     <div class="about-content">
@@ -183,7 +179,6 @@
 
 </section>
 
-<!-- FOOTER / İLETİŞİM -->
 <footer class="lux-footer" id="iletisim">
 
     <h2>TURKUAZ HOTEL</h2>
@@ -202,7 +197,6 @@
 
 </footer>
 
-<!-- ODA DETAY MODAL -->
 <div id="roomModal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.7); z-index:9999; align-items:center; justify-content:center; padding:20px;">
     <div style="background:#fff; color:#222; max-width:620px; width:100%; border-radius:14px; overflow:hidden; position:relative; box-shadow:0 20px 50px rgba(0,0,0,0.35);">
 
@@ -297,12 +291,10 @@
             window.location.href = "index.html";
         });
 
-        // Resepsiyon ve yönetici paneli bağlantısı
         if (rol === "resepsiyon" || rol === "yonetici") {
             receptionNavLink.style.display = "inline-block";
         }
 
-        // Resepsiyon hesabında misafir odaklı menüleri gizle.
         if (rol === "resepsiyon") {
             aboutNavLink.style.display = "none";
             contactNavLink.style.display = "none";
@@ -316,7 +308,6 @@
         registerLink.style.display = "inline-block";
     }
 
-    // ODA DETAY MODAL İŞLEMLERİ
     const roomDetails = {
         suit: {
             tag: "GENİŞ VE FERAH",
