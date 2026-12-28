@@ -50,3 +50,43 @@ otelProje/
 ├── postman/
 │
 └── README.md
+```
+
+## Kurulum ve Çalıştırma
+
+### 1. Veritabanı
+
+`database/otel_db.sql/` klasöründeki betikleri MySQL 8 üzerinde şu sırayla çalıştırın:
+
+`01`, `01b`, `02`, `02a`, `03`, `04a`, `04b`, `06`, `06b`, `07`, `08b`, `09`, `10`, `11`, `12`, `13`, `16`, `17`
+
+Not: `01` numaralı betik `otel_db` veritabanını silip yeniden oluşturur.
+
+### 2. Backend ayarı
+
+`backend/src/main/resources/application-local.properties.example` dosyasını `application-local.properties` adıyla kopyalayın ve doldurun:
+
+```properties
+spring.datasource.username=root
+spring.datasource.password=MYSQL_SIFRENIZ
+jwt.secret=en-az-32-karakterlik-gizli-bir-anahtar
+```
+
+### 3. Uygulamayı başlatma
+
+```bash
+cd backend
+./mvnw spring-boot:run      # Windows: mvnw.cmd spring-boot:run
+```
+
+Tarayıcıda `http://localhost:8080/index.html` adresini açın.
+
+### Test hesapları
+
+| Rol | Kullanıcı adı | Şifre |
+|---|---|---|
+| Yönetici | `yonetici1` | `Test123456` |
+| Resepsiyon | `resepsiyon1` | `Test123456` |
+| Misafir | `testmisafir01` | `Test123456` |
+
+Yönetici paneli: `http://localhost:8080/admin-raporlar.html`
