@@ -26,7 +26,7 @@ Sistemde misafirler oda türlerini inceleyebilir, uygun oda arayabilir ve rezerv
 
 Proje deposunda veritabanı tablolarını ve nesnelerini oluşturan SQL betikleri, test ve örnek veri betikleri, backend kaynak kodları, frontend dosyaları ve Postman koleksiyonu bulunmaktadır.
 
-> **Proje tanıtım videosu:** Video çekimi tamamlandıktan sonra bağlantısı teslim öncesinde bu rapora eklenecektir.
+> **Proje tanıtım videosu:** [YouTube üzerinden izleyin](https://youtu.be/8b-zksyJ5Ak) – https://youtu.be/8b-zksyJ5Ak
 
 # 3. Veritabanı Tasarımı ve Normalizasyon
 
@@ -52,7 +52,7 @@ Veritabanı; oda tipi, oda, sezon fiyatı, misafir, kullanıcı, personel, rezer
 
 Tasarımda farklı varlıklara ait bilgiler ayrı tablolarda tutulmuştur. Örneğin oda tipi bilgileri `ODA_TIPI` tablosunda, oda bilgileri `ODA` tablosunda; hizmet tanımları `EK_HIZMET` tablosunda, konaklamada alınan hizmetlerin miktar ve fiyat bilgileri `KONAKLAMA_HIZMETI` tablosundadır. Bu ayrım tekrarları ve güncelleme anomalilerini azaltmayı amaçlar.
 
-Tasarım 3NF hedefi gözetilerek oluşturulmuştur. Kesin normal form doğrulaması, fonksiyonel bağımlılıkların tamamının incelenmesini gerektirir.
+Tasarım 3NF'e uygundur: her sütun tek değer tutar (1NF), tablolar tek sütunlu birincil anahtar kullandığı için kısmi bağımlılık yoktur (2NF) ve anahtar olmayan sütunlar başka bir anahtar olmayan sütuna bağlı değildir (3NF). `KONAKLAMA_HIZMETI.uygulanan_fiyat`, hizmetin alındığı andaki fiyatı sakladığı için tekrar sayılmaz.
 
 ![Turkuaz Hotel veritabanının ER diyagramı](images/image1.png)
 
@@ -60,11 +60,11 @@ Tasarım 3NF hedefi gözetilerek oluşturulmuştur. Kesin normal form doğrulama
 
 # 4. Örnek Veri ve Temel İş Kuralları
 
-Proje test verisinde en az 20 oda, 50 misafir ve 200 rezervasyon gereksinimi hedeflenmiştir. Daha önce alınan veritabanı sayım sonuçlarında 20 oda, 52 misafir ve 200 rezervasyon bulunduğu bildirilmiştir. Bu sayılar proje test verisinin ilgili kontrol anındaki durumunu göstermektedir.
+Proje gereksinimi en az 20 oda, 50 misafir ve 200 rezervasyondur. SQL betikleri sırasıyla çalıştırıldığında veritabanında 20 oda, 51 misafir (50 üretilen ve 1 test hesabı) ve 200 rezervasyon oluşur. Uygulama üzerinden yapılan kayıt ve rezervasyonlarla bu sayılar artar.
 
 ## 4.1. Temel İş Kuralları
 
-- Aynı oda için tarihleri çakışan ve iptal edilmemiş rezervasyonlar veritabanı seviyesinde engellenir.
+- Aynı oda için tarihleri çakışan onaylı veya beklemedeki rezervasyonlar veritabanı seviyesinde engellenir. Eş zamanlı isteklerde oda satırı `FOR UPDATE` ile kilitlenir.
 - Check-in yalnızca onaylı ve tarih/oda koşulları uygun rezervasyonlarda yapılabilir.
 - Check-in sonrasında oda durumu `dolu` olarak güncellenir.
 - Check-out sonrasında oda durumu `temizlikte` olarak güncellenir.
@@ -99,8 +99,8 @@ Resepsiyon paneli günlük operasyonların ve konaklama işlemlerinin yürütül
 
 | Sorgu türü | Erişim planı | `EXPLAIN ANALYZE` süresi | Dönen satır |
 |---|---|---:|---:|
-| İndekssiz | Table scan + Filter | 1.58–40.8 ms | 28 |
-| İndeksli | Index range scan | 0.224–0.228 ms | 28 |
+| İndekssiz | Table scan + Filter | yaklaşık 50,6 ms | 28 |
+| İndeksli | Index range scan | yaklaşık 0,228 ms | 28 |
 
 İndekssiz sorguda MySQL tabloyu tarayarak koşulları filtrelemiştir. İndeksli sorguda `(oda_id, giris_tarihi)` alanları üzerinde tanımlı `idx_perf_oda_giris` bileşik indeksi kullanılmıştır. Bu çalıştırmada indeksli erişim planının ölçülen süresi daha düşük çıkmıştır.
 
@@ -177,7 +177,7 @@ Stored procedure ve view işlevleri yalnızca ORM üzerinden tablo okumakla sın
 
 *Şekil 7. Günlük giriş-çıkış view'ının Postman yanıtı.*
 
-> **Görsel açıklaması:** Bu Postman yanıtı önceki bir test anında alınmıştır ve 23.12.2026 tarihli kayıtları göstermektedir. Resepsiyon paneli ekran görüntüsü ise 28.12.2026 tarihinde alınmıştır. Görseller farklı test zamanlarına ait olduğundan günlük kayıtların farklı görünmesi beklenebilir.
+> **Görsel açıklaması:** Bu Postman yanıtı önceki bir test anında alınmıştır ve 24.12.2026 tarihli kayıtları göstermektedir (yanıttaki `2026-12-23T21:00:00Z`, Türkiye saatiyle 24.12.2026 00:00'dır). Resepsiyon paneli ekran görüntüsü ise 28.12.2026 tarihinde alınmıştır. Görseller farklı test zamanlarına ait olduğundan günlük kayıtların farklı görünmesi beklenebilir.
 
 ![Oda durum view'ının Postman yanıtı](images/image3.png)
 

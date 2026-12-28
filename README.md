@@ -8,6 +8,10 @@ Turkuaz Hotel, otelin rezervasyon, oda, misafir, konaklama, ödeme ve temizlik i
 
 Sistem; misafir, resepsiyon ve yönetici işlemlerini destekler.
 
+## Proje Tanıtım Videosu
+
+[Turkuaz Hotel tanıtım videosunu YouTube'da izleyin](https://youtu.be/8b-zksyJ5Ak)
+
 ## Kullanılan Teknolojiler
 
 | Alan | Teknoloji |

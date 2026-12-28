@@ -18,7 +18,7 @@ erDiagram
         int misafir_id PK
         varchar ad
         varchar soyad
-        varchar tc_pasaport_no UK
+        varchar tc_no UK
         varchar telefon
         varchar eposta UK
         date dogum_tarihi
@@ -27,7 +27,7 @@ erDiagram
     KULLANICI {
         int kullanici_id PK
         varchar kullanici_adi UK
-        varchar sifre_hash
+        varchar sifre
         varchar rol
         int misafir_id FK
         int personel_id FK
@@ -49,24 +49,25 @@ erDiagram
         int konaklama_id PK
         int rezervasyon_id FK,UK
         int personel_id FK
-        datetime gercek_giris_zamani
-        datetime gercek_cikis_zamani
+        datetime gercek_giris
+        datetime gercek_cikis
     }
 
     ODEME {
         int odeme_id PK
         int konaklama_id FK
         decimal tutar
-        varchar odeme_turu
+        varchar odeme_yontemi
+        varchar odeme_durumu
         datetime odeme_tarihi
     }
 
     KONAKLAMA_HIZMETI {
         int konaklama_hizmeti_id PK
         int konaklama_id FK
-        int hizmet_id FK
+        int ek_hizmet_id FK
         int adet
-        datetime tarih
+        date tarih
         decimal uygulanan_fiyat
     }
 
@@ -85,7 +86,7 @@ erDiagram
         varchar durum 
     }
     SEZON_FIYATI {
-        int sezon_id PK
+        int sezon_fiyati_id PK
         int oda_tipi_id FK
         date baslangic_tarihi
         date bitis_tarihi 
@@ -100,7 +101,7 @@ erDiagram
 
     }
     EK_HIZMET {
-        int hizmet_id PK
+        int ek_hizmet_id PK
         varchar hizmet_adi
         decimal birim_fiyat 
     }
@@ -114,11 +115,11 @@ erDiagram
     ISLEM_LOG{
         int log_id PK
         varchar tablo_adi 
-        varchar islem_turu 
+        varchar islem_tipi 
         int kayit_id
         varchar eski_deger
         varchar yeni_deger
-        datetime islem_tarihi 
+        datetime islem_zamani 
     }
 ```
 
