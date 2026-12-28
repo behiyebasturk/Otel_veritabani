@@ -17,7 +17,8 @@ BEGIN
     FROM ODA o
     JOIN ODA_TIPI ot
         ON ot.oda_tipi_id = o.oda_tipi_id
-    WHERE o.oda_id = NEW.oda_id;
+    WHERE o.oda_id = NEW.oda_id
+    FOR UPDATE;  -- ayni odaya es zamanli islemler sirayla yapilir
 
     IF v_kapasite IS NULL THEN
         SIGNAL SQLSTATE '45000'
@@ -46,7 +47,8 @@ BEGIN
         WHERE oda_id = NEW.oda_id
           AND durum IN ('onayli', 'beklemede')
           AND NEW.giris_tarihi < cikis_tarihi
-          AND NEW.cikis_tarihi > giris_tarihi;
+          AND NEW.cikis_tarihi > giris_tarihi
+        FOR SHARE;
 
         IF v_say > 0 THEN
             SIGNAL SQLSTATE '45000'
@@ -70,7 +72,8 @@ BEGIN
     FROM ODA o
     JOIN ODA_TIPI ot
         ON ot.oda_tipi_id = o.oda_tipi_id
-    WHERE o.oda_id = NEW.oda_id;
+    WHERE o.oda_id = NEW.oda_id
+    FOR UPDATE;  -- ayni odaya es zamanli islemler sirayla yapilir
 
     IF v_kapasite IS NULL THEN
         SIGNAL SQLSTATE '45000'
@@ -100,7 +103,8 @@ BEGIN
           AND rezervasyon_id <> NEW.rezervasyon_id
           AND durum IN ('onayli', 'beklemede')
           AND NEW.giris_tarihi < cikis_tarihi
-          AND NEW.cikis_tarihi > giris_tarihi;
+          AND NEW.cikis_tarihi > giris_tarihi
+        FOR SHARE;
 
         IF v_say > 0 THEN
             SIGNAL SQLSTATE '45000'
